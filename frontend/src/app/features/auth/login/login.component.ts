@@ -1,12 +1,15 @@
 import { Component, inject } from '@angular/core';
-import { NonNullableFormBuilder, ReactiveFormsModule, Validator, Validators } from '@angular/forms';
-import { RouteConfigLoadEnd, Router, RouterLink } from '@angular/router';
-import { AuthService } from '@app/core/services/auth.service';
+import { CommonModule } from '@angular/common';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
+import { HttpErrorResponse } from '@angular/common/http';
+import { AuthService } from '../../../core/services/auth.service';
+import { AuthCredentials, AuthResponse } from '../../../../app/core/models/ecomerce.models';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss'
 })
@@ -16,25 +19,29 @@ export class LoginComponent {
   private router = inject(Router);
 
   errorMessage = '';
+
   loginForm = this.formBuilder.group({
     email: ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required, Validators.minLength(8)]]
   });
 
   onSubmit(): void {
+    console.log('Intentando hacer login con:', this.loginForm.getRawValue());
+    
     if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched();
       return;
     }
     
-    const credentials = this.loginForm.getRawValue();
+    const credentials = this.loginForm.getRawValue() as AuthCredentials;
 
     this.authService.signin(credentials).subscribe({
-      next: () => {
+      next: (response: AuthResponse) => {
+        console.log('Login exitoso:', response);
         this.router.navigate(['/catalog']);
       },
-      error: (err) => {
-        this.errorMessage = err.error?.message ||'Credenciales incorrectas. intentalo de nuevo.'
+      error: (err: HttpErrorResponse) => {
+        this.errorMessage = err.error?.message || 'Credenciales incorrectas. Inténtalo de nuevo.';
       }
     });
   }

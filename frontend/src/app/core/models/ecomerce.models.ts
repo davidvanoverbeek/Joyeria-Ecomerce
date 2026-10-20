@@ -27,5 +27,10 @@ export interface AuthCredentials {
 
 export interface AuthResponse {
     token: string;
-    user: { id: string; email: string; name: string; role: string; };
+    user: { 
+        id: string; 
+        email: string; 
+        name: string; 
+        role: string; 
+    };
 }
