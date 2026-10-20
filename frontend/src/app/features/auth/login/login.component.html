@@ -1,0 +1,54 @@
+<div class="login__container">
+    <div class="login__card">
+        <h2>Acceso Clientes</h2>
+        <p class="subtitle">Gestiona tus pedidos de joyeria fina</p>
+
+        @if (errorMessage) {
+            <div class="error__banner">
+                {{ errorMessage }}
+            </div>
+        }
+
+        <form [formGroup Pall] [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+            <!-- Campo Email -->
+            <div class="form__group">
+                <label for="email">Correo Electronico</label>
+                <input
+                    id ="email"
+                    type="email" 
+                    formControlName="email"
+                    placeholder="ejemplo@joyeria.com"
+                />
+
+                @if (loginForm.controls.email.touched && loginForm.controls.email.errors?.['required']) {
+                    <small class="error__text">El correo es obligatorio.</small>
+                }
+                @if (loginForm.controls.email.touched && loginForm.controls.email.errors?.['email']) {
+                    <small class="error__text">Introduce un correo valido.</small>
+                }
+            </div>
+
+            <!-- Campo Password -->
+            <div class="form__group">
+                <input 
+                    id="password"
+                    type="password"
+                    formControlName="password"
+                    placeholder="••••••••"
+                />
+
+                @if (loginForm.controls.password.touched && loginForm.controls.password.errors?.['required']) {
+                    <small class="error__text">La contraseña es obligatoria.</small>
+                }
+            </div>
+
+            <!-- Boton Envio -->
+            <button type="submit" [disabled]="loginForm.invalid" class="button__submit">
+                Iniciar Sesion
+            </button>
+        </form>
+        <p class="footer__text">
+            ¿No tienes cuenta? <a routerLink="/signup">Registrate aqui</a>
+        </p>
+    </div>
+</div>
