@@ -1,51 +1,43 @@
 <div class="catalog__container">
-    <header class="catalog__header">
-        <h1>Coleccion de Alta Joyeria</h1>
-        <p>Piezas exclusivas diseñadas para brillar en tus momentos más especiales.</p>
-    </header>
-    
-    <!-- Rejilla Productos-->
-    <div class="product__grid">
-        @for (jewel of jewels(); track jewel.id) {
-            <div class="product__card">
-                <div class="image__wrapper">
-                    <img [src]="jewel.imageUrl || 'assets/placeholder-jewelry.jpg'" [alt]="jewel.name" />
-                </div>
-                <div class="product__info">
-                    <span class="category">{{ jewel.category }}</span>
-                    <h3>{{ jewel.name }}</h3>
-                    <p class="description">{{ jewel.description }}</p>
-                    <div class="price__row">
-                        <span class="price">{{ jewel.price | currency:'EUR':'symbol':'1.2-2' }}</span>
-                        <a [routerLink]="['/catalog', jewel.id]" class="button__view">Ver Detalles</a>
-                    </div>
-                </div>
-            </div>
-        } @empty {
-            <div class="empty__catalog">
-                <p>No hay joyas disponibles en este momento. Vuelve pronto.</p>
-            </div>
-        }
-    </div>
+  <div class="catalog__header">
+    <h1>Colección de Alta Joyería</h1>
+    <p>Piezas exclusivas diseñadas para brillar en tus momentos más especiales.</p>
+  </div>
 
-    <!-- Paginacion Reactiva -->
-    @if (totalPages() > 1) {
-        <div class="pagination">
-            <button
-                [disabled]="currentPage() === 1"
-                (click)="changePage(currentPage() - 1)"
-            >
-                Anterior
-            </button>
-            <span class="page__indicator">
-                Pagina {{ currentPage() }} de {{ totalPages() }}
-            </span>
-            <button
-                [disabled]="currentPage() === totalPages()"
-                (click)="changePage(currentPage() + 1)"
-            >
-                Siguiente
-            </button>
+  <div class="products__grid">
+    @for (jewel of jewels(); track jewel.id) {
+      <article class="product__card">
+        <div class="image__wrapper">
+          <img [src]="jewel.imageUrl || 'assets/images/placeholder.jpg'" [alt]="jewel.name">
         </div>
+        
+        <div class="product__info">
+          <span class="category">{{ jewel.category }}</span>
+          <h3>{{ jewel.name }}</h3>
+          <p class="description">{{ jewel.description }}</p>
+          
+          <div class="price__row">
+            <span class="price">{{ jewel.price | currency:'EUR':'symbol':'1.2-2' }}</span>
+            <a [routerLink]="['/catalog', jewel.id]" class="button__view">Ver Detalles</a>
+          </div>
+        </div>
+      </article>
+    } @empty {
+      <p class="subtitle">No hay joyas disponibles en este momento. Vuelve pronto.</p>
     }
+  </div>
+
+  @if (totalPages() > 1) {
+    <div class="pagination">
+      <button (click)="changePage(currentPage() - 1)" [disabled]="currentPage() === 1">
+        Anterior
+      </button>
+      <span class="page__indicator">
+        Página {{ currentPage() }} de {{ totalPages() }}
+      </span>
+      <button (click)="changePage(currentPage() + 1)" [disabled]="currentPage() === totalPages()">
+        Siguiente
+      </button>
+    </div>
+  }
 </div>

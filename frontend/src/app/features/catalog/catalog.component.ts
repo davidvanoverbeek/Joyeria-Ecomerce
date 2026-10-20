@@ -1,7 +1,7 @@
 import { Component, inject, OnInit, signal, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { JewerlyService } from '@app/core/services/jewerly.servece';
+import { JewerlyService } from '@app/core/services/jewerly.service';
 import { JewerlyItem } from '@app/core/models/ecomerce.models';
 
 @Component({
@@ -44,6 +44,7 @@ export class CatalogComponent implements OnInit {
   changePage(newPage: number): void {
     if (newPage >= 1 && newPage <= this.totalPages()) {
       this.currentPage.set(newPage);
+      this.loadJewels();
     }
   }
 }

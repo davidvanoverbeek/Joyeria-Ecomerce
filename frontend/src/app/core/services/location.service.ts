@@ -6,6 +6,7 @@ import { Country, Comunity, Province } from "../models/ecomerce.models";
 @Injectable({ providedIn: 'root' })
 export class LocationService {
     private http = inject(HttpClient);
+    private apiUrl = '/apo/location';
 
     getCountries(): Observable<Country[]> {
         return this.http.get<Country[]>('location/countries');

@@ -8,18 +8,18 @@ import { AuthCredentials, AuthResponse } from '../models/ecomerce.models';
   providedIn: 'root'
 })
 export class AuthService {
-  private http: HttpClient = inject(HttpClient); 
-  private apiUrl = 'http://localhost:3000/auth'; 
+  private http = inject(HttpClient); 
+  private apiUrl = '/api/auth'; 
 
   currentUser = signal<AuthResponse['user'] | null>(null);
   isAuthenticated = computed(() => !!this.currentUser());
 
   signup(credentials: AuthCredentials): Observable<AuthResponse> {
-    return (this.http as HttpClient).post<AuthResponse>(`${this.apiUrl}/signup`, credentials);
+    return (this.http).post<AuthResponse>(`${this.apiUrl}/signup`, credentials);
   }
 
   signin(credentials: AuthCredentials): Observable<AuthResponse> {
-    return (this.http as HttpClient).post<AuthResponse>(`${this.apiUrl}/signin`, credentials).pipe(
+    return (this.http).post<AuthResponse>(`${this.apiUrl}/signin`, credentials).pipe(
       tap({
         next: (response: AuthResponse) => {
           if (response && response.token) {
