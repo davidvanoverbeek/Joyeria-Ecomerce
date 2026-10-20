@@ -1,0 +1,16 @@
+{
+  "entities": [
+    {
+      "id": "cb70f553-b1e8-43ae-820c-777752862659",
+      "name": "Vinilo 1",
+      "autor": "yo",
+      "createdAt": "2025-04-23T07:25:47.349Z"
+    },
+    {
+      "id": "60564fa1-49f4-4a6e-adbc-c47d13865e04",
+      "name": "Vinilo 2",
+      "autor": "tú",
+      "createdAt": "2025-04-23T07:26:14.890Z"
+    }
+  ]
+}

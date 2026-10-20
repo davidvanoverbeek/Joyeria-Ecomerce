@@ -1,0 +1,15 @@
+{
+  "entities": [
+    {
+      "id": "457b7c85-ff85-478f-bd64-b2aa00d3f6f5",
+      "name": "black",
+      "createdAt": "2025-04-22T16:56:07.397Z",
+      "updatedAt": "2025-04-22T16:57:30.400Z"
+    },
+    {
+      "id": "22ef8749-c833-4bc7-b7eb-d3e9e7c7120a",
+      "name": "Coco",
+      "createdAt": "2025-04-22T17:23:55.969Z"
+    }
+  ]
+}

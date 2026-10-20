@@ -1,0 +1,14 @@
+{
+    "common": {
+        "accessDenied": "Acces denied",
+        "close": "Close"
+    },
+    "confirmdialog": {
+        "no": "No",
+        "yes": "Yes"
+    },
+    "errors": {
+        "unknown": "Unknown error"
+    },
+    "hello": "Wellcome to Jenga 🙌"
+}

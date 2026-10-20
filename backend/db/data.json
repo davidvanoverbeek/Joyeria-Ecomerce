@@ -1,0 +1,11 @@
+{
+  "entities": [
+    {
+      "id": "c5ea3785-6f72-44ca-b994-ecf6e48897fb",
+      "name": "entity",
+      "description": "This is an example entity",
+      "status": "active",
+      "createdAt": "2025-04-22T07:16:04.474Z"
+    }
+  ]
+}
