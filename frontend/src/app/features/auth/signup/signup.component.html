@@ -62,7 +62,42 @@
             </div>
 
             <!-- Selector Comunidad Autonoma -->
-            
+            <div class="form__group">
+                <label for="comunity">Comunidad Autonoma</label>
+                <select id="comunity" formControlName="comunityId" class="form__select">
+                    <option value="">Selecciona tu comunidad</option>
+                    @for (comunity of comunities(); track comunity.id) {
+                        <option [value]="comunity.id">{{ comunity.name }}</option>
+                    }
+                </select>
+                @if (signupForm.controls.comunityId.touched && signupForm.controls.comunityId.errors?.['required']) {
+                    <span class="error__text">La comunidad es obligatoria.</span>
+                }
+            </div>
+
+            <!-- Selector Provincias (Dependiente) -->
+            <div class="form__group">
+                <label for="province">Provincia</label>
+                <select id="province" formControlName="provinceId" class="form__select" [disabled]="provinces().length === 0">
+                    <option value="">
+                        {{ provinces().length === 0 ? 'Selecciona primero una comunidad' : 'Selecciona tu provincia' }}
+                    </option>
+                    @for (province of provinces(); track province.id) {
+                        <option [value]="province.id">{{ province.name }}</option>
+                    }
+                </select>
+                @if (signupForm.controls.provinceId.touched && signupForm.controls.provinceId.errors?.['required']) {
+                    <span class="error__text">La provincia es obligatoria</span>
+                }
+            </div>
+
+            <button type="submit" class="button__submit" [disabled]="signupForm.invalid">
+                Registrarse
+            </button>
         </form>
+
+        <div class="footer__text">
+            ¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión aquí</a>
+        </div>
     </div>
 </div>
