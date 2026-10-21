@@ -1,11 +1,103 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
+import { HttpErrorResponse } from '@angular/common/http';
+import { AuthService } from '@app/core/services/auth.service';
+import { LocationService } from '@app/core/services/location.service';
+import { Country, Comunity, Province, AuthCredentials } from '../../../core/models/ecomerce.models';
 
 @Component({
   selector: 'app-signup',
-  imports: [],
+  standalone: true,
+  imports: [CommonModule, ReactiveFormsModule, RouterLink],
   templateUrl: './signup.component.html',
   styleUrl: './signup.component.scss'
 })
-export class SignupComponent {
+export class SignupComponent implements OnInit {
+  private formBuilder = inject(NonNullableFormBuilder);
+  private authService = inject(AuthService);
+  private locationService = inject(LocationService);
+  private router = inject(Router);
 
+  errorMessage = '';
+
+  countries = signal<Country[]>([]);
+  comunities = signal<Comunity[]>([]);
+  provinces = signal<Province[]>([]);
+
+  signupForm = this.formBuilder.group({
+    name: ['', [Validators.required, Validators.minLength(3)]],
+    email: ['', [Validators.required, Validators.email]],
+    password: ['', [Validators.required, Validators.minLength(8)]],
+    countryId: ['', [Validators.required]],
+    comunityId: ['', [Validators.required]],
+    provinceId: ['', [Validators.required]]
+  });
+
+  ngOnInit(): void {
+    this.loadInitialLocations();
+    this.listenToComunityChanges();
+  }
+
+  listenToComunityChanges(): void {
+    this.signupForm.controls.comunityId.valueChanges.subscribe({
+      next: (comunityId) => {
+        if (comunityId) {
+          this.loadProvinces(comunityId);
+        } else {
+          this.provinces.set([]);
+          this.signupForm.controls.provinceId.setValue('');
+        }
+      }
+    });
+  }
+
+  loadInitialLocations(): void {
+    this.locationService.getCountries().subscribe({
+      next: (data: Country[]) => this.countries.set(data),
+      error: (err: unknown) => console.error('Error cargando paises: ', err)
+    });
+
+    this.locationService.getComunities().subscribe({
+      next: (data: Comunity[]) => this.comunities.set(data),
+      error: (err: unknown) => console.error('Error cargando comunidades: ', err)
+    });
+  }
+
+  loadProvinces(comunityId: string): void {
+    this.signupForm.controls.provinceId.setValue('');
+    this.locationService.getProvincesByComunities(comunityId).subscribe({
+      next: (data: Province[]) => this.provinces.set(data),
+      error: (err: unknown) => console.error('Error cargando provincias: ', err)
+    });
+  }
+
+  onSubmit(): void {
+    if (this.signupForm.invalid) {
+      this.signupForm.markAllAsTouched();
+      return;
+    }
+
+    const rawValues = this.signupForm.getRawValue();
+
+    const credentials: AuthCredentials = {
+      email: rawValues.email,
+      password: rawValues.password,
+      name: rawValues.name,
+      countryId: rawValues.countryId,
+      comunityId: rawValues.comunityId,
+      provinceId: rawValues.provinceId
+    };
+
+    this.authService.signup(credentials).subscribe({
+      next: (response) => {
+        console.log('Registro completado con éxito: ', response);
+        this.router.navigate(['/catalog']);
+      },
+      error: (err: HttpErrorResponse) => {
+        this.errorMessage = err.error?.message || 'Ocurrio un error durante el registro. Intentalo de nuevo.';
+      }
+    });
+  }
 }

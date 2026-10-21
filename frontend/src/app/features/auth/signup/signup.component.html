@@ -1,1 +1,68 @@
-<p>signup works!</p>
+<div class="login__container">
+    <div class="login__card">
+        <h2>Crear Cuenta</h2>
+        <p class="subtitle">Registrate para gestionar tus pedidos de Joyeria Fina</p>
+
+        @if (errorMessage) {
+            <div class="error__banner">
+                {{ errorMessage }}
+            </div>
+        }
+
+        <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+
+            <!-- Nombre Completo -->
+            <div class="form__group">
+                <label for="name">Nombre Completo</label>
+                <input id="name" type="text" formControlName="name" placeholder="Tu nombre">
+                @if (signupForm.controls.name.touched && signupForm.controls.name.errors?.['required']) {
+                    <span class="error__text">El nombre es obligatorio.</span>
+                }
+                @if (signupForm.controls.name.touched && signupForm.controls.name.errors?.['moinLength']) {
+                    <span class="error__text">Debe tener al menos 3 caracteres.</span>
+                }
+            </div>
+
+            <!-- Correo Electronico -->
+            <div class="form__group">
+                <label for="email">Correo Electronico</label>
+                <input id="email" type="email" formControlName="email" placeholder="ejemplo@joyeria.com">
+                @if (signupForm.controls.email.touched && signupForm.controls.email.errors?.['required']) {
+                    <span class="error__text">El correo es obligatorio.</span>
+                }
+                @if (signupForm.controls.email.touched && signupForm.controls.email.errors?.['email']) {
+                    <span class="error__text">Introduce un correo valido.</span>
+                }
+            </div>
+
+            <!-- Contraseña -->
+            <div class="form__group">
+                <label for="password">Contraseñas</label>
+                <input id="password" type="password" formControlName="password" placeholder="Mínimo 8 caracteres">
+                @if (signupForm.controls.password.touched && signupForm.controls.password.errors?.['required']) {
+                    <span class="error__text">La contraseña es obligatoria.</span>
+                }
+                @if (signupForm.controls.password.touched && signupForm.controls.password.errors?.['minLength']) {
+                    <span class="error__text">La contraseña de tener al menos 8 caracteres.</span>
+                }
+            </div>
+
+            <!-- Selector Paises -->
+            <div class="form__group">
+                <label for="country">País</label>
+                <select id="country" formControlName="countryId" class="form__select">
+                    <option value="">Selecciona tu país</option>
+                    @for (country of countries(); track country.id) {
+                        <option [value]="country.id">{{ country.name }}</option>
+                    }
+                </select>
+                @if (signupForm.controls.countryId.touched && signupForm.controls.countryId.errors?.['required']) {
+                    <span class="error__text">El país es obligatorio.</span>
+                }
+            </div>
+
+            <!-- Selector Comunidad Autonoma -->
+            
+        </form>
+    </div>
+</div>
