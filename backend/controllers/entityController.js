@@ -4,135 +4,54 @@ const { v4: uuidv4 } = require("uuid");
 
 const dbPath = path.join(__dirname, "../db");
 
-// Helper function to get the data file path based on table parameter
-const getDataPath = (table = "data") => {
-  return path.join(dbPath, `${table}.json`);
-};
-
-// Helper function to read data from the JSON file
+// Helper seguro para leer los JSON de la base de datos
 const readData = (table) => {
-  const dataPath = getDataPath(table);
+  const dataPath = path.join(dbPath, `${table}.json`);
   try {
     if (!fs.existsSync(dataPath)) {
-      // If file doesn't exist, create it with empty entities array
-      writeData({ entities: [] }, table);
+      fs.writeFileSync(dataPath, JSON.stringify({ entities: [] }, null, 2), "utf8");
       return { entities: [] };
     }
     const data = fs.readFileSync(dataPath, "utf8");
     return JSON.parse(data);
   } catch (error) {
-    console.error(`Error reading data from ${dataPath}:`, error);
+    console.error(`Error leyendo la tabla ${table}:`, error);
     return { entities: [] };
   }
 };
 
-// Helper function to write data to the JSON file
+// Helper seguro para escribir en los JSON
 const writeData = (data, table) => {
-  const dataPath = getDataPath(table);
+  const dataPath = path.join(dbPath, `${table}.json`);
   try {
     fs.writeFileSync(dataPath, JSON.stringify(data, null, 2), "utf8");
     return true;
   } catch (error) {
-    console.error(`Error writing data to ${dataPath}:`, error);
+    console.error(`Error escribiendo en la tabla ${table}:`, error);
     return false;
   }
 };
 
-// Get all entities
-exports.getAllEntities = (req, res) => {
-  const table = req.query.table || "data";
-  const data = readData(table);
-  res.json(data.entities);
-};
-
-// Get entity by ID
+// GET /api/entities/:id -> Devuelve una joya específica para la Vista de Detalles
 exports.getEntityById = (req, res) => {
   const { id } = req.params;
-  const table = req.query.table || "data";
+  const table = req.query.table || "jewelry"; // Por defecto apunta a jewelry.json
   const data = readData(table);
 
   const entity = data.entities.find((e) => e.id === id);
 
   if (!entity) {
-    return res.status(404).json({ message: "Entity not found" });
+    return res.status(404).json({ message: "Pieza de joyería no encontrada en el inventario." });
   }
 
   res.json(entity);
 };
 
-// Create new entity
-exports.createEntity = (req, res) => {
-  const table = req.query.table || "data";
-  const data = readData(table);
-  const newEntity = {
-    id: uuidv4(),
-    ...req.body,
-    createdAt: new Date().toISOString(),
-  };
-
-  data.entities.push(newEntity);
-
-  if (writeData(data, table)) {
-    res.status(201).json(newEntity);
-  } else {
-    res.status(500).json({ message: "Failed to create entity" });
-  }
-};
-
-// Update entity
-exports.updateEntity = (req, res) => {
-  const { id } = req.params;
-  const table = req.query.table || "data";
-  const data = readData(table);
-
-  const entityIndex = data.entities.findIndex((e) => e.id === id);
-
-  if (entityIndex === -1) {
-    return res.status(404).json({ message: "Entity not found" });
-  }
-
-  const updatedEntity = {
-    ...data.entities[entityIndex],
-    ...req.body,
-    id, // Ensure ID remains the same
-    updatedAt: new Date().toISOString(),
-  };
-
-  data.entities[entityIndex] = updatedEntity;
-
-  if (writeData(data, table)) {
-    res.json(updatedEntity);
-  } else {
-    res.status(500).json({ message: "Failed to update entity" });
-  }
-};
-
-// Delete entity
-exports.deleteEntity = (req, res) => {
-  const { id } = req.params;
-  const table = req.query.table || "data";
-  const data = readData(table);
-
-  const entityIndex = data.entities.findIndex((e) => e.id === id);
-
-  if (entityIndex === -1) {
-    return res.status(404).json({ message: "Entity not found" });
-  }
-
-  data.entities.splice(entityIndex, 1);
-
-  if (writeData(data, table)) {
-    res.json({ message: "Entity deleted successfully" });
-  } else {
-    res.status(500).json({ message: "Failed to delete entity" });
-  }
-};
-
-// Get paginated entities with filtering and sorting
+// GET /api/paginated-entities -> Catálogo Paginado adaptado a Angular
 exports.getPaginatedEntities = (req, res) => {
-  const table = req.query.table || "data";
+  const table = req.query.table || "jewelry"; 
   const page = parseInt(req.query.page) || 1;
-  const limit = parseInt(req.query.limit) || 10;
+  const limit = parseInt(req.query.limit) || 6;
   const sortField = req.query.sortField || "createdAt";
   const sortOrder = req.query.sortOrder || "desc";
   const searchTerm = req.query.search || "";
@@ -140,71 +59,103 @@ exports.getPaginatedEntities = (req, res) => {
   const data = readData(table);
   let filteredEntities = [...data.entities];
 
-  // Filter entities if search term is provided
+  // Filtro de búsqueda de texto integrado
   if (searchTerm) {
     filteredEntities = filteredEntities.filter((entity) => {
-      // Check all properties of the entity for the search term
-      return Object.values(entity).some((value) => {
-        if (typeof value === "string") {
-          return value.toLowerCase().includes(searchTerm.toLowerCase());
-        } else if (value !== null && typeof value === "object") {
-          // For nested objects, convert to string and search
-          return JSON.stringify(value)
-            .toLowerCase()
-            .includes(searchTerm.toLowerCase());
-        } else if (value !== null && value !== undefined) {
-          // For numbers, booleans, etc., convert to string
-          return String(value).toLowerCase().includes(searchTerm.toLowerCase());
-        }
-        return false;
-      });
+      return Object.values(entity).some((value) => 
+        String(value).toLowerCase().includes(searchTerm.toLowerCase())
+      );
     });
   }
 
-  // Sort entities
+  // Ordenación dinámica
   filteredEntities.sort((a, b) => {
     const valueA = a[sortField] !== undefined ? a[sortField] : "";
     const valueB = b[sortField] !== undefined ? b[sortField] : "";
-
-    if (typeof valueA === "string" && typeof valueB === "string") {
-      if (sortOrder.toLowerCase() === "asc") {
-        return valueA.localeCompare(valueB);
-      } else {
-        return valueB.localeCompare(valueA);
-      }
-    } else {
-      if (sortOrder.toLowerCase() === "asc") {
-        return valueA > valueB ? 1 : -1;
-      } else {
-        return valueA < valueB ? 1 : -1;
-      }
-    }
+    return sortOrder.toLowerCase() === "asc"
+      ? String(valueA).localeCompare(String(valueB))
+      : String(valueB).localeCompare(String(valueA));
   });
 
-  // Calculate pagination
   const startIndex = (page - 1) * limit;
   const endIndex = page * limit;
   const paginatedEntities = filteredEntities.slice(startIndex, endIndex);
 
-  // Prepare response with pagination metadata
-  const response = {
-    entities: paginatedEntities,
-    pagination: {
-      total: filteredEntities.length,
-      page,
-      limit,
-      totalPages: Math.ceil(filteredEntities.length / limit),
-      hasNextPage: endIndex < filteredEntities.length,
-      hasPrevPage: startIndex > 0,
-    },
-    filter: {
-      search: searchTerm,
-    },
-    sort: {
-      field: sortField,
-      order: sortOrder,
-    },
+  // 💎 Sincronización Estricta con PaginatedResponse<T> del Frontend
+  res.json({
+    data: paginatedEntities,
+    total: filteredEntities.length,
+    page,
+    limit
+  });
+};
+
+// Métodos CRUD globales (Para uso del panel de administración protegido)
+exports.getAllEntities = (req, res) => {
+  const table = req.query.table || "jewelry";
+  const data = readData(table);
+  res.json(data.entities);
+};
+
+exports.createEntity = (req, res) => {
+  const table = req.query.table || "jewelry";
+  const data = readData(table);
+  const newEntity = {
+    id: uuidv4(),
+    ...req.body,
+    createdAt: new Date().toISOString()
   };
 
-  res.json(response);
+  data.entities.push(newEntity);
+
+  if (writeData(data, table)) {
+    res.status(201).json(newEntity);
+  } else {
+    res.status(500).json({ message: "Fallo al crear la entidad." });
+  }
+};
+
+exports.updateEntity = (req, res) => {
+  const { id } = req.params;
+  const table = req.query.table || "jewelry";
+  const data = readData(table);
+  const index = data.entities.findIndex((e) => e.id === id);
+
+  if (index === -1) {
+    return res.status(404).json({ message: "Entidad no encontrada." });
+  }
+
+  const updatedEntity = {
+    ...data.entities[index],
+    ...req.body,
+    id,
+    updatedAt: new Date().toISOString()
+  };
+
+  data.entities[index] = updatedEntity;
+
+  if (writeData(data, table)) {
+    res.json(updatedEntity);
+  } else {
+    res.status(500).json({ message: "Fallo al actualizar la entidad." });
+  }
+};
+
+exports.deleteEntity = (req, res) => {
+  const { id } = req.params;
+  const table = req.query.table || "jewelry";
+  const data = readData(table);
+  const index = data.entities.findIndex((e) => e.id === id);
+
+  if (index === -1) {
+    return res.status(404).json({ message: "Entidad no encontrada." });
+  }
+
+  data.entities.splice(index, 1);
+
+  if (writeData(data, table)) {
+    res.json({ message: "Entidad eliminada con éxito." });
+  } else {
+    res.status(500).json({ message: "Fallo al eliminar la entidad." });
+  }
 };

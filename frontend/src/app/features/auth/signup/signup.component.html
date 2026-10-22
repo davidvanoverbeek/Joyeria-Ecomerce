@@ -18,7 +18,7 @@
                 @if (signupForm.controls.name.touched && signupForm.controls.name.errors?.['required']) {
                     <span class="error__text">El nombre es obligatorio.</span>
                 }
-                @if (signupForm.controls.name.touched && signupForm.controls.name.errors?.['moinLength']) {
+                @if (signupForm.controls.name.touched && signupForm.controls.name.errors?.['minlength']) {
                     <span class="error__text">Debe tener al menos 3 caracteres.</span>
                 }
             </div>
@@ -42,7 +42,7 @@
                 @if (signupForm.controls.password.touched && signupForm.controls.password.errors?.['required']) {
                     <span class="error__text">La contraseña es obligatoria.</span>
                 }
-                @if (signupForm.controls.password.touched && signupForm.controls.password.errors?.['minLength']) {
+                @if (signupForm.controls.password.touched && signupForm.controls.password.errors?.['minlength']) {
                     <span class="error__text">La contraseña de tener al menos 8 caracteres.</span>
                 }
             </div>
@@ -64,8 +64,10 @@
             <!-- Selector Comunidad Autonoma -->
             <div class="form__group">
                 <label for="comunity">Comunidad Autonoma</label>
-                <select id="comunity" formControlName="comunityId" class="form__select">
-                    <option value="">Selecciona tu comunidad</option>
+                <select id="comunity" formControlName="comunityId" class="form__select" [disabled]="comunities.length === 0">
+                    <option value="">
+                        {{ comunities().length === 0 ? 'Selecciona primero un país' : 'Selecciona tu comunidad autonoma' }}
+                    </option>
                     @for (comunity of comunities(); track comunity.id) {
                         <option [value]="comunity.id">{{ comunity.name }}</option>
                     }

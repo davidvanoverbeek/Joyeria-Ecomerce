@@ -6,6 +6,7 @@ const apiRoutes = require("./routes/api");
 const authRoutes = require("./routes/auth");
 const locationRoutes = require("./routes/location");
 const cors = require("cors");
+const { getPaginatedEntities } = require("./controllers/entityController");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -32,18 +33,19 @@ app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 // Basic route for testing
 app.get("/", (req, res) => {
   res.json({
-    message: "Welcome to the Generic CRUD API",
+    message: "Welcome to the Jewerly E-commerce API",
     documentation: "Check /api-docs for the API documentation",
     authentication: {
       signup: "POST /auth/signup",
       signin: "POST /auth/signin",
     },
     location: {
-      getCountries: "GET /location/countries",
-      getCommunities: "GET /location/communities",
-      getProvincesByCommunity: "GET /location/provinces/:communityId",
+      getCountries: "GET /api/location/countries",
+      getCommunities: "GET /api/location/comunities",
+      getProvincesByCommunity: "GET /api/location/provinces/:comunityId",
     },
     endpoints: {
+      getPaginatedEntities: "GET /api/paginated-entities",
       getAllEntities: "GET /api/entities",
       getEntityById: "GET /api/entities/:id",
       createEntity: "POST /api/entities",

@@ -111,7 +111,7 @@ router.get("/entities", auth, entityController.getAllEntities);
  *             schema:
  *               $ref: '#/components/schemas/Error'
  */
-router.get("/entities/:id", auth, entityController.getEntityById);
+router.get("/entities/:id", entityController.getEntityById);
 
 /**
  * @swagger
@@ -382,7 +382,7 @@ router.delete("/entities/:id", auth, entityController.deleteEntity);
  *             schema:
  *               $ref: '#/components/schemas/Error'
  */
-router.get("/paginated-entities", auth, entityController.getPaginatedEntities);
+router.get("/paginated-entities", entityController.getPaginatedEntities);
 
 /**
  * @swagger

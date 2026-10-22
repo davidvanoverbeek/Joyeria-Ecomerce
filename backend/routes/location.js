@@ -40,15 +40,15 @@ router.get("/countries", locationController.getCountries);
 
 /**
  * @swagger
- * /location/communities:
+ * /location/comunities:
  *   get:
- *     summary: Get all autonomous communities
- *     description: Retrieve a list of all Spanish autonomous communities
+ *     summary: Get all autonomous comunities
+ *     description: Retrieve a list of all Spanish autonomous comunities
  *     tags:
  *       - Location
  *     responses:
  *       200:
- *         description: A list of autonomous communities
+ *         description: A list of autonomous comunities
  *         content:
  *           application/json:
  *             schema:
@@ -70,26 +70,26 @@ router.get("/countries", locationController.getCountries);
  *             schema:
  *               $ref: '#/components/schemas/Error'
  */
-router.get("/communities", locationController.getCommunities);
+router.get("/comunities", locationController.getCommunities);
 
 /**
  * @swagger
- * /location/provinces/{communityId}:
+ * /location/provinces/{comunityId}:
  *   get:
- *     summary: Get provinces by community ID
- *     description: Retrieve a list of provinces that belong to a specific autonomous community
+ *     summary: Get provinces by comunity ID
+ *     description: Retrieve a list of provinces that belong to a specific autonomous comunity
  *     tags:
  *       - Location
  *     parameters:
  *       - in: path
- *         name: communityId
+ *         name: comunityId
  *         required: true
  *         schema:
  *           type: string
- *         description: The ID of the autonomous community
+ *         description: The ID of the autonomous comunity
  *     responses:
  *       200:
- *         description: A list of provinces in the specified community
+ *         description: A list of provinces in the specified comunity
  *         content:
  *           application/json:
  *             schema:
@@ -120,7 +120,7 @@ router.get("/communities", locationController.getCommunities);
  *               $ref: '#/components/schemas/Error'
  */
 router.get(
-  "/provinces/:communityId",
+  "/provinces/:comunityId",
   locationController.getProvincesByCommunity
 );
 

@@ -36,11 +36,38 @@ export class SignupComponent implements OnInit {
   });
 
   ngOnInit(): void {
-    this.loadInitialLocations();
-    this.listenToComunityChanges();
+    this.loadCountries();
+    this.listenToLocationChanges(); // 🚀 Inicializa todas las escuchas de la cascada
   }
 
-  listenToComunityChanges(): void {
+  loadCountries(): void {
+    this.locationService.getCountries().subscribe({
+      next: (data: Country[]) => this.countries.set(data),
+      error: (err: unknown) => console.error('Error cargando paises: ', err)
+    });
+  }
+
+  listenToLocationChanges(): void {
+    // 🌍 1. Escucha de cambios en el selector de País
+    this.signupForm.controls.countryId.valueChanges.subscribe({
+      next: (countryId) => {
+        if (countryId) {
+          // Si el usuario selecciona un país válido, cargamos las comunidades autónomas
+          this.locationService.getComunities().subscribe({
+            next: (data: Comunity[]) => this.comunities.set(data),
+            error: (err: unknown) => console.error('Error cargando comunidades: ', err)
+          });
+        } else {
+          // Si el país se deselecciona o vuelve a estar vacío, limpiamos y bloqueamos todo lo inferior
+          this.comunities.set([]);
+          this.provinces.set([]);
+          this.signupForm.controls.comunityId.setValue('');
+          this.signupForm.controls.provinceId.setValue('');
+        }
+      }
+    });
+
+    // 🏛️ 2. Escucha de cambios en el selector de Comunidad Autónoma
     this.signupForm.controls.comunityId.valueChanges.subscribe({
       next: (comunityId) => {
         if (comunityId) {
@@ -50,18 +77,6 @@ export class SignupComponent implements OnInit {
           this.signupForm.controls.provinceId.setValue('');
         }
       }
-    });
-  }
-
-  loadInitialLocations(): void {
-    this.locationService.getCountries().subscribe({
-      next: (data: Country[]) => this.countries.set(data),
-      error: (err: unknown) => console.error('Error cargando paises: ', err)
-    });
-
-    this.locationService.getComunities().subscribe({
-      next: (data: Comunity[]) => this.comunities.set(data),
-      error: (err: unknown) => console.error('Error cargando comunidades: ', err)
     });
   }
 

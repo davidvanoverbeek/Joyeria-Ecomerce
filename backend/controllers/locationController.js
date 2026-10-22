@@ -1,12 +1,11 @@
 const fs = require("fs");
 const path = require("path");
 
-// Path to data files
+// Rutas a los nuevos archivos de datos corregidos
 const countriesPath = path.join(__dirname, "../db/countries.json");
-const communitiesPath = path.join(__dirname, "../db/communities.json");
+const comunitiesPath = path.join(__dirname, "../db/comunities.json"); // Cambiado a comunities.json
 const provincesPath = path.join(__dirname, "../db/provinces.json");
 
-// Helper to read JSON data
 const readJsonFile = (filePath) => {
   try {
     const data = fs.readFileSync(filePath, "utf8");
@@ -17,62 +16,47 @@ const readJsonFile = (filePath) => {
   }
 };
 
-// Get all countries
+// GET /api/location/countries
 exports.getCountries = (req, res) => {
   try {
     const data = readJsonFile(countriesPath);
-
-    if (!data) {
-      return res.status(500).json({ message: "Error reading countries data" });
-    }
-
+    if (!data) return res.status(500).json({ message: "Error reading countries data" });
     res.json(data.countries);
   } catch (error) {
-    console.error("Error fetching countries:", error);
     res.status(500).json({ message: "Server error" });
   }
 };
 
-// Get all autonomous communities
+// GET /api/location/comunities
 exports.getCommunities = (req, res) => {
   try {
-    const data = readJsonFile(communitiesPath);
-
-    if (!data) {
-      return res
-        .status(500)
-        .json({ message: "Error reading communities data" });
-    }
-
-    res.json(data.communities);
+    const data = readJsonFile(comunitiesPath);
+    if (!data) return res.status(500).json({ message: "Error reading comunities data" });
+    res.json(data.comunities); // Cambiado a data.comunities
   } catch (error) {
-    console.error("Error fetching communities:", error);
     res.status(500).json({ message: "Server error" });
   }
 };
 
-// Get provinces by community ID
+// GET /api/location/provinces/:comunityId
 exports.getProvincesByCommunity = (req, res) => {
   try {
-    const { communityId } = req.params;
+    const { comunityId } = req.params; // Captura el parámetro unificado de Angular
 
-    if (!communityId) {
-      return res.status(400).json({ message: "Community ID is required" });
+    if (!comunityId) {
+      return res.status(400).json({ message: "Comunity ID is required" });
     }
 
     const data = readJsonFile(provincesPath);
+    if (!data) return res.status(500).json({ message: "Error reading provinces data" });
 
-    if (!data) {
-      return res.status(500).json({ message: "Error reading provinces data" });
-    }
-
+    // Filtramos usando la propiedad unificada comunityId
     const filteredProvinces = data.provinces.filter(
-      (province) => province.communityId === communityId
+      (province) => province.comunityId === comunityId
     );
 
     res.json(filteredProvinces);
   } catch (error) {
-    console.error("Error fetching provinces:", error);
     res.status(500).json({ message: "Server error" });
   }
 };
