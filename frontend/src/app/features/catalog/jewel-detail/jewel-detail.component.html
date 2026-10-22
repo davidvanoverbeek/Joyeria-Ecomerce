@@ -28,7 +28,9 @@
                     }
                 </div>
 
-                <button class="button__cart" [disabled]="jewel.stock === 0">Añadir a la Cesta de Compra</button>
+                <button class="button__cart" [disabled]="jewel.stock === 0" (click)="onAddToCart()">
+                    Añadir a la Cesta de Compra
+                </button>
             </div>
         </div>
     } @else {
