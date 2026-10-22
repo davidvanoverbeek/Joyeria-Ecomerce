@@ -11,12 +11,12 @@ export const routes: Routes = [
         path: 'catalog',
         loadComponent: () => import('./features/catalog/catalog.component')
             .then(m => m.CatalogComponent)
-    }
-    /*{
-        path: 'catalog/:id',
-        loadComponent: () => import('./features/product-detail/product-detail.component')
-            .then(m => m.ProductDetailComponent)
     },
+    {
+        path: 'catalog/:id',
+        loadComponent: () => import('./features/catalog/jewel-detail/jewel-detail.component')
+            .then(m => m.JewelDetailComponent)
+    }/*,
     {
         path: '',
         loadComponent: () => import('./features/cart/cart.component')

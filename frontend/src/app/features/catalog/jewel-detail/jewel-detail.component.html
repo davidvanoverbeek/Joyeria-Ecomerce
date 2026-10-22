@@ -1,0 +1,39 @@
+<div class="detail__container">
+    <a routerLink="/catalog" class="button__back">
+        ← Volver al Catálogo
+    </a>
+
+    @if (jewerlyService.selectedJewel(); as jewel) {
+        <div class="detail__card">
+            <div class="detail__image-wrapper">
+                <img [src]="jewel.imageUrl || 'assets/images/placeholder.jpg'" [alt]="jewel.name">
+            </div>
+
+            <div class="detail__info">
+                <span class="category">{{ jewel.category }}</span>
+                <h1>{{ jewel.name }}</h1>
+
+                <p class="price">{{ jewel.price | currency: 'EUR':'symbol':'1.2-2' }}</p>
+
+                <div class="divider"></div>
+
+                <p class="description__title">Descripcion de la pieza</p>
+                <p class="description">{{ jewel.description }}</p>
+
+                <div class="stock__status">
+                    @if (jewel.stock > 0) {
+                        <span class="stock in-stock">✓ Disponible {{ jewel.stock }} unidades</span>
+                    } @else {
+                        <span class="stock out-of-stock">✕ Agotado temporalmente</span>
+                    }
+                </div>
+
+                <button class="button__cart" [disabled]="jewel.stock === 0">Añadir a la Cesta de Compra</button>
+            </div>
+        </div>
+    } @else {
+        <div class="detail__loading">
+            <p>Cargando los detalles de esta pieza exclusiva...</p>
+        </div>
+    }
+</div>
