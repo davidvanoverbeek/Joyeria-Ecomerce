@@ -1,5 +1,5 @@
-import { inject, Injectable, OnInit, signal } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
+import { inject, Injectable, signal } from "@angular/core";
 import { Observable } from "rxjs";
 import { JewerlyItem, PaginatedResponse } from "../models/ecomerce.models";
 

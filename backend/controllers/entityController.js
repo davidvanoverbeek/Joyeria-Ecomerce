@@ -35,7 +35,7 @@ const writeData = (data, table) => {
 // GET /api/entities/:id -> Devuelve una joya específica para la Vista de Detalles
 exports.getEntityById = (req, res) => {
   const { id } = req.params;
-  const table = req.query.table || "jewelry"; // Por defecto apunta a jewelry.json
+  const table = req.query.table || "jewelry"; // Por defecto apunta a -> jewelry.json
   const data = readData(table);
 
   const entity = data.entities.find((e) => e.id === id);
@@ -49,14 +49,20 @@ exports.getEntityById = (req, res) => {
 
 // GET /api/paginated-entities -> Catálogo Paginado adaptado a Angular
 exports.getPaginatedEntities = (req, res) => {
-  const table = req.query.table || "jewelry"; 
+  const table = req.query.table || "jewelry"; // Por defecto apunta a -> jewerly.json
   const page = parseInt(req.query.page) || 1;
   const limit = parseInt(req.query.limit) || 6;
-  const sortField = req.query.sortField || "createdAt";
+  const sortField = req.query.sortField || "id";
   const sortOrder = req.query.sortOrder || "desc";
   const searchTerm = req.query.search || "";
 
   const data = readData(table);
+
+  // Verificación de seguridad si no hay registros cargados fisicamente
+  if (!data.entities ||data.entities.length === 0) {
+    return res.json({ data: [], total: 0, page, limit });
+  }
+
   let filteredEntities = [...data.entities];
 
   // Filtro de búsqueda de texto integrado
@@ -81,9 +87,10 @@ exports.getPaginatedEntities = (req, res) => {
   const endIndex = page * limit;
   const paginatedEntities = filteredEntities.slice(startIndex, endIndex);
 
-  // 💎 Sincronización Estricta con PaginatedResponse<T> del Frontend
+  // Sincronización Estricta con PaginatedResponse<T> del Frontend
   res.json({
     data: paginatedEntities,
+    entities: paginatedEntities,
     total: filteredEntities.length,
     page,
     limit
@@ -92,13 +99,13 @@ exports.getPaginatedEntities = (req, res) => {
 
 // Métodos CRUD globales (Para uso del panel de administración protegido)
 exports.getAllEntities = (req, res) => {
-  const table = req.query.table || "jewelry";
+  const table = req.query.table || "jewelry"; // Por defecto apunta a -> jewerly.json
   const data = readData(table);
   res.json(data.entities);
 };
 
 exports.createEntity = (req, res) => {
-  const table = req.query.table || "jewelry";
+  const table = req.query.table || "jewelry"; // Por defecto apunta a -> jewerly.json
   const data = readData(table);
   const newEntity = {
     id: uuidv4(),
@@ -117,7 +124,7 @@ exports.createEntity = (req, res) => {
 
 exports.updateEntity = (req, res) => {
   const { id } = req.params;
-  const table = req.query.table || "jewelry";
+  const table = req.query.table || "jewelry"; // Por defecto apunta a -> jewerly.json
   const data = readData(table);
   const index = data.entities.findIndex((e) => e.id === id);
 
@@ -143,7 +150,7 @@ exports.updateEntity = (req, res) => {
 
 exports.deleteEntity = (req, res) => {
   const { id } = req.params;
-  const table = req.query.table || "jewelry";
+  const table = req.query.table || "jewelry"; // Por defecto apunta a -> jewerly.json
   const data = readData(table);
   const index = data.entities.findIndex((e) => e.id === id);
 

@@ -1,0 +1,31 @@
+{
+  "entities": [
+    {
+      "id": "1",
+      "name": "Anillo de Compromiso Solitario Oro",
+      "description": "Exclusivo anillo de compromiso tallado en oro amarillo de 18 quilates con un espectacular diamante central de corte brillante.",
+      "price": 1250,
+      "imageUrl": "https://unsplash.com",
+      "stock": 5,
+      "category": "Anillos"
+    },
+    {
+      "id": "2",
+      "name": "Colgante Lágrima de Zafiro Real",
+      "description": "Sofisticada gargantilla de oro blanco que sostiene un zafiro azul profundo en forma de lágrima, rodeado por un pavé de diamantes.",
+      "price": 890,
+      "imageUrl": "https://unsplash.com",
+      "stock": 3,
+      "category": "Collares"
+    },
+    {
+      "id": "3",
+      "name": "Pendientes de Perlas Australianas",
+      "description": "Elegantes pendientes colgantes con perlas cultivadas del Mar del Sur y cierres de alta seguridad en oro blanco de 18 quilates.",
+      "price": 450,
+      "imageUrl": "https://unsplash.com",
+      "stock": 8,
+      "category": "Pendientes"
+    }
+  ]
+}
