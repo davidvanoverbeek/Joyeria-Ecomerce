@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, OnDestroy, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -6,6 +6,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { AuthService } from '@app/core/services/auth.service';
 import { LocationService } from '@app/core/services/location.service';
 import { Country, Comunity, Province, AuthCredentials } from '../../../core/models/ecomerce.models';
+import { Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-signup',
@@ -14,11 +15,12 @@ import { Country, Comunity, Province, AuthCredentials } from '../../../core/mode
   templateUrl: './signup.component.html',
   styleUrl: './signup.component.scss'
 })
-export class SignupComponent implements OnInit {
+export class SignupComponent implements OnInit, OnDestroy {
   private formBuilder = inject(NonNullableFormBuilder);
   private authService = inject(AuthService);
   private locationService = inject(LocationService);
   private router = inject(Router);
+  private destroy$ = new Subject<void>();
 
   errorMessage = '';
 
@@ -40,52 +42,67 @@ export class SignupComponent implements OnInit {
     this.listenToLocationChanges(); // 🚀 Inicializa todas las escuchas de la cascada
   }
 
-  loadCountries(): void {
-    this.locationService.getCountries().subscribe({
-      next: (data: Country[]) => this.countries.set(data),
-      error: (err: unknown) => console.error('Error cargando paises: ', err)
-    });
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
-  listenToLocationChanges(): void {
-    // 🌍 1. Escucha de cambios en el selector de País
-    this.signupForm.controls.countryId.valueChanges.subscribe({
-      next: (countryId) => {
-        if (countryId) {
-          // Si el usuario selecciona un país válido, cargamos las comunidades autónomas
-          this.locationService.getComunities().subscribe({
-            next: (data: Comunity[]) => this.comunities.set(data),
-            error: (err: unknown) => console.error('Error cargando comunidades: ', err)
-          });
-        } else {
-          // Si el país se deselecciona o vuelve a estar vacío, limpiamos y bloqueamos todo lo inferior
-          this.comunities.set([]);
-          this.provinces.set([]);
-          this.signupForm.controls.comunityId.setValue('');
-          this.signupForm.controls.provinceId.setValue('');
-        }
+  loadCountries(): void {
+    this.locationService.getCountries()
+      .pipe(takeUntil(this.destroy$))
+        .subscribe({
+          next: (data: Country[]) => this.countries.set(data),
+          error: (err: unknown) => console.error('Error cargando paises: ', err)
+        });
       }
-    });
 
-    // 🏛️ 2. Escucha de cambios en el selector de Comunidad Autónoma
-    this.signupForm.controls.comunityId.valueChanges.subscribe({
-      next: (comunityId) => {
-        if (comunityId) {
-          this.loadProvinces(comunityId);
-        } else {
-          this.provinces.set([]);
-          this.signupForm.controls.provinceId.setValue('');
+  listenToLocationChanges(): void {
+    // 1. Escucha de cambios en el selector de País
+    this.signupForm.controls.countryId.valueChanges
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (countryId) => {
+          if (countryId) {
+            // Si el usuario selecciona un país válido, cargamos las comunidades autónomas
+            this.locationService.getComunities()
+              .pipe(takeUntil(this.destroy$))
+              .subscribe({
+                next: (data: Comunity[]) => this.comunities.set(data),
+                error: (err: unknown) => console.error('Error cargando comunidades: ', err)
+              });
+          } else {
+            // Si el país se deselecciona o vuelve a estar vacío, limpiamos y bloqueamos todo lo inferior
+            this.comunities.set([]);
+            this.provinces.set([]);
+            this.signupForm.controls.comunityId.setValue('');
+            this.signupForm.controls.provinceId.setValue('');
+          }
         }
-      }
-    });
+      });
+
+    // 2. Escucha de cambios en el selector de Comunidad Autónoma
+    this.signupForm.controls.comunityId.valueChanges
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (comunityId) => {
+          if (comunityId) {
+            this.loadProvinces(comunityId);
+          } else {
+            this.provinces.set([]);
+            this.signupForm.controls.provinceId.setValue('');
+          }
+        }
+      });
   }
 
   loadProvinces(comunityId: string): void {
     this.signupForm.controls.provinceId.setValue('');
-    this.locationService.getProvincesByComunities(comunityId).subscribe({
-      next: (data: Province[]) => this.provinces.set(data),
-      error: (err: unknown) => console.error('Error cargando provincias: ', err)
-    });
+    this.locationService.getProvincesByComunities(comunityId)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (data: Province[]) => this.provinces.set(data),
+        error: (err: unknown) => console.error('Error cargando provincias: ', err)
+      });
   }
 
   onSubmit(): void {
@@ -105,14 +122,16 @@ export class SignupComponent implements OnInit {
       provinceId: rawValues.provinceId
     };
 
-    this.authService.signup(credentials).subscribe({
-      next: (response) => {
-        console.log('Registro completado con éxito: ', response);
-        this.router.navigate(['/catalog']);
-      },
-      error: (err: HttpErrorResponse) => {
-        this.errorMessage = err.error?.message || 'Ocurrio un error durante el registro. Intentalo de nuevo.';
-      }
-    });
+    this.authService.signup(credentials)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (response) => {
+          console.log('Registro completado con éxito: ', response);
+          this.router.navigate(['/catalog']);
+        },
+        error: (err: HttpErrorResponse) => {
+          this.errorMessage = err.error?.message || 'Ocurrio un error durante el registro. Intentalo de nuevo.';
+        }
+      });
   }
 }

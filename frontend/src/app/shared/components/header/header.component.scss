@@ -1,0 +1,139 @@
+$color-oro: #d4af37;
+$color-oscuro: #1a1a1a;
+$color-texto: #666;
+$color-borde: #eae6e1;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid $color-borde;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+
+  &__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__logo {
+    font-family: 'Playfair Display', serif, sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: $color-oscuro;
+    text-decoration: none;
+    letter-spacing: 2px;
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+
+    .logo__sub {
+      font-size: 0.65rem;
+      letter-spacing: 4px;
+      color: $color-oro;
+      margin-top: 2px;
+      font-weight: 400;
+    }
+  }
+
+  &__nav {
+    display: flex;
+    gap: 2rem;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+}
+
+.nav__link {
+  color: $color-texto;
+  text-decoration: none;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 500;
+  transition: color 0.2s;
+  padding-bottom: 4px;
+  border-bottom: 1px solid transparent;
+
+  &:hover, &.active {
+    color: $color-oscuro;
+    border-color: $color-oro;
+  }
+}
+
+.user__greeting {
+  font-size: 0.9rem;
+  color: $color-texto;
+  font-style: italic;
+  border-right: 1px solid $color-borde;
+  padding-right: 1rem;
+}
+
+.button__logout {
+  background: none;
+  border: none;
+  color: $color-texto;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  &:hover { color: #ec5959; }
+}
+
+.button__signup {
+  background-color: $color-oscuro;
+  color: white;
+  text-decoration: none;
+  padding: 0.5rem 1.2rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: background-color 0.2s;
+  &:hover { background-color: $color-oro; }
+}
+
+.header__cart {
+  position: relative;
+  color: $color-oscuro;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+
+  &:hover {
+    color: $color-oro;
+  }
+
+  .icon__cart {
+    width: 26px;
+    height: 26px;
+  }
+
+  .cart__badge {
+    position: absolute;
+    top: -5px;
+    right: -8px;
+    background-color: $color-oro;
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+}
