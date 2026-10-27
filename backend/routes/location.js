@@ -4,7 +4,7 @@ const locationController = require("../controllers/locationController");
 
 /**
  * @swagger
- * /location/countries:
+ * /api/location/countries:
  *   get:
  *     summary: Get all countries
  *     description: Retrieve a list of all countries with their ISO codes
@@ -40,7 +40,7 @@ router.get("/countries", locationController.getCountries);
 
 /**
  * @swagger
- * /location/comunities:
+ * /api/location/comunities:
  *   get:
  *     summary: Get all autonomous comunities
  *     description: Retrieve a list of all Spanish autonomous comunities
@@ -74,7 +74,7 @@ router.get("/comunities", locationController.getCommunities);
 
 /**
  * @swagger
- * /location/provinces/{comunityId}:
+ * /api/location/provinces/{comunityId}:
  *   get:
  *     summary: Get provinces by comunity ID
  *     description: Retrieve a list of provinces that belong to a specific autonomous comunity
@@ -119,9 +119,6 @@ router.get("/comunities", locationController.getCommunities);
  *             schema:
  *               $ref: '#/components/schemas/Error'
  */
-router.get(
-  "/provinces/:comunityId",
-  locationController.getProvincesByCommunity
-);
+router.get("/provinces/:comunityId", locationController.getProvincesByCommunity);
 
 module.exports = router;

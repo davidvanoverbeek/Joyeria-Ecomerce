@@ -3,10 +3,11 @@ import { CommonModule } from '@angular/common';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
 import { AuthService } from '@app/core/services/auth.service';
 import { LocationService } from '@app/core/services/location.service';
 import { Country, Comunity, Province, AuthCredentials } from '../../../core/models/ecomerce.models';
-import { Subject, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-signup',
@@ -20,6 +21,7 @@ export class SignupComponent implements OnInit, OnDestroy {
   private authService = inject(AuthService);
   private locationService = inject(LocationService);
   private router = inject(Router);
+
   private destroy$ = new Subject<void>();
 
   errorMessage = '';
@@ -39,7 +41,7 @@ export class SignupComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.loadCountries();
-    this.listenToLocationChanges(); // 🚀 Inicializa todas las escuchas de la cascada
+    this.listenToLocationChanges(); // Inicializa la cascada País -> Comunidad -> Provincia
   }
 
   ngOnDestroy(): void {
@@ -50,20 +52,20 @@ export class SignupComponent implements OnInit, OnDestroy {
   loadCountries(): void {
     this.locationService.getCountries()
       .pipe(takeUntil(this.destroy$))
-        .subscribe({
-          next: (data: Country[]) => this.countries.set(data),
-          error: (err: unknown) => console.error('Error cargando paises: ', err)
-        });
-      }
+      .subscribe({
+        next: (data: Country[]) => this.countries.set(data),
+        error: (err: unknown) => console.error('Error cargando paises: ', err)
+      });
+  }
 
   listenToLocationChanges(): void {
-    // 1. Escucha de cambios en el selector de País
+    // 1. Escucha de cambios en País
     this.signupForm.controls.countryId.valueChanges
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (countryId) => {
           if (countryId) {
-            // Si el usuario selecciona un país válido, cargamos las comunidades autónomas
+            // Carga comunidades solo si hay un país seleccionado
             this.locationService.getComunities()
               .pipe(takeUntil(this.destroy$))
               .subscribe({
@@ -71,7 +73,7 @@ export class SignupComponent implements OnInit, OnDestroy {
                 error: (err: unknown) => console.error('Error cargando comunidades: ', err)
               });
           } else {
-            // Si el país se deselecciona o vuelve a estar vacío, limpiamos y bloqueamos todo lo inferior
+            // Limpieza si el país vuelve a estar vacío
             this.comunities.set([]);
             this.provinces.set([]);
             this.signupForm.controls.comunityId.setValue('');
@@ -80,7 +82,7 @@ export class SignupComponent implements OnInit, OnDestroy {
         }
       });
 
-    // 2. Escucha de cambios en el selector de Comunidad Autónoma
+    // 2. Escucha de cambios en Comunidad Autónoma
     this.signupForm.controls.comunityId.valueChanges
       .pipe(takeUntil(this.destroy$))
       .subscribe({
@@ -111,16 +113,7 @@ export class SignupComponent implements OnInit, OnDestroy {
       return;
     }
 
-    const rawValues = this.signupForm.getRawValue();
-
-    const credentials: AuthCredentials = {
-      email: rawValues.email,
-      password: rawValues.password,
-      name: rawValues.name,
-      countryId: rawValues.countryId,
-      comunityId: rawValues.comunityId,
-      provinceId: rawValues.provinceId
-    };
+    const credentials = this.signupForm.getRawValue() as AuthCredentials;
 
     this.authService.signup(credentials)
       .pipe(takeUntil(this.destroy$))

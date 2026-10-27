@@ -17,9 +17,9 @@ app.use(express.json({ limit: "50mb" }));
 app.use(express.urlencoded({ extended: false, limit: "50mb" }));
 
 // API Routes
+app.use("/api/auth", authRoutes);
+app.use("/api/location", locationRoutes);
 app.use("/api", apiRoutes);
-app.use("/auth", authRoutes);
-app.use("/location", locationRoutes);
 
 // Swagger JSON
 app.get("/api-docs.json", (req, res) => {

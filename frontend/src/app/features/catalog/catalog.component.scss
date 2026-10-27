@@ -5,6 +5,109 @@ $color-mutado: #8c857b;
 $color-borde: #eae6e1;
 $fondo-claro: #fcfbfa;
 
+.catalog__filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  background: #ffffff;
+  border: 1px solid #eae6e1;
+  padding: 1.5rem 2rem;
+  border-radius: 4px;
+  margin-bottom: 3rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.01);
+}
+
+.filter {
+  &__search {
+    flex: 1;
+    min-width: 280px;
+
+    .input__search {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid #ccc6be;
+      border-radius: 4px;
+      font-size: 0.95rem;
+      background-color: #faf9f7;
+      color: #1a1a1a;
+      transition: border-color 0.2s;
+
+      &:focus {
+        outline: none;
+        border-color: #d4af37;
+      }
+    }
+  }
+
+  // 🏛️ Contenedor de los botones clicables divididos
+  &__categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem; // Espaciado elegante entre botones
+  }
+
+  &__price-range {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 200px;
+    font-size: 0.85rem;
+    color: #4a4a4a;
+
+    strong {
+      color: #d4af37;
+      font-size: 0.95rem;
+    }
+
+    .input__range {
+      accent-color: #d4af37;
+      cursor: pointer;
+    }
+  }
+}
+
+.button__filter-category {
+  background-color: transparent;
+  border: 1px solid #ccc6be;
+  padding: 0.6rem 1.4rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  transition: all 0.2s ease-in-out;
+  color: #666;
+
+  // Efecto sutil al pasar el ratón por encima
+  &:hover {
+    border-color: #1a1a1a;
+    color: #1a1a1a;
+    background-color: #faf9f7;
+  }
+
+  // 🌟 Estado seleccionado de la categoría activa
+  &.active {
+    background-color: #1a1a1a;
+    border-color: #1a1a1a;
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.catalog__no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 4rem 1rem;
+  color: #8c857b;
+  font-style: italic;
+  border: 1px dashed #eae6e1;
+  background-color: #ffffff;
+  border-radius: 4px;
+}
+
 .catalog {
   &__container {
     max-width: 1200px;

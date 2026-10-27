@@ -4,8 +4,45 @@
     <p>Piezas exclusivas diseñadas para brillar en tus momentos más especiales.</p>
   </div>
 
+  <section class="catalog__filter-bar">
+    <div class="filter__search">
+      <input 
+        type="text" 
+        [(ngModel)]="searchQuery" 
+        placeholder="Buscar anillo, collar, pendientes..."
+        class="input__search"
+      >
+    </div>
+
+    <div class="filter__categories">
+      @for (cat of category; track category) {
+        <button
+          type="button"
+          (click)="setCategory(cat)"
+          [class.active]="selectedCategory() === cat"
+          class="button__filter-category"
+        >
+          {{ cat }}
+        </button>
+      }
+    </div>
+
+    <div class="filter__price-range">
+      <label for="priceRange">Precio máximo: <strong>{{ maxPrice() | currency: 'EUR':'symbol':'1.0-0'}}</strong></label>
+      <input
+        id="priceRange"
+        type="range" 
+        min="0" 
+        max="3000"
+        step="50"
+        [(ngModel)]="maxPrice"
+        class="input__range"
+      >
+    </div>
+  </section>
+
   <div class="products__grid">
-    @for (jewel of jewels(); track jewel.id) {
+    @for (jewel of filteredJewels(); track jewel.id) {
       <article class="product__card">
         <div class="image__wrapper">
           <img [src]="jewel.imageUrl || 'assets/images/placeholder.jpg'" [alt]="jewel.name">
@@ -23,11 +60,13 @@
         </div>
       </article>
     } @empty {
-      <p class="subtitle">No hay joyas disponibles en este momento. Vuelve pronto.</p>
+      <div class="catalog__no-results">
+        <p>No se encontraron piezas exclusivas que coincidan con los criterios de busqueda.</p>
+      </div>
     }
   </div>
 
-  @if (totalPages() > 1) {
+  @if (totalPages() > 1 && filteredJewels().length > 0) {
     <div class="pagination">
       <button (click)="changePage(currentPage() - 1)" [disabled]="currentPage() === 1">
         Anterior
