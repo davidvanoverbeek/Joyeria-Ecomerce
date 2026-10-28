@@ -18,9 +18,9 @@ export class CartService {
         this.cartItemsSignal().reduce((acc, item) => acc + item.quantity, 0)
     );
 
-    totalPrice = computed(() => {
+    totalPrice = computed(() => 
         this.cartItemsSignal().reduce((acc, item) => acc + (item.product.price * item.quantity), 0)
-    });
+    );
 
     addToCart(product: JewerlyItem): void {
         const currentItems = this.cartItemsSignal();

@@ -16,12 +16,7 @@ export const routes: Routes = [
         path: 'catalog/:id',
         loadComponent: () => import('./features/catalog/jewel-detail/jewel-detail.component')
             .then(m => m.JewelDetailComponent)
-    }/*,
-    {
-        path: '',
-        loadComponent: () => import('./features/cart/cart.component')
-            .then(m => m.CartComponent)
-    }*/,
+    },
     {
         path: 'login',
         component: LoginComponent
@@ -35,7 +30,12 @@ export const routes: Routes = [
             )
     },
     {
+        path: 'cart',
+        loadComponent: () => import('./features/cart/cart.component')
+            .then(m => m.CartComponent)
+    },
+    {
         path: '**',
         redirectTo: 'catalog'
-    }
+    },
 ];
