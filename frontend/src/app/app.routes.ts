@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { LoginComponent } from './features/auth/login/login.component';
+import { authGuard } from '../app/core/guards/auth.guards';
 
 export const routes: Routes = [
     {
@@ -31,11 +32,12 @@ export const routes: Routes = [
     },
     {
         path: 'cart',
+        canActivate: [authGuard],
         loadComponent: () => import('./features/cart/cart.component')
             .then(m => m.CartComponent)
     },
     {
         path: '**',
-        redirectTo: 'catalog'
+        redirectTo: ''
     },
 ];
