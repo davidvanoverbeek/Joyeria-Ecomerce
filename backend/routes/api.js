@@ -3,6 +3,8 @@ const router = express.Router();
 const entityController = require("../controllers/entityController");
 const commonController = require("../controllers/commonController");
 const auth = require("../middleware/auth");
+const fs = require("fs");
+const path = require("path");
 
 /**
  * @swagger
@@ -418,5 +420,17 @@ router.get("/paginated-entities", entityController.getPaginatedEntities);
  *               $ref: '#/components/schemas/Error'
  */
 router.get("/countries", commonController.getAllCountries);
+
+router.get("/home-content", (req, res) => {
+    const homeDataPath = path.join(__dirname, "../db/home.json");
+
+    try {
+        const data = fs.readFileSync(homeDataPath, "utf-8");
+        res.json(JSON.parse(data));  
+    } catch (error) {
+        console.error("Error leyendo home.json:", error);
+        res.status(500).json({ message: "Error al cargar la portada desde el servidor." });
+    }
+});
 
 module.exports = router;

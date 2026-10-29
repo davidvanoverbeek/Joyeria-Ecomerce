@@ -1,0 +1,24 @@
+{
+  "hero": {
+    "tag": "Exclusividad Hecha Joya",
+    "title": "Dayla Jewels",
+    "description": "Piezas exclusivas moldeadas a mano por maestros orfebres para atesorar tus momentos más eternos.",
+    "imageUrl": "https://unsplash.com"
+  },
+  "slides": [
+    {
+      "imageUrl": "https://unsplash.com",
+      "title": "Alta Orfebrería Artesanal",
+      "subtitle": "Colección Compromiso Perpetuo"
+    },
+    {
+      "imageUrl": "https://unsplash.com",
+      "title": "El Brillo de la Autenticidad",
+      "subtitle": "Gemas de Origen Sostenible Certificado"
+    }
+  ],
+  "gridItems": [
+    { "title": "Anillos de Ley", "tag": "Diseño Clásico", "imageUrl": "https://unsplash.com" },
+    { "title": "Gargantillas Exclusivas", "tag": "Piezas Únicas", "imageUrl": "https://unsplash.com" }
+  ]
+}

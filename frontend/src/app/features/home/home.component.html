@@ -1,0 +1,55 @@
+@if (homeData(); as data) {
+    <div class="home">
+        <section class="hero" [style.backgroundImage]="'linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.2)), url('+data.hero.imageUrl+')'">
+            <div class="hero__Content">
+                <span>{{data.hero.tag}}</span>
+                <h1>{{data.hero.title}}</h1>
+                <p>{{data.hero.description}}</p>
+                <button routerLink="/catalog">Ver Catálogo</button>
+            </div>
+        </section>
+
+        <section class="carousel">
+            <div class="carousel__box">
+                @for (slide of data.slides; track slide.title; let idx = $index) {
+                    <div class="slide" [class.active]="currentSlide() === idx" [style.backgroundImage]="'url('+slide.imageUrl+')'">
+                        <div class="caption">
+                            <h3>{{slide.title}}</h3>
+                            <p>{{slide.subtitle}}</p>
+                        </div>
+                    </div>
+                }
+                <button class="arrow prev" (click)="prevSlide()">&#10094;</button>
+                <button class="arrow next" (click)="nextSlide()">&#10095;</button>
+            </div>
+        </section>
+
+        <section class="grid__section">
+            <div class="grid">
+                @for (item of data.grtidItems; track item.title) {
+                    <div class="card" routerLink="/catalog">
+                        <img [src]="item.imageUrl">
+                        <div class="info">
+                            <span>{{item.tag}}</span>
+                            <h3>{{item.tittle}}</h3>
+                        </div>
+                    </div>
+                }
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="footer__context">
+                <div>
+                    <h3>DAYLA JEWELS</h3>
+                    <p>Alta Joyería de Lujo</p>
+                </div>
+                <div>
+                    <h4>Contacto</h4>
+                    <p>📨 contacto&#64;daylajewels.com</p>
+                    <p>📞 +34 920 012 123</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+}

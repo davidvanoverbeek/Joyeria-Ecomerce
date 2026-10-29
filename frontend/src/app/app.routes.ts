@@ -4,8 +4,8 @@ import { LoginComponent } from './features/auth/login/login.component';
 export const routes: Routes = [
     {
         path: '',
-        redirectTo: 'catalog',
-        pathMatch: 'full'
+        loadComponent: () => import('./features/home/home.component')
+            .then(m => m.HomeComponent)
     },
     {
         path: 'catalog',
