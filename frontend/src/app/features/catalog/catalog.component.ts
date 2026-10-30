@@ -28,6 +28,7 @@ export class CatalogComponent implements OnInit, OnDestroy {
   currentPage =  signal<number>(1);
   totalPages = signal<number>(1);
   pageSize = 12;
+  isLoading = signal<boolean>(true);
 
   filteredJewels = computed(() => {
     let result = this.rawJewels();
@@ -59,19 +60,18 @@ export class CatalogComponent implements OnInit, OnDestroy {
   }
 
   loadJewels(): void {
+    this.isLoading.set(true);
     this.jewerelyService.getPaginated(this.currentPage(), this.pageSize)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (response: any) => {
-          console.log('Datos puros del servidor recibidos con éxito: ', response);
-          const arrayDeJoyas = response.entities || response.data || response;
-          this.rawJewels.set(arrayDeJoyas);
-
-          const totalItems = response.pagination?.total || response.total || 0;
-          this.totalPages.set(Math.ceil(totalItems / this.pageSize) || 1);
+          this.rawJewels.set(response.data || response.entities || []);
+          this.totalPages.set(Math.ceil((response.total || 0) / this.pageSize) || 1);
+          this.isLoading.set(false);
         },
         error: (err) => {
           console.error('Error cargando el catalogo de joyeria:', err);
+          this.isLoading.set(false);
         }
       });
   }

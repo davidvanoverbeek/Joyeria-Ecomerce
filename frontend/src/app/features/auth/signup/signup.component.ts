@@ -64,8 +64,8 @@ export class SignupComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (countryId) => {
-          if (countryId) {
-            // Carga comunidades solo si hay un país seleccionado
+          if (countryId === '1') {
+            // Carga comunidades solo si hay un país seleccionado en este caso España
             this.locationService.getComunities()
               .pipe(takeUntil(this.destroy$))
               .subscribe({

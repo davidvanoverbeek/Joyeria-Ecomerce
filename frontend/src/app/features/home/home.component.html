@@ -11,6 +11,7 @@
 
         <section class="carousel">
             <div class="carousel__box">
+                <button class="arrow prev" (click)="prevSlide()">&#10094;</button>
                 @for (slide of data.slides; track slide.title; let idx = $index) {
                     <div class="slide" [class.active]="currentSlide() === idx" [style.backgroundImage]="'url('+slide.imageUrl+')'">
                         <div class="caption">
@@ -19,7 +20,6 @@
                         </div>
                     </div>
                 }
-                <button class="arrow prev" (click)="prevSlide()">&#10094;</button>
                 <button class="arrow next" (click)="nextSlide()">&#10095;</button>
             </div>
         </section>

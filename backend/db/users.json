@@ -1,3 +1,15 @@
 {
-  "users": []
+  "users": [
+    {
+      "id": "d5552d20-c07c-422d-a5fc-dc4322afc5a3",
+      "name": "David Antonio van Overbeek Crusells",
+      "email": "david.vanoverbeek@alten.es",
+      "password": "$2a$10$Ii5t.xpPhnmZ4gEel711geFYlgtwH2tvUDUBT/Sc0pfMlfP4AhRRK",
+      "countryId": "1",
+      "communityId": "01",
+      "provinceId": "21",
+      "role": "USER",
+      "createdAt": "2026-10-30T16:30:25.222Z"
+    }
+  ]
 }

@@ -41,31 +41,38 @@
     </div>
   </section>
 
-  <div class="products__grid">
-    @for (jewel of filteredJewels(); track jewel.id) {
-      <article class="product__card">
-        <div class="image__wrapper">
-          <img [src]="jewel.imageUrl || 'assets/images/placeholder.jpg'" [alt]="jewel.name">
-        </div>
-        
-        <div class="product__info">
-          <span class="category">{{ jewel.category }}</span>
-          <h3>{{ jewel.name }}</h3>
-          <p class="description">{{ jewel.description }}</p>
-          
-          <div class="price__row">
-            <span class="price">{{ jewel.price | currency:'EUR':'symbol':'1.2-2' }}</span>
-            <a [routerLink]="['/catalog', jewel.id]" class="button__view">Ver Detalles</a>
+  @if (isLoading()) {
+    <div class="catalog__loading-box">
+      <div class="luxury__spinner"></div>
+      <p>Recuperando piezas exclusivas de la cámara acorazada...</p>
+    </div>
+  } @else {
+    <div class="products__grid">
+      @for (jewel of filteredJewels(); track jewel.id) {
+        <article class="product__card">
+          <div class="image__wrapper">
+            <img [src]="jewel.imageUrl || 'assets/images/placeholder.jpg'" [alt]="jewel.name">
           </div>
+        
+          <div class="product__info">
+            <span class="category">{{ jewel.category }}</span>
+            <h3>{{ jewel.name }}</h3>
+            <p class="description">{{ jewel.description }}</p>
+          
+            <div class="price__row">
+              <span class="price">{{ jewel.price | currency:'EUR':'symbol':'1.2-2' }}</span>
+              <a [routerLink]="['/catalog', jewel.id]" class="button__view">Ver Detalles</a>
+            </div>
+          </div>
+        </article>
+      } @empty {
+        <div class="catalog__no-results">
+          <p>No se encontraron piezas exclusivas que coincidan con los criterios de busqueda.</p>
         </div>
-      </article>
-    } @empty {
-      <div class="catalog__no-results">
-        <p>No se encontraron piezas exclusivas que coincidan con los criterios de busqueda.</p>
-      </div>
-    }
-  </div>
-
+      }
+    </div>
+  }
+  
   @if (totalPages() > 1 && filteredJewels().length > 0) {
     <div class="pagination">
       <button (click)="changePage(currentPage() - 1)" [disabled]="currentPage() === 1">
