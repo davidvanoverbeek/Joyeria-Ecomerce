@@ -11,16 +11,25 @@
 
         <section class="carousel">
             <div class="carousel__box">
-                <button class="arrow prev" (click)="prevSlide()">&#10094;</button>
-                @for (slide of data.slides; track slide.title; let idx = $index) {
-                    <div class="slide" [class.active]="currentSlide() === idx" [style.backgroundImage]="'url('+slide.imageUrl+')'">
-                        <div class="caption">
-                            <h3>{{slide.title}}</h3>
-                            <p>{{slide.subtitle}}</p>
+                <div class="carousel__tack" [style.transform]="'translateX(' + (currentSlide() * -100) + '%)'">
+                    @for (slide of data.slides; track slide.title; let idx = $index) {
+                        <div class="carousel__slide" [style.backgroundImage]="'url(' + slide.imageUrl + ')'">
+                            <div class="slide__caption">
+                                <span class="slide__subtitle">{{ slide.subtitle }}</span>
+                                <h2>{{slide.title}}</h2>
+                            </div>
                         </div>
-                    </div>
-                }
-                <button class="arrow next" (click)="nextSlide()">&#10095;</button>
+                    }
+                </div>
+
+                <button class="carousel__arrow prev" (click)="prevSlide()">&#10094;</button>
+                <button class="carousel__arrow next" (click)="nextSlide()">&#10095;</button>
+
+                <div class="carousel__dots">
+                    @for (slide of data.slides; track slide.title; let idx = $index) {
+                        <span class="dot" [class.active]="currentSlide() === idx" (click)="setSlide(idx)"></span>
+                    }
+                </div>
             </div>
         </section>
 
