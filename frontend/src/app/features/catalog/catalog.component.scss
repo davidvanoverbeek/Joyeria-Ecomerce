@@ -5,7 +5,7 @@ $color-mutado: #8c857b;
 $color-borde: #eae6e1;
 $fondo-claro: #fcfbfa;
 
-.catalog__filter-bar {
+.catalog__filter {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -65,6 +65,69 @@ $fondo-claro: #fcfbfa;
       accent-color: #d4af37;
       cursor: pointer;
     }
+  }
+}
+
+.search__suggestions {
+  position: absolute;
+  top: 105%;
+  left: 0;
+  width: 100%;
+  background-color: #ffffff;
+  border: 1px solid #eae6e1;
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(26, 26, 26, 0.12);
+  z-index: 150;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.suggestion {
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.8rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    border-bottom: 1px solid #faf9f7;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &:hover {
+      background-color: #faf9f7;
+    }
+  }
+
+  &__thumb {
+    width: 36px;
+    height: 36px;
+    object-fit: cover;
+    border-radius: 2px;
+    border: 1px solid #eae6e1;
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  &__name {
+    font-size: 0.85rem;
+    color: #1a1a1a;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__price {
+    font-size: 0.75rem;
+    color: #d4af37;
+    font-weight: 600;
   }
 }
 
