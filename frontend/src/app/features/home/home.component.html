@@ -12,7 +12,7 @@
         @if (data.slides.length > 0) {
             <section class="carousel">
                 <div class="carousel__box">
-                    <div class="carousel__tack">
+                    <div class="carousel__tack" [style.transform]="'translateX(-' + (currentSlide() * 50) +'%)'">
                         @for (slide of data.slides; track $index) {
                             <div class="carousel__slide" [class.is-active]="currentSlide() === $index">
                                 <div class="slide__content">

@@ -6,6 +6,11 @@ $color-oscuro: #1a1a1a;
   box-sizing: border-box;
 }
 
+.home {
+  width: 100%;
+  overflow: hidden;
+}
+
 .hero {
   height: 60vh; 
   background-size: cover; 
@@ -14,16 +19,20 @@ $color-oscuro: #1a1a1a;
   justify-content: center; 
   text-align: center; 
   color: #faf9f6;
+  
   &__content { 
     max-width: 600px; 
+  
     span { 
         color: $color-oro; 
         letter-spacing: 2px; 
     } 
+  
     h1 { 
         font-size: 3rem; 
         margin: 0.5rem 0; 
     } 
+  
     button { 
         background: #fff; 
         border: none; 
@@ -55,7 +64,7 @@ $color-oscuro: #1a1a1a;
   .carousel__track {
     display: flex;
     width: 200%;
-    transition: transfrom 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
     gap: 1.5rem;
   }
 
@@ -216,6 +225,7 @@ $color-oscuro: #1a1a1a;
     background: #1a1a1a; 
     color: #ccc;
     padding: 3rem 1rem; 
+
     &__content { 
         max-width: 1200px; 
         margin: 0 auto; 
