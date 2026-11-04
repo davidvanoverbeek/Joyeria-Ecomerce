@@ -33,10 +33,10 @@ const writeUsers = (data) => {
 exports.signup = async (req, res) => {
   try {
     // Captura los parámetros exactos enviados por el FormBuilder de Angular
-    const { email, password, name, countryId, comunityId, provinceId } = req.body;
+    const { email, password, name, surname, countryId, comunityId, provinceId } = req.body;
 
-    if (!email || !password) {
-      return res.status(400).json({ message: "El correo y la contraseña son obligatorios." });
+    if (!email || !password || !name) {
+      return res.status(400).json({ message: "El nombre, el correo y la contraseña son obligatorios." });
     }
     if (!countryId || !comunityId || !provinceId) {
       return res.status(400).json({ message: "Todos los campos de localización son requeridos." });
@@ -55,7 +55,8 @@ exports.signup = async (req, res) => {
     // Creamos el registro del usuario traduciendo limpiamente las propiedades a la semántica del Back
     const newUser = {
       id: uuidv4(), // Evita fallos de 'crypto is not defined'
-      name: name || email.split("@")[0],
+      name: name.trim(),
+      surname: surname ? surname.trim() : '',
       email,
       password: hashedPassword,
       countryId,
@@ -77,6 +78,7 @@ exports.signup = async (req, res) => {
           id: userWithoutPassword.id,
           email: userWithoutPassword.email,
           name: userWithoutPassword.name,
+          suename: userWithoutPassword.surname,
           role: userWithoutPassword.role
         },
         token

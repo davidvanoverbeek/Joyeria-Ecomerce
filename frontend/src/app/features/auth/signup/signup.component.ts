@@ -32,6 +32,7 @@ export class SignupComponent implements OnInit, OnDestroy {
 
   signupForm = this.formBuilder.group({
     name: ['', [Validators.required, Validators.minLength(3)]],
+    suename: [''],
     email: ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required, Validators.minLength(8)]],
     countryId: ['', [Validators.required]],
@@ -118,9 +119,8 @@ export class SignupComponent implements OnInit, OnDestroy {
     this.authService.signup(credentials)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
-        next: (response) => {
-          console.log('Registro completado con éxito: ', response);
-          this.router.navigate(['/catalog']);
+        next: () => {
+          window.location.href = '/catalog';
         },
         error: (err: HttpErrorResponse) => {
           this.errorMessage = err.error?.message || 'Ocurrio un error durante el registro. Intentalo de nuevo.';

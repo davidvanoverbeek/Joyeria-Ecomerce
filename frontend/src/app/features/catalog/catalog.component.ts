@@ -5,7 +5,6 @@ import { FormsModule } from '@angular/forms';
 import { JewerlyItem } from '@app/core/models/ecomerce.models';
 import { JewerlyService } from '@app/core/services/jewerly.service';
 import { Subject, takeUntil } from 'rxjs';
-import { debounceTime, distinctUntilChanged } from 'rxjs';
 
 @Component({
   selector: 'app-catalog',
@@ -18,15 +17,13 @@ export class CatalogComponent implements OnInit, OnDestroy {
   private jewerelyService = inject(JewerlyService);
   private router = inject(Router);
   private destroy$ = new Subject<void>();
-  private searchSubject = new Subject<string>();
 
   rawJewels = signal<JewerlyItem[]>([]);
   searchQuery = signal<string>('');
   selectedCategory = signal<string>('Todas');
   maxPrice = signal<number>(3000);
-  suggestions = signal<JewerlyItem[]>([]);
 
-  category = ['Todas', 'Anillos', 'Collares', 'Pendientes', 'Pulseras'];
+  category = ['Anillos', 'Collares', 'Pendientes', 'Pulseras'];
 
   currentPage =  signal<number>(1);
   totalPages = signal<number>(1);
@@ -55,46 +52,11 @@ export class CatalogComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.loadJewels();
-    this.setupSearchDebounce();
   }
 
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
-  }
-
-  setupSearchDebounce(): void {
-    this.searchSubject.pipe(
-      debounceTime(300),
-      distinctUntilChanged(),
-      takeUntil(this.destroy$)
-    ).subscribe(value => {
-      const term = value.trim().toLowerCase();
-      if (term.length >= 2) {
-        const matches = this.rawJewels().filter(j =>
-          j.name.toLowerCase().includes(term) ||
-          j.category.toLowerCase().includes(term)
-        );
-        this.suggestions.set(matches.slice(0, 5));
-      } else {
-        this.suggestions.set([]);
-      }
-    });
-  }
-
-  onSearchInput(value: string): void {
-    this.searchQuery.set(value);
-    this.searchSubject.next(value);
-  }
-
-  selectedSuggestion(jewel: JewerlyItem): void {
-    this.suggestions.set([]);
-    this.searchQuery.set('');
-    this.router.navigate(['/catalog', jewel.id]);
-  }
-
-  closeSuggestions(): void {
-    setTimeout(() => this.suggestions.set([]), 200);
   }
 
   loadJewels(): void {

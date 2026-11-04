@@ -12,8 +12,8 @@ import { CartService } from '@app/core/services/cart.service';
   styleUrl: './header.component.scss'
 })
 export class HeaderComponent {
-  protected authService = inject(AuthService);
-  protected cartService = inject(CartService);
+  public authService = inject(AuthService);
+  public cartService = inject(CartService);
   private router = inject(Router);
 
   onLogout(): void {

@@ -9,7 +9,7 @@ $color-oscuro: #1a1a1a;
   display: flex; align-items: center; 
   justify-content: center; 
   text-align: center; 
-  color: #fff;
+  color: #faf9f6;
   &__content { 
     max-width: 600px; 
     span { 
@@ -31,70 +31,134 @@ $color-oscuro: #1a1a1a;
 }
 
 .carousel {
-  border-top: 1px solid $color-borde;
-  border-bottom: 1px solid $color-borde;
-  background-color: $color-oscuro;
+  position: relative;
+    width: 100%;
+    max-width: 1200px;
+    margin: 3rem auto;
+    overflow: hidden;
+    border-radius: 16px;
+    background-color: #fcfbfa;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 
   .carousel__box {
-    position: relative;
-    height: 60vh;
-    overflow: hidden;
     width: 100%;
+    overflow: hidden;
   }
 
   .carousel__track {
     display: flex;
-    width: 100%;
-    height: 100%;
     transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-    will-change: transform;
+    width: 100%;
   }
 
   .carousel__slide {
-    flex: 0 0 100%;
-    width: 100%;
-    height: 100%;
-    background-size: cover;
-    background-position: center;
-    position: relative;
-    display: flex;
+    min-width: 100%;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
     align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 0 10%;
+    padding: 5rem 4rem;
+    gap: 4rem;
 
-    &::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      z-index: 1;
+    @media (max-width: 900px) {
+      grid-template-rows: 1fr;
+      padding: 3rem 2rem;
+      text-align: center;
     }
-  }
 
-  .slide__caption {
-    position: relative;
-    z-index: 2;
-    color: white;
-    max-width: 650px;
-    animation: fadeIn textUp 0.8s ease-out;
+  .slide__content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
 
     .slide__subtitle { 
       color: $color-oro; 
       font-size: 0.9rem; 
       text-transform: uppercase; 
       letter-spacing: 3px;
-      display: block;
-      margin-bottom: 0.75rem;
+      font-weight: 600;
     }
-    
-    h2 { 
-      font-family: 'Playfair Display', serif; 
-      font-size: 2.5rem; 
+
+    .slide__title { 
+      font-family: 'Playfair Display', serif, Georgia; 
+      font-size: 3rem; 
       margin: 0; 
       font-weight: 400;
-      letter-spacing: 1px;
       line-height: 1.3;
+
+      @media (max-width: 768px) {
+        font-size: 2.2rem;
+      }
+    }
+
+    .slide__description {
+      font-size: 1.1rem;
+      color: #6a6a6a;
+      line-height: 1.6;
+      max-width: 500px;
+
+      @media (max-width: 900px) {
+        margin: 0 auto;
+      }
+    }
+
+    .slide__contact {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.8rem 2.2rem;
+      background-color: #1a1a1a;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 2px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+      width: fit-content;
+
+      @media (max-width: 900px) {
+        margin: 1rem auto 0 auto;
+      }
+
+      &::hover {
+        background-color: #b89753;
+        transform: translateY(-2px);
+      }
+    }
+
+    .slide__image {
+      width: 100%;
+      height: 400px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      .slide__placeholder {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #f3efe6 0%, #e6dfd1 100%);
+        border-radius: 8px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.03);
+        border: 1px solid rgba(184, 151, 83, 0.2);
+
+        .visual__brand {
+          font-size: 0.8rem;
+          letter-spacing: 4px;
+          color: $color-oro;
+          font-weight: 600;
+        }
+
+        .visual__item {
+          font-size: 2rem;
+          font-family: serif;
+          color: $color-oro;
+          align-self: flex-end;
+          opacity: 0.6;
+        }
+      }
     }
   }
 
@@ -102,56 +166,65 @@ $color-oscuro: #1a1a1a;
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    z-index: 20;
-    background: rgba(26, 26, 26, 0.2);
-    backdrop-filter: blur(4px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: white;
+    z-index: 10;
+    background-color: rgba(255, 255, 255, 0.9);
+    border: 1px solid $color-borde;
+    border-radius: 50%;
+    color: #1c1c1c;
     font-size: 1.5rem;
     cursor: pointer;
-    padding: 1rem 1.25rem;
-    border-radius: 4px;
-    transition: all 0.2s ease;
+    border-radius: 50%;
+    transition: all 0.3s ease;
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 44px;
+    height: 44px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
 
     &:hover { 
       color: $color-oro; 
-      background: $color-oscuro;
-      border-color: $color-oro;
+      background-color: $color-oscuro;
+      border-color: $color-borde;
     }
     
-    &.prev { left: 2rem; }
-    &.next { right: 2rem; }
+    &.prev {
+      left: 20px; 
+    }
+
+    &.next {
+      right: 20px; 
+    }
   }
 
   .carousel__dots {
     position: absolute;
-    bottom: 2rem;
+    bottom: 2opx;
     left: 50%;
     transform: translateX(-50%);
-    z-index: 20;
+    z-index: 10;
     display: flex;
-    gap: 0.75rem;
+    gap: 8px;
 
     .dot {
-      width: 10px;
-      height: 10px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background-color: rgba(255, 255, 255, 0.3);
+      border: none;
+      background-color: #d1cbbd;
       cursor: pointer;
-      border: 1px solid transparent;
-      transition: all 0.2s ease;
+      transition: all 0.3s ease;
+      padding: 0;
       
-      &:hover {
-        background-color: rgba(255, 255, 255, 0.6);
-      }
-
-      &.active { 
+      &.is-active { 
         background-color: $color-oro; 
-        transform: scale(1.2);
-        border-color: white;
+        width: 24px;
+        border-radius: 4px;
       }
     }
   }
@@ -204,4 +277,5 @@ $color-oscuro: #1a1a1a;
             color: #fff; 
         } 
     } 
+  }
 }

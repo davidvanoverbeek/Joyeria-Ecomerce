@@ -9,25 +9,9 @@
       <input 
         type="text" 
         [(ngModel)]="searchQuery"
-        (ngModelChange)="onSearchInput($event)"
-        (blur)="closeSuggestions()"
         placeholder="Buscar joya..."
         class="input__search"
       >
-
-      @if (suggestions().length > 0) {
-        <div class="search__suggestions">
-          @for (suggestion of suggestions(); track suggestion.id) {
-            <div class="suggestion__item" (click)="selectedSuggestion(suggestion)">
-              <img [src]="suggestion.imageUrl" [alt]="suggestion.name" class="suggestion__thumb">
-              <div class="suggestion__info">
-                <span class="suggestion__name">{{ suggestion.name }}</span>
-                <span class="suggestion__price">{{ suggestion.price | currency: 'EUR' }}</span>
-              </div>
-            </div>
-          }
-        </div>
-      }
     </div>
 
     <div class="filter__categories">

@@ -9,25 +9,49 @@
             </div>
         </section>
 
-        <section class="carousel">
+        <section class="carousel" *ngIf="homeData() as data">
             <div class="carousel__box">
+            
                 <div class="carousel__tack" [style.transform]="'translateX(' + (currentSlide() * -100) + '%)'">
-                    @for (slide of data.slides; track slide.title; let idx = $index) {
+                    @for (slide of data.slides; track $index) {
                         <div class="carousel__slide" [style.backgroundImage]="'url(' + slide.imageUrl + ')'">
-                            <div class="slide__caption">
+                            <div class="slide__content">
                                 <span class="slide__subtitle">{{ slide.subtitle }}</span>
-                                <h2>{{slide.title}}</h2>
+                                <h2 class="slide__title">{{slide.title}}</h2>
+                                <p class="slide__description">{{ slide.description }}</p>
+                                <a [routerLink]="slide.link ||'/catalog'" class="slide__contact">{{ slide.buttonText || 'Descubrir' }}</a>
+                            </div>
+
+                            <div class="slide__image">
+                                <div class="slide__placeholder">
+                                    <span class="visual__brand">💎 Dayla Jewels</span>
+                                    <span class="visual__item">0{{ $index + 1 }} / 0{{ data.slides.length }}</span>
+                                </div>
                             </div>
                         </div>
                     }
                 </div>
 
-                <button class="carousel__arrow prev" (click)="prevSlide()">&#10094;</button>
-                <button class="carousel__arrow next" (click)="nextSlide()">&#10095;</button>
+                <button class="carousel__ arrow prev" (click)="prevSlide()" aria-label="Anterior">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 4" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5 " />
+                    </svg>
+                </button>
+
+                <button class="carousel__arrow next" (click)="nextSlide()" aria-label="Siguiente">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 4" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                    </svg>
+                </button>
 
                 <div class="carousel__dots">
-                    @for (slide of data.slides; track slide.title; let idx = $index) {
-                        <span class="dot" [class.active]="currentSlide() === idx" (click)="setSlide(idx)"></span>
+                    @for (slide of data.slides; track $index) {
+                        <button
+                        class="dot"
+                            [class.is-active]="currentSlide() === $index"
+                            (click)="setSlide($index)"
+                        >
+                        </button>
                     }
                 </div>
             </div>

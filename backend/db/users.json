@@ -10,6 +10,17 @@
       "provinceId": "21",
       "role": "USER",
       "createdAt": "2026-10-30T16:30:25.222Z"
+    },
+    {
+      "id": "0fb4fdd8-c520-4644-b51f-fe62fce01b22",
+      "name": "David",
+      "email": "davidvanoverbeekcrusells@gmail.com",
+      "password": "$2a$10$7m6fveytbfbAQf924Z3Kx.WpGevl8HCFF20sxiAb62q1AFbnt1c3i",
+      "countryId": "1",
+      "communityId": "01",
+      "provinceId": "14",
+      "role": "USER",
+      "createdAt": "2026-11-04T15:28:52.531Z"
     }
   ]
 }

@@ -1,4 +1,4 @@
-import { Injectable, signal, computed } from "@angular/core";
+import { Injectable, signal, computed, effect } from "@angular/core";
 import { JewerlyItem } from "../models/ecomerce.models";
 
 export interface CartItem {
@@ -10,7 +10,19 @@ export interface CartItem {
     providedIn: 'root'
 })
 export class CartService {
-    private cartItemsSignal = signal<CartItem[]>([]);
+    private readonly STORAGE_KEY = 'jewel-cart';
+
+    private loadFromStorage(): CartItem[] {
+        try {
+            const data = localStorage.getItem(this.STORAGE_KEY);
+            return data ? JSON.parse(data) : [];
+        } catch (error) {
+            console.error('Error al recuperar el carrito del almacenamiento local:', error);
+            return [];
+        }
+    }
+
+    private cartItemsSignal = signal<CartItem[]>(this.loadFromStorage());
 
     cartItems = this.cartItemsSignal.asReadonly();
 
@@ -21,6 +33,12 @@ export class CartService {
     totalPrice = computed(() => 
         this.cartItemsSignal().reduce((acc, item) => acc + (item.product.price * item.quantity), 0)
     );
+
+    constructor() {
+        effect(() => {
+            localStorage.setItem(this.STORAGE_KEY, JSON.stringify(this.cartItemsSignal()));
+        });
+    }
 
     addToCart(product: JewerlyItem): void {
         const currentItems = this.cartItemsSignal();

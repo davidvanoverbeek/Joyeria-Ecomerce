@@ -35,8 +35,6 @@ export class LoginComponent implements OnInit, OnDestroy {
   }
 
   onSubmit(): void {
-    console.log('Intentando hacer login con:', this.loginForm.getRawValue());
-    
     if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched();
       return;
@@ -47,8 +45,8 @@ export class LoginComponent implements OnInit, OnDestroy {
     this.authService.signin(credentials)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
-        next: (response: AuthResponse) => {
-          console.log('Login exitoso:', response);
+        next: (response) => {
+          console.log('Login exitoso:', response)
           this.router.navigate(['/catalog']);
         },
         error: (err: HttpErrorResponse) => {

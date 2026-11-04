@@ -9,6 +9,11 @@ export class JewerlyService {
     private apiUrl = '/api/entities';
 
     selectedJewel = signal<JewerlyItem | null>(null);
+
+    searchSuggestions(query: string): Observable<JewerlyItem[]> {
+        return this.http.get<any>(`/api/paginated-entities?table=jewerly&search=${encodeURIComponent(query)}`);
+    }
+
     getPaginated(page: number, limit: number): Observable<PaginatedResponse<JewerlyItem>> {
         return this.http.get<PaginatedResponse<JewerlyItem>>(`/api/paginated-entities?page=${page}&limit=${limit}`);
     }

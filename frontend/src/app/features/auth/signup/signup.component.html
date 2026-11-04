@@ -11,16 +11,22 @@
 
         <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
 
-            <!-- Nombre Completo -->
+            <!-- Nombre -->
             <div class="form__group">
-                <label for="name">Nombre Completo</label>
-                <input id="name" type="text" formControlName="name" placeholder="Tu nombre">
+                <label for="name">Nombre</label>
+                <input id="name" type="text" formControlName="name" placeholder="Ej: Antonio Mateo">
                 @if (signupForm.controls.name.touched && signupForm.controls.name.errors?.['required']) {
                     <span class="error__text">El nombre es obligatorio.</span>
                 }
                 @if (signupForm.controls.name.touched && signupForm.controls.name.errors?.['minlength']) {
                     <span class="error__text">Debe tener al menos 3 caracteres.</span>
                 }
+            </div>
+
+            <!-- Apellidos -->
+            <div class="form__group">
+                <label for="surname">Apellidos</label>
+                <input id="surname" type="text" formControlName="surname" placeholder="Ej: García López">
             </div>
 
             <!-- Correo Electronico -->

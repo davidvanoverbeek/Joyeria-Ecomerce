@@ -7,18 +7,48 @@
   },
   "slides": [
     {
-      "imageUrl": "https://unsplash.com",
-      "title": "Alta Orfebrería Artesanal",
-      "subtitle": "Colección Compromiso Perpetuo"
+      "subtitle": "Coleccion Destacada",
+      "title": "Alta Joyeria Exclusiva",
+      "description": "Descubre piezas unicas diseñadas con diamantes certificados y metales preciosos de la mas alta pureza",
+      "buttonText": "Explorar Coleccion",
+      "link": "/catalog",
+      "image": "assets/images/slide-1.jpg"
     },
     {
-      "imageUrl": "https://unsplash.com",
-      "title": "El Brillo de la Autenticidad",
-      "subtitle": "Gemas de Origen Sostenible Certificado"
+      "subtitle": "Talleres Propios",
+      "title": "Diseño a Medida",
+      "description": "Creamos la joya de tus sueños desde cero. Un proceso artesanal guiado de la mano de nuestros maestros joyeros",
+      "buttonText": "Diseñar Pieza",
+      "link": "/catalog",
+      "image": "assets/images/slide-2.jpg"
+    },
+    {
+      "subtitle": "Excelencia y Transparencia",
+      "title": "Gemas Certificadas",
+      "description": "Cada piedra preciosa cuenta con un certificado internacional que avala rigurosamente su autenticidad y origen ético",
+      "buttonText": "Conoce Mas",
+      "link": "/catalog",
+      "image": "assets/images/slide-3.jpg"
+    },
+    {
+      "subtitle": "Experiencia Dayla Jewels",
+      "title": "Envio y garantia Global",
+      "description": "Disfruta de envios discretos y asegurados a todo el mundo con certificado de autenticidad y garantia de por vida",
+      "buttonText": "Ver Garantias",
+      "link": "/catalog",
+      "image": "assets/images/slide-4.jpg"
     }
   ],
   "gridItems": [
-    { "title": "Anillos de Ley", "tag": "Diseño Clásico", "imageUrl": "https://unsplash.com" },
-    { "title": "Gargantillas Exclusivas", "tag": "Piezas Únicas", "imageUrl": "https://unsplash.com" }
+    { 
+      "title": "Anillos de Ley",
+      "tag": "Diseño Clásico", 
+      "imageUrl": "https://unsplash.com" 
+    },
+    {
+      "title": "Gargantillas Exclusivas",
+      "tag": "Piezas Únicas", 
+      "imageUrl": "https://unsplash.com" 
+    }
   ]
 }
