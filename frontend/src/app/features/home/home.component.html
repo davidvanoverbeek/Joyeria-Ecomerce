@@ -1,29 +1,30 @@
 @if (homeData(); as data) {
     <div class="home">
-        <!--<section class="hero" [style.backgroundImage]="'linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.2)), url('+data.hero.imageUrl+')'">
-            <div class="hero__Content">
-                <span>{{data.hero.tag}}</span>
-                <h1>{{data.hero.title}}</h1>
-                <p>{{data.hero.description}}</p>
-                <button routerLink="/catalog">Ver Catálogo</button>
-            </div>
-        </section>-->
+        @if (data.hero) {
+            <section class="hero" [style.backgroundImage]="'linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.2)), url(' + data.hero.imageUrl + ')'">
+                <div class="hero__Content">
+                    <span>{{data.hero.tag}}</span>
+                    <h1>{{data.hero.title}}</h1>
+                    <p>{{data.hero.description}}</p>
+                    <button routerLink="/catalog">Ver Catálogo</button>
+                </div>
+            </section>
+        }
 
-        @if (data.slides.length > 0) {
+        @if (data.slides && data.slides.length > 0) {
             <section class="carousel">
                 <div class="carousel__box">
                     <div class="carousel__tack" [style.transform]="'translateX(-' + (currentSlide() * 50) +'%)'">
                         @for (slide of data.slides; track $index) {
-                            <div class="carousel__slide" [class.is-active]="currentSlide() === $index">
-                                <div class="slide__content">
-                                    <span class="slide__subtitle">{{ slide.subtitle }}</span>
-                                    <h2 class="slide__title">{{slide.title}}</h2>
-                                    <p class="slide__description">{{ slide.description }}</p>
-                                    <a [routerLink]="slide.link ||'/catalog'" class="slide__contact">{{ slide.buttonText || 'Descubrir' }}</a>
+                            <div class="carousel__card">
+                                <div class="card__content">
+                                    <span class="card__subtitle">{{ slide.subtitle }}</span>
+                                    <h2 class="card__title">{{slide.title}}</h2>
+                                    <p class="card__description">{{ slide.description }}</p>                                        <a [routerLink]="slide.link ||'/catalog'" class="card__contact">{{ slide.buttonText || 'Descubrir' }}</a>
                                 </div>
 
-                                <div class="slide__image">
-                                    <div class="slide__placeholder">
+                                <div class="card__image">
+                                    <div class="card__placeholder">
                                         <span class="visual__brand">💎 Dayla Jewels</span>
                                         <span class="visual__item">0{{ $index + 1 }}</span>
                                     </div>
@@ -31,7 +32,7 @@
                             </div>
                         }
                     </div>
-
+                    
                     <button class="carousel__arrow prev" (click)="prevSlide()" aria-label="Anterior">
                         ←
                     </button>
