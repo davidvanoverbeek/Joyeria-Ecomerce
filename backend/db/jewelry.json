@@ -20,6 +20,15 @@
     },
     {
       "id": "3",
+      "name": "Anillo Sol de Medianoche",
+      "description": "Imponente anillo de alta joyeria en oro amarillo de 18k con un zafiro amarillo central escoltado por diamantes triangulares.",
+      "price": 1420,
+      "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSyXOMKA-_zdbUY0KtH6pYCgNDHHLTvvijNs7X7dlhVQ&s=10",
+      "stock": 3,
+      "category": "Anillos"
+    },
+    {
+      "id": "4",
       "name": "Colgante Lágrima de Zafiro Real",
       "description": "Sofisticada gargantilla de oro blanco que sostiene un zafiro azul profundo en forma de lágrima, rodeado por un pavé de diamantes.",
       "price": 890,
@@ -28,7 +37,7 @@
       "category": "Collares"
     },
     {
-      "id": "4",
+      "id": "5",
       "name": "Collar Cascade Rose",
       "description": "Diseño vanguardista de oro rosa que simula una cascada de luz sobre el escote, ideal para ocasionesespeciales y grandes eventos.",
       "price": 1750,
@@ -37,7 +46,7 @@
       "category": "Collares"
     },
     {
-      "id": "5",
+      "id": "6",
       "name": "Pendientes de Perlas Australianas",
       "description": "Elegantes pendientes colgantes con perlas cultivadas del Mar del Sur y cierres de alta seguridad en oro blanco de 18 quilates.",
       "price": 450,
@@ -46,15 +55,15 @@
       "category": "Pendientes"
     },
     {
-      "id": "6",
+      "id": "7",
       "name": "Pendiente Cascada de Diamantes",
       "description": "Pendientes largos colgantes diseñados para capturar la luz en cada movimiento con una sofisticacion escandalosa.",
       "price": 3400,
-      "imageUrl": "",
+      "imageUrl": "https://media.bulgari.com/image/upload/c_pad,h_1199,w_1536/q_auto/f_auto/469631.png",
       "stock": 2,
       "category": "Pendientes"
     },
-    {"id": "7",
+    {"id": "8",
       "name": "Pulsera Rigida Bangle Solstice",
       "description": "Brazalete rigido de lineas limpias con detalles de pequeños diamantes incrustados en su seccion frontal de oro amarillo.",
       "price": 1650,
@@ -63,7 +72,7 @@
       "category": "Pulseras"
     },
     {
-      "id": "8",
+      "id": "9",
       "name": "Pulsera Tennis Classic",
       "description": "La clasica pulsera tennis flexible de oro blanco, una pieza indispensable que aporta un brillo continuo alrededor de la muñeca.",
       "price": 2890,

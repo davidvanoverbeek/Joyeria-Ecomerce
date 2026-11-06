@@ -21,7 +21,7 @@ export class CatalogComponent implements OnInit, OnDestroy {
   rawJewels = signal<JewerlyItem[]>([]);
   searchQuery = signal<string>('');
   selectedCategory = signal<string>('Todas');
-  maxPrice = signal<number>(3000);
+  maxPrice = signal<number>(5000);
 
   category = ['Anillos', 'Collares', 'Pendientes', 'Pulseras'];
 
