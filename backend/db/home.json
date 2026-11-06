@@ -3,7 +3,7 @@
     "tag": "Exclusividad Hecha Joya",
     "title": "Dayla Jewels",
     "description": "Piezas exclusivas moldeadas a mano por maestros orfebres para atesorar tus momentos más eternos.",
-    "imageUrl": "https://unsplash.com"
+    "imageUrl": "https://joieriacamps.com/wp-content/uploads/2026/07/portada-movil-coleccion-anillos-de-oro-joyeria-camps-6871.webp"
   },
   "slides": [
     {
@@ -11,44 +11,40 @@
       "title": "Alta Joyeria Exclusiva",
       "description": "Descubre piezas unicas diseñadas con diamantes certificados y metales preciosos de la mas alta pureza",
       "buttonText": "Explorar Coleccion",
-      "link": "/catalog",
-      "image": "assets/images/slide-1.jpg"
+      "link": "/catalog"
     },
     {
       "subtitle": "Talleres Propios",
       "title": "Diseño a Medida",
       "description": "Creamos la joya de tus sueños desde cero. Un proceso artesanal guiado de la mano de nuestros maestros joyeros",
       "buttonText": "Diseñar Pieza",
-      "link": "/catalog",
-      "image": "assets/images/slide-2.jpg"
+      "link": "/catalog"
     },
     {
       "subtitle": "Excelencia y Transparencia",
       "title": "Gemas Certificadas",
       "description": "Cada piedra preciosa cuenta con un certificado internacional que avala rigurosamente su autenticidad y origen ético",
       "buttonText": "Conoce Mas",
-      "link": "/catalog",
-      "image": "assets/images/slide-3.jpg"
+      "link": "/catalog"
     },
     {
       "subtitle": "Experiencia Dayla Jewels",
       "title": "Envio y garantia Global",
       "description": "Disfruta de envios discretos y asegurados a todo el mundo con certificado de autenticidad y garantia de por vida",
       "buttonText": "Ver Garantias",
-      "link": "/catalog",
-      "image": "assets/images/slide-4.jpg"
+      "link": "/catalog"
     }
   ],
   "gridItems": [
     { 
       "title": "Anillos de Ley",
       "tag": "Diseño Clásico", 
-      "imageUrl": "https://unsplash.com" 
+      "imageUrl": "https://www.valoro.es/wp-content/uploads/2023/12/anillo-oro-2.webp" 
     },
     {
       "title": "Gargantillas Exclusivas",
       "tag": "Piezas Únicas", 
-      "imageUrl": "https://unsplash.com" 
+      "imageUrl": "https://ernestojoyero.com/wp-content/uploads/2023/02/love.webp" 
     }
   ]
 }

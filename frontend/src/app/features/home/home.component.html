@@ -3,10 +3,10 @@
         @if (data.hero) {
             <section class="hero" [style.backgroundImage]="'linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.2)), url(' + data.hero.imageUrl + ')'">
                 <div class="hero__Content">
-                    <span>{{data.hero.tag}}</span>
-                    <h1>{{data.hero.title}}</h1>
-                    <p>{{data.hero.description}}</p>
-                    <button routerLink="/catalog">Ver Catálogo</button>
+                    <span class="hero__tag">{{data.hero.tag}}</span>
+                    <h1 class="hero__title">{{data.hero.title}}</h1>
+                    <p class="hero__description">{{data.hero.description}}</p>
+                    <button routerLink="/catalog" class="hero__contact">Ver Catálogo</button>
                 </div>
             </section>
         }
@@ -14,20 +14,13 @@
         @if (data.slides && data.slides.length > 0) {
             <section class="carousel">
                 <div class="carousel__box">
-                    <div class="carousel__tack" [style.transform]="'translateX(-' + (currentSlide() * 50) +'%)'">
+                    <div class="carousel__track" [style.transform]="'translateX(-' + (currentSlide() * 50) +'%)'">
                         @for (slide of data.slides; track $index) {
                             <div class="carousel__card">
                                 <div class="card__content">
                                     <span class="card__subtitle">{{ slide.subtitle }}</span>
                                     <h2 class="card__title">{{slide.title}}</h2>
                                     <p class="card__description">{{ slide.description }}</p>                                        <a [routerLink]="slide.link ||'/catalog'" class="card__contact">{{ slide.buttonText || 'Descubrir' }}</a>
-                                </div>
-
-                                <div class="card__image">
-                                    <div class="card__placeholder">
-                                        <span class="visual__brand">💎 Dayla Jewels</span>
-                                        <span class="visual__item">0{{ $index + 1 }}</span>
-                                    </div>
                                 </div>
                             </div>
                         }
@@ -44,19 +37,28 @@
             </section>
         }
 
-        <!--<section class="grid__section">
-            <div class="grid">
-                @for (item of data.gridItems; track item.title) {
-                    <div class="card" routerLink="/catalog">
-                        <img [src]="item.imageUrl">
-                        <div class="info">
-                            <span>{{item.tag}}</span>
-                            <h3>{{item.tittle}}</h3>
+        @if (data.gridItems && data.gridItems.length > 0) {
+            <section class="grid__section">
+                <div class="grid__header">
+                    <span class="gridd__subtitle">Categorias Principales</span>
+                    <h2 class="grid__heading">Nuestras Creaciones</h2>
+                </div>
+
+                <div class="grid">
+                    @for (item of data.gridItems; track item.title) {
+                        <div class="grid__card" routerLink="/catalog">
+                            <img [src]="item.imageUrl" [alt]="item.title" class="grid__img">
+                            <div class="grid__overlay"></div>
+                            <div class="info">
+                                <span class="grid__tag">{{item.tag}}</span>
+                                <h3 class="grid__title">{{item.title}}</h3>
+                                <span class="grid__link">Explorar &rarr;</span>
+                            </div>
                         </div>
-                    </div>
-                }
-            </div>
-        </section>-->
+                    }
+                </div>
+            </section>
+        }
 
         <footer class="footer">
             <div class="footer__context">

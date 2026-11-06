@@ -40,15 +40,15 @@ export class HomeComponent implements OnInit, OnDestroy {
     const slides = this.homeData()?.slides;
     if (!slides ||slides.length === 0) return;
     
-    const maxIndex = Math.max(0, slides.length - 2);
-    this.currentSlide.update(c => (c <= 0 ? maxIndex : c + 1));
+    const maxIndex = Math.max(0, slides.length - 1);
+    this.currentSlide.update(c => (c >= maxIndex ? 0 : c + 1));
   }
 
   prevSlide(): void {
     const slides = this.homeData()?.slides;
     if (!slides || slides.length === 0) return;
 
-    const maxIndex = Math.max(0, slides.length -2);
+    const maxIndex = Math.max(0, slides.length -1);
     this.currentSlide.update(c => (c <= 0 ? maxIndex : c - 1));
   }
 }

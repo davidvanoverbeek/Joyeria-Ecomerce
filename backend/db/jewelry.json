@@ -5,27 +5,71 @@
       "name": "Anillo de Compromiso Solitario Oro",
       "description": "Exclusivo anillo de compromiso tallado en oro amarillo de 18 quilates con un espectacular diamante central de corte brillante.",
       "price": 1250,
-      "imageUrl": "https://unsplash.com",
+      "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhFQhSc7Zv18dYA3j5A1tMn3zPHuXJzSTZ_RuNzFRF0g&s=10",
       "stock": 5,
       "category": "Anillos"
     },
     {
       "id": "2",
+      "name": "Alianza Eternity Royal",
+      "description": "Alianza clasica completamente engastaga con pequeñas gemas en pavé que simbolizan la eternidad y la sofisticacion.",
+      "price": 890,
+      "imageUrl": "https://www.nicols.es/96103-large_default/anillo-diamantes-chloe-0-18-oro-amarillo.webp",
+      "stock": 4,
+      "category": "Anillos"
+    },
+    {
+      "id": "3",
       "name": "Colgante Lágrima de Zafiro Real",
       "description": "Sofisticada gargantilla de oro blanco que sostiene un zafiro azul profundo en forma de lágrima, rodeado por un pavé de diamantes.",
       "price": 890,
-      "imageUrl": "https://unsplash.com",
+      "imageUrl": "data:image/webp;base64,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",
       "stock": 3,
       "category": "Collares"
     },
     {
-      "id": "3",
+      "id": "4",
+      "name": "Collar Cascade Rose",
+      "description": "Diseño vanguardista de oro rosa que simula una cascada de luz sobre el escote, ideal para ocasionesespeciales y grandes eventos.",
+      "price": 1750,
+      "imageUrl": "https://media.bulgari.com/image/upload/c_pad,h_1199,w_1536/q_auto/f_auto/1459960.png",
+      "stock": 2,
+      "category": "Collares"
+    },
+    {
+      "id": "5",
       "name": "Pendientes de Perlas Australianas",
       "description": "Elegantes pendientes colgantes con perlas cultivadas del Mar del Sur y cierres de alta seguridad en oro blanco de 18 quilates.",
       "price": 450,
-      "imageUrl": "https://unsplash.com",
+      "imageUrl": "https://joya36.com/22031-thickbox_default/pendientes-oro-blanco-colgantes-circonitas-y-perla.jpg",
       "stock": 8,
       "category": "Pendientes"
+    },
+    {
+      "id": "6",
+      "name": "Pendiente Cascada de Diamantes",
+      "description": "Pendientes largos colgantes diseñados para capturar la luz en cada movimiento con una sofisticacion escandalosa.",
+      "price": 3400,
+      "imageUrl": "",
+      "stock": 2,
+      "category": "Pendientes"
+    },
+    {"id": "7",
+      "name": "Pulsera Rigida Bangle Solstice",
+      "description": "Brazalete rigido de lineas limpias con detalles de pequeños diamantes incrustados en su seccion frontal de oro amarillo.",
+      "price": 1650,
+      "imageUrl": "https://joyeroscabranes.com/7275-large_default/pulsera-rigida-de-oro-amarillo-con-diamantes-1343.jpg",
+      "stock": 6,
+      "category": "Pulseras"
+    },
+    {
+      "id": "8",
+      "name": "Pulsera Tennis Classic",
+      "description": "La clasica pulsera tennis flexible de oro blanco, una pieza indispensable que aporta un brillo continuo alrededor de la muñeca.",
+      "price": 2890,
+      "imageUrl": "https://www.danielwellington.com/cdn/shop/files/i39iqhgip0icggb5zqpv.png?v=1742225574&width=780",
+      "stock": 3,
+      "category": "Pulseras"
     }
   ]
 }
