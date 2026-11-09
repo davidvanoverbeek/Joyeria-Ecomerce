@@ -2,7 +2,7 @@
     <div class="home">
         @if (data.hero) {
             <section class="hero" [style.backgroundImage]="'linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.2)), url(' + data.hero.imageUrl + ')'">
-                <div class="hero__Content">
+                <div class="hero__content">
                     <span class="hero__tag">{{data.hero.tag}}</span>
                     <h1 class="hero__title">{{data.hero.title}}</h1>
                     <p class="hero__description">{{data.hero.description}}</p>
@@ -49,7 +49,7 @@
                         <div class="grid__card" routerLink="/catalog">
                             <img [src]="item.imageUrl" [alt]="item.title" class="grid__img">
                             <div class="grid__overlay"></div>
-                            <div class="info">
+                            <div class="grid__info">
                                 <span class="grid__tag">{{item.tag}}</span>
                                 <h3 class="grid__title">{{item.title}}</h3>
                                 <span class="grid__link">Explorar &rarr;</span>

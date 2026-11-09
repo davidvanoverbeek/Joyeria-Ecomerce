@@ -1,0 +1,130 @@
+<div class="admin-container">
+    <header class="admin-header">
+        <div>
+            <span class="admin-header__subtitle">Panel de Control</span>
+            <h1 class="admin-header__title">Gestion del Catalogo de Joyas</h1>
+        </div>
+        <button class="button button__primary" (click)="openCreateModal()">
+            <span>+</span> Dar de Alta Nueva Joya
+        </button>
+    </header>
+
+    <div class="table__card">
+        @if (isLoading()) {
+            <div class="loading-state">Cargando coleccion de joyas...</div>
+        } @else if (jewels().length === 0) {
+            <div class="empty__state">No hay joyas registradas en el sitema.</div>
+        } @else {
+            <table class="jewel-table">
+                <thead>
+                    <tr>
+                        <th>Pieza</th>
+                        <th>Categoría</th>
+                        <th>Precio</th>
+                        <th>Stock</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (jewel of jewels(); track jewel.id ||$index) {
+                        <tr>
+                            <td class="column__product">
+                                <img [src]="jewel.imageUrl" [alt]="jewel.name" class="column__product-image" />
+                                <div class="column_product-info">
+                                    <span class="name">{{ jewel.name }}</span>
+                                    <span class="id">{{ jewel.id }}</span>
+                                </div>
+                            </td>
+                            <td><span class="badge">{{ jewel.category }}</span></td>
+                            <td class="column__price">{{ jewel.price | currency:'EUR':'symbol':'1.2-2' }}</td>
+                            <td>
+                                <span [class.stock-low]="jewel.stock < 3" class="column__stock">
+                                    {{ itemstock }} uds.
+                                </span>
+                            </td>
+                            <td class="column__actions">
+                                <button class="button__icon edit" (click)="openEditModal(jewel)" title="Editar Pieza">✏️</button>
+                                <button class="button__icon delete" (click)="deleletJewel(jewel.id)" title="Eliminar Pieza">🗑️</button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+
+    @if (isModalOpen()) {
+        <div class="modal__backdrop" (click)="closeModal()">
+            <div class="modal" (click)="$event.stopPropagation()">
+                <header class="modal__header">
+                    <h2>{{ isEditing() ? 'Editar Pieza exclusiva' : 'Alta de Bueva Joya' }}</h2>
+                    <button class="button__close" (click)="closeModal()">&times;</button>
+                </header>
+
+                <form [fromGroup]="jewelFrom" (ngSubmit)="save.jewel()" class="modal__body">
+                    <div class="from__group">
+                        <label for="name">Nombre de la Pieza</label>
+                        <input id="name" type="text" formControlName="name" placeholder="Ej. Anillo Solitario Lumiere" />
+                        @if (jewelFrom.get('name')?.touched && jewelFrom.get('name')?.invalid) {
+                            <small class="error__text">El nombre es obligatorio (mínimo 3 caracteres).</small>
+                        }
+                    </div>
+
+                    <div class="form__row">
+                        <div class="form__group">
+                            <label for="category">Categoría</label>
+                            <select id="category" fromControlName="category">
+                                @for (category of categories; track category) {
+                                    <option [value]="category">{{ category }}</option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="form__group">
+                            <label for="price">Precio (€)</label>
+                            <input id="price" type="number" formControlName="price" min="0" step="0.01" />
+                            @if (jewelFrom.get('price')?.touched && jewelFrom.get('price')?.invalid) {
+                                <small class="error__text">Indica un precio válido mayor a 0.</small>
+                            }
+                        </div>
+
+                        <div class="form__group">
+                            <label for="stock">Stock Disponible</label>
+                            <input id="stock" type="number" formControlName="stock" min="0" />
+                        </div>
+                    </div>
+
+                    <div class="form__group">
+                        <label for="imageUrl">URL de la Imagen</label>
+                        <input id="imageUrl" type="url" formControlName="imageUrl" placeholder="https://..." />
+                        @if (jewelForm.get('imageUrl')?.touched && jewelForm.get('imageUrl')?.invalid) {
+                            <small class="error__text">Introduce una URL válida de imagen.</small>
+                        }
+                    </div>
+
+                    <div class="form__group">
+                        <label for="description">Descripcion Detallada</label>
+                        <textarea id="description" rows="3" formControlName="description" placeholder="Materiales, gemas ydetalles artesanales..."></textarea>
+                        @if (jewelForm.get('description')?.touched && jewelForm.get('description')?.invalid) {
+                            <small class="error__text">La descripcion debe tener al menos 10 caracteres.</small>
+                        }
+                    </div>
+
+                    @if (jewelForm.get('imageUrl')?.valid && jewelForm.get('imageUrl')?.value) {
+                        <div class="image__preview">
+                            <span>Vista previa:</span>
+                            <img [src]="jewelForm.get('imageUrl')?.value" alt="Preview" />
+                        </div>
+                    }
+
+                    <footer class="modal__footer">
+                        <button type="button" class="button button__secondary" (click)="closeModal()">Cancelar</button>
+                        <button type="submit" class="button button__primary" [disabled]="jewelFrom.invalid">
+                            {{ isEditing() ? 'Gueardar Cambios' : 'Registrar Joya' }}
+                        </button>
+                    </footer>
+                </form>
+            </div>
+        </div>
+    }
+</div>
