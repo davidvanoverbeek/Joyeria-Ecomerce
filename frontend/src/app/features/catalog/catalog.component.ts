@@ -65,8 +65,14 @@ export class CatalogComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (response: any) => {
+          const items = response.data || response.entities || [];
           this.rawJewels.set(response.data || response.entities || []);
           this.totalPages.set(Math.ceil((response.total || 0) / this.pageSize) || 1);
+
+          if (items.length > 0) {
+            const highestPrice = Math.max(...items.map((j: JewerlyItem) => j.price));
+            this.maxPrice.set(highestPrice);
+          }
           this.isLoading.set(false);
         },
         error: (err) => {

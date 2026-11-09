@@ -109,7 +109,7 @@ $color-bg: #fcfbfa;
                 height: 48px;
                 object-fit: cover;
                 border-radius: 6px;
-                border: 1px solid %$color-borde;
+                border: 1px solid $color-borde;
             }
 
             &__info {
@@ -143,10 +143,11 @@ $color-bg: #fcfbfa;
             color: $color-oscuro;
         }
 
-        .column__stock
-        .stock__low {
+        .column__stock{
+            &.stock__low {
             color: #d9534f;
             font-weight: 600;
+            }
         }
 
         .button__icon {

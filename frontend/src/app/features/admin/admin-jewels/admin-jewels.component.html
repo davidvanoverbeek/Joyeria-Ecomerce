@@ -39,7 +39,7 @@
                             <td class="column__price">{{ jewel.price | currency:'EUR':'symbol':'1.2-2' }}</td>
                             <td>
                                 <span [class.stock-low]="jewel.stock < 3" class="column__stock">
-                                    {{ jewels.stock }} uds.
+                                    {{ jewel.stock }} uds.
                                 </span>
                             </td>
                             <td class="column__actions">
@@ -61,11 +61,11 @@
                     <button class="button__close" (click)="closeModal()">&times;</button>
                 </header>
 
-                <form [fromGroup]="jewelFrom" (ngSubmit)="save.jewel()" class="modal__body">
+                <form [formGroup]="jewelForm" (ngSubmit)="saveJewel()" class="modal__body">
                     <div class="from__group">
                         <label for="name">Nombre de la Pieza</label>
                         <input id="name" type="text" formControlName="name" placeholder="Ej. Anillo Solitario Lumiere" />
-                        @if (jewelFrom.get('name')?.touched && jewelFrom.get('name')?.invalid) {
+                        @if (jewelForm.get('name')?.touched && jewelForm.get('name')?.invalid) {
                             <small class="error__text">El nombre es obligatorio (mínimo 3 caracteres).</small>
                         }
                     </div>
@@ -83,7 +83,7 @@
                         <div class="form__group">
                             <label for="price">Precio (€)</label>
                             <input id="price" type="number" formControlName="price" min="0" step="0.01" />
-                            @if (jewelFrom.get('price')?.touched && jewelFrom.get('price')?.invalid) {
+                            @if (jewelForm.get('price')?.touched && jewelForm.get('price')?.invalid) {
                                 <small class="error__text">Indica un precio válido mayor a 0.</small>
                             }
                         </div>
@@ -119,8 +119,8 @@
 
                     <footer class="modal__footer">
                         <button type="button" class="button button__secondary" (click)="closeModal()">Cancelar</button>
-                        <button type="submit" class="button button__primary" [disabled]="jewelFrom.invalid">
-                            {{ isEditing() ? 'Gueardar Cambios' : 'Registrar Joya' }}
+                        <button type="submit" class="button button__primary" [disabled]="jewelForm.invalid">
+                            {{ isEditing() ? 'Guardar Cambios' : 'Registrar Joya' }}
                         </button>
                     </footer>
                 </form>

@@ -3,7 +3,6 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { AuthCredentials, AuthResponse } from '../models/ecomerce.models';
-import { S } from '@angular/cdk/scrolling-module.d-e181b1be';
 
 export interface User {
   id: string;
