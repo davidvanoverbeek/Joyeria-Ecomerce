@@ -8,8 +8,8 @@ import { Jewel } from "../interfaces/jewel.interface";
     selector: 'app-admin-jewels',
     standalone: true,
     imports: [CommonModule, ReactiveFormsModule],
-    templateUrl: './admin-jeweñs.component.html',
-    styleUrl: './admin-jewels.component,scss'
+    templateUrl: './admin-jewels.component.html',
+    styleUrl: './admin-jewels.component.scss'
 })
 export class AdminJewelsComponent implements OnInit {
     private jewelsService = inject(JewelsAdminService);
@@ -108,7 +108,7 @@ export class AdminJewelsComponent implements OnInit {
         if (confirm('¿Estas seguro de que deseas eliminar esta pieza de la coleccion?')) {
             this.jewelsService.deleteJewel(id).subscribe({
                 next: () => this.loadJewels(),
-                error: (err) => console,error('Error al eliminar:', err);
+                error: (err) => console.error('Error al eliminar:', err)
             });
         }
     }

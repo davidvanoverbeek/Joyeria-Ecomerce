@@ -39,12 +39,12 @@
                             <td class="column__price">{{ jewel.price | currency:'EUR':'symbol':'1.2-2' }}</td>
                             <td>
                                 <span [class.stock-low]="jewel.stock < 3" class="column__stock">
-                                    {{ itemstock }} uds.
+                                    {{ jewels.stock }} uds.
                                 </span>
                             </td>
                             <td class="column__actions">
                                 <button class="button__icon edit" (click)="openEditModal(jewel)" title="Editar Pieza">✏️</button>
-                                <button class="button__icon delete" (click)="deleletJewel(jewel.id)" title="Eliminar Pieza">🗑️</button>
+                                <button class="button__icon delete" (click)="deleteJewel(jewel.id)" title="Eliminar Pieza">🗑️</button>
                             </td>
                         </tr>
                     }

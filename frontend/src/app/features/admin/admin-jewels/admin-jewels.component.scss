@@ -1,0 +1,279 @@
+$color-oro: #d4af37;
+$color-oscuro: #1a1a1a;
+$color-borde: #eae6e1;
+$color-bg: #fcfbfa;
+
+.admin__container {
+    max-width: 1200px;
+    margin: 3rem auto;
+    padding: 0 1.5rem;
+    font-family: system-ui, -apple-system, sans-serif;
+
+    .admin__header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 2.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid $color-borde;
+
+        &__subtitle {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: $color-oro;
+            font-weight: 600;
+        }
+
+        &__title {
+            font-family: serif;
+            font-size: 2.2rem;
+            margin: 0.2rem 0 0 0;;
+            color: $color-oscuro;
+            font-weight: 400;
+        }
+    }
+
+    .button {
+        padding: 0.75rem 1.5rem;
+        border-radius: 4px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: none;
+
+        &__primary {
+            background-color: $color-oscuro;
+            color: #ffffff;
+
+            &:hover {
+                background-color: $color-oro;
+                color: $color-oscuro;
+            }
+
+            &:disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+            }
+        }
+
+        &__secondary {
+            background-color: #f0ece1;
+            color: #555;
+
+            &:hover {
+                background-color: #e2dcd0; 
+            }
+        }
+    }
+
+    .table__card {
+        background: #ffffff;
+        border-radius: 8px;
+        border: 1px solid $color-borde;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+        overflow: hidden;
+    }
+
+    .jewel__table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+
+        th {
+            background: #faf9f6;
+            padding: 1rem 1.5rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #666;
+            border-bottom: 1px solid $color-borde;
+        }
+
+        td {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #f5f2ed;
+            vertical-align: middle;
+        }
+
+        .column__product {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+
+            &__img {
+                width: 48px;
+                height: 48px;
+                object-fit: cover;
+                border-radius: 6px;
+                border: 1px solid %$color-borde;
+            }
+
+            &__info {
+                display: flex;
+                flex-direction: column;
+
+                .name {
+                    font-weight: 600;
+                    color: $color-oscuro;
+                }
+
+                .id {
+                    font-size: 0.75rem;
+                    color: #999;
+                }
+            }
+        }
+
+        .badge {
+            background: #fdf8eb;
+            color: $color-oro;
+            border: 1px solid rgba(212, 175, 55, 0.03);
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .column__price {
+            font-weight: 600;
+            color: $color-oscuro;
+        }
+
+        .column__stock
+        .stock__low {
+            color: #d9534f;
+            font-weight: 600;
+        }
+
+        .button__icon {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 0.3rem 0.5rem;
+            border-radius: 4px;
+
+            &:hover {
+                background: #f0ece1;
+            }
+        }
+    }
+
+    .modal__backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        padding: 1rem;
+    }
+
+    .modal {
+        background: #fff;
+        width: 100%;
+        max-width: 580px;
+        border-radius: 8px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+
+        &__header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid $color-borde;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #faf9f6;
+
+            h2 {
+                font-family: serif;
+                margin: 0;
+                font-size: 1.4rem;
+                font-weight: 400;
+            }
+
+            .button__close {
+                background: none;
+                border: none;
+                font-size: 1.5rem;
+                cursor: pointer;
+                color: #888;
+            }
+        }
+
+        &__body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form__group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+
+            label {
+                font-size: 0.8rem;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                color: #555;
+            }
+
+            input, select, textarea {
+                padding: 0.65rem 0.8rem;
+                border: 1px solid $color-borde;
+                border-radius: 4px;
+                font-size: 0.95rem;
+
+                &__focus {
+                    outline: none;
+                    border-color: $color-oro;
+                }
+            }
+        }
+
+        .form__row {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1fr;
+            gap: 0.8rem;
+        }
+
+        .error__text {
+            color: #d9534f;
+            font-size: 0.75rem;
+        }
+
+        .image__preview {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: #faf9f6;
+            padding: 0.8rem;
+            border-radius: 4px;
+            border: 1px solid $color-borde;
+
+            img {
+                width: 44px;
+                height: 44px;
+                object-fit: cover;
+                border-radius: 4px;
+            }
+        }
+
+        &__footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid $color-borde;
+        }
+    }
+}
