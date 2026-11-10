@@ -1,11 +1,17 @@
 const express = require("express");
+const cors = require("cors");
+const fs = require("fs");
+const path = require("path");
+const bcrypt = require("bcrypt");
+const { v4: uuidv4 } = require("uuid");
+
 const swaggerUi = require("swagger-ui-express");
 const swaggerSpec = require("./swagger");
+
 const apiRoutes = require("./routes/api");
 const authRoutes = require("./routes/auth");
 const locationRoutes = require("./routes/location");
-const cors = require("cors");
-const { getPaginatedEntities } = require("./controllers/entityController");
+const { create } = require("domain");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -14,6 +20,47 @@ const PORT = process.env.PORT || 3000;
 app.use(cors()); // Habilitar CORS para todas las rutas
 app.use(express.json({ limit: "50mb" }));
 app.use(express.urlencoded({ extended: false, limit: "50mb" }));
+
+// Funcion para asegurar el Administrador Principal
+async function ensureMainExists() {
+  const userPath = path.join(__dirname, "db/users.json");
+
+  try {
+    let data = { users: [] };
+    if (fs.existsSync(userPath)) {
+      const fileContent = fs.readFileSync(userPath, "utf-8");
+      if (fileContent.trim()) {
+        data = JSON.parse(fileContent);
+      }
+    }
+
+    const adminExists = data.users.some(u => u.role && u.role.toUpperCase() === 'ADMIN');
+
+    if (!adminExists) {
+      console.log("No se detectó ningun administrador. Creando admin principal...");
+
+      const hashedPasword = await bcrypt.hash("Admin1234*", 10);
+      const mainAdmin = {
+        id: uuidv4(),
+        name: "Administrador",
+        surname: "Dayla",
+        email: "admin@daylajewels.com",
+        password: hashedPasword,
+        countryId: "1",
+        communityId: "01",
+        provinceId: "28",
+        role: "ADMIN",
+        createdAt: new Date().toISOString()
+      };
+
+      data.users.push(mainAdmin);
+      fs.writeFileSync(userPath, JSON.stringify(data, null, 2), "utf-8");
+      console.log("Admin principal creado con exito: admin@daylajewels.com / Admin1234*");
+    }
+  } catch (error) {
+    console.error("Error al verificar/crear el administrador princial", error);
+  }
+}
 
 // API Routes
 app.use("/api/auth", authRoutes);
@@ -55,7 +102,8 @@ app.get("/", (req, res) => {
 });
 
 // Start server
-app.listen(PORT, () => {
+app.listen(PORT, async () => {
+  await ensureMainExists();
   console.log(`Server running on http://localhost:${PORT}`);
   console.log(
     `API Documentation available at http://localhost:${PORT}/api-docs`

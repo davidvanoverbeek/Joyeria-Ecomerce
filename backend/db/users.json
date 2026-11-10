@@ -1,26 +1,16 @@
 {
   "users": [
     {
-      "id": "d5552d20-c07c-422d-a5fc-dc4322afc5a3",
-      "name": "David Antonio van Overbeek Crusells",
-      "email": "david.vanoverbeek@alten.es",
-      "password": "$2a$10$Ii5t.xpPhnmZ4gEel711geFYlgtwH2tvUDUBT/Sc0pfMlfP4AhRRK",
+      "id": "1c135300-388f-4089-8a97-8660f730fe0c",
+      "name": "Administrador",
+      "surname": "Dayla",
+      "email": "admin@daylajewels.com",
+      "password": "$2b$10$rfMj0jh25f7ti4aavupsHe9T4lHv68bnl.jPehtRAZTQv/KLhNrCy",
       "countryId": "1",
       "communityId": "01",
-      "provinceId": "21",
-      "role": "USER",
-      "createdAt": "2026-10-30T16:30:25.222Z"
-    },
-    {
-      "id": "0fb4fdd8-c520-4644-b51f-fe62fce01b22",
-      "name": "David",
-      "email": "davidvanoverbeekcrusells@gmail.com",
-      "password": "$2a$10$7m6fveytbfbAQf924Z3Kx.WpGevl8HCFF20sxiAb62q1AFbnt1c3i",
-      "countryId": "1",
-      "communityId": "01",
-      "provinceId": "14",
-      "role": "USER",
-      "createdAt": "2026-11-04T15:28:52.531Z"
+      "provinceId": "28",
+      "role": "ADMIN",
+      "createdAt": "2026-11-10T15:12:03.693Z"
     }
   ]
 }

@@ -2,6 +2,8 @@ const express = require("express");
 const router = express.Router();
 const entityController = require("../controllers/entityController");
 const { verifyAdmin } = require("../middleware/auth");
+const fs = require("fs");
+const path = require("path");
 
 /**
  * @swagger
@@ -382,41 +384,6 @@ router.delete("/entities/:id", verifyAdmin, entityController.deleteEntity);
  *               $ref: '#/components/schemas/Error'
  */
 router.get("/paginated-entities", entityController.getPaginatedEntities);
-
-/**
- * @swagger
- * /api/countries:
- *   get:
- *     summary: Get all countries
- *     description: Retrieve a list of all countries
- *     tags: [Common]
- *     responses:
- *       200:
- *         description: A list of countries
- *         content:
- *           application/json:
- *             schema:
- *               type: array
- *               items:
- *                 type: object
- *                 properties:
- *                   id:
- *                     type: string
- *                     example: "1"
- *                   name:
- *                     type: string
- *                     example: "España"
- *                   isoCode:
- *                     type: string
- *                     example: "ES"
- *       500:
- *         description: Server error
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/Error'
- */
-router.get("/countries", commonController.getAllCountries);
 
 router.get("/home-content", (req, res) => {
     const homeDataPath = path.join(__dirname, "../db/home.json");
