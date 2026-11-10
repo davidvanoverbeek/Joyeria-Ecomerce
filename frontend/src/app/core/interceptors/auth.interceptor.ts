@@ -1,16 +1,16 @@
 import { HttpInterceptorFn } from "@angular/common/http";
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
-    const token = localStorage.getItem('jewel_token');
+    const token = localStorage.getItem('dayla_token');
 
     if (token) {
-        const clonedRequest = req.clone({
+        const cloned = req.clone({
             setHeaders: {
                 Authorization: `Bearer ${token}`
             }
         });
 
-        return next(clonedRequest);
+        return next(cloned);
     }
 
     return next(req);

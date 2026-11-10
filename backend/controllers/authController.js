@@ -5,7 +5,7 @@ const jwt = require("jsonwebtoken");
 const { v4: uuidv4 } = require("uuid");
 
 const usersPath = path.join(__dirname, "../db/users.json");
-const JWT_SECRET = "your-secret-key"; // En producción, usar process.env.JWT_SECRET
+const JWT_SECRET = "dayla-jewels-secret-key-2026"; // En producción, usar process.env.JWT_SECRT
 
 const readUsers = () => {
   try {
@@ -59,10 +59,10 @@ exports.signup = async (req, res) => {
       surname: surname ? surname.trim() : '',
       email,
       password: hashedPassword,
-      countryId,
-      communityId: comunityId, // Mapeo de comunityId (Front) a communityId (Back)
-      provinceId,
-      role: "USER",
+      countryId: comunityId || "1",
+      communityId: comunityId || "01", // Mapeo de comunityId (Front) a communityId (Back)
+      provinceId: provinceId || "28",
+      role: role ? role.toUpperCase() : "USER",
       createdAt: new Date().toISOString()
     };
 

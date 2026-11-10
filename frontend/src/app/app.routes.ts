@@ -15,15 +15,15 @@ export const routes: Routes = [
             .then(m => m.CatalogComponent)
     },
     {
+        path: 'catalog/:id',
+        loadComponent: () => import('./features/catalog/jewel-detail/jewel-detail.component')
+            .then(m => m.JewelDetailComponent)
+    },
+    {
         path: 'admin/jewels',
         canActivate: [adminGuard],
         loadComponent: () => import('./features/admin/admin-jewels/admin-jewels.components')
             .then(m => m.AdminJewelsComponent)
-    },
-    {
-        path: 'catalog/:id',
-        loadComponent: () => import('./features/catalog/jewel-detail/jewel-detail.component')
-            .then(m => m.JewelDetailComponent)
     },
     {
         path: 'login',
@@ -33,9 +33,7 @@ export const routes: Routes = [
     {
         path: 'signup',
         loadComponent: () => import('./features/auth/signup/signup.component')
-            .then(m => m.SignupComponent
-
-            )
+            .then(m => m.SignupComponent)
     },
     {
         path: 'cart',
@@ -45,6 +43,6 @@ export const routes: Routes = [
     },
     {
         path: '**',
-        redirectTo: 'not-found'
+        redirectTo: ''
     },
 ];

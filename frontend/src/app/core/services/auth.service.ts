@@ -1,39 +1,62 @@
 import { inject, Injectable, computed, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
-import { User } from '../models/user.nodel';
+import { User, AuthResponse } from '../models/user.nodel';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
   private http = inject(HttpClient); 
-  private apiUrl = 'http://localhost:3000/auth';
+  private apiUrl = '/api/auth';
 
   private currentUserSignal = signal<User | null>(this.getStoredUser());
   public currentUser = this.currentUserSignal.asReadonly();
   public isAuthenticated = computed(() => this.currentUser() !== null);
-  public isAdmin = computed(() => this.currentUser()?.role === 'admin');
+  
+  public isAdmin = computed(() => {
+    const role = this.currentUser()?.role;
+    return role ? role.toLowerCase() === 'admin' : false;
+  });
+
   private getStoredUser(): User | null {
     const stored = localStorage.getItem('dayla_user');
     return stored ? JSON.parse(stored) : null;
   }
 
-  login(credentials: { email: string; password: string }): Observable<User> {
-    return this.http.post<User>(`${this.apiUrl}/login`, credentials).pipe(
-      tap(user => {
-        this.currentUserSignal.set(user);
-        localStorage.setItem('dayla_user', JSON.stringify(user));
+  signin(credentials: { email: string; password: string }): Observable<AuthResponse> {
+    return this.http.post<AuthResponse>(`${this.apiUrl}/login`, credentials).pipe(
+      tap(res => {
+        if (res && res.user) {
+          const normUser: User = { ...res.user, role: (res.user.role.toLowerCase() as 'admin' | 'user') };
+          this.currentUserSignal.set(normUser);
+          localStorage.setItem('dayla_user', JSON.stringify(normUser));
+          localStorage.setItem('dayla_token', res.token);
+        }
       })
     );
   }
 
-  createUserByAdmin(userData: User): Observable<User> {
-    return this.http.post<User>(`${this.apiUrl}/register`, userData);
+  signup(userData: any): Observable<AuthResponse> {
+    return this.http.post<AuthResponse>(`${this.apiUrl}/signup`, userData).pipe(
+      tap(res => {
+        if (res && res.user) {
+          const normUser: User = { ...res.user, role: (res.user.role.toLowerCase() as 'admin' | 'user')};
+          this.currentUserSignal.set(normUser);
+          localStorage.setItem('dayla_user', JSON.stringify(normUser));
+          if (res.token) localStorage.setItem('jewel_token', res.token)
+        }
+      })
+    );
+  }
+
+  createUserByAdmin(userData: any): Observable<any> {
+    return this.http.post(`${this.apiUrl}/signup`, userData);
   }
 
   logout(): void {
     this.currentUserSignal.set(null);
     localStorage.removeItem('dayla_user');
+    localStorage.removeItem('dayla_token');
   }
 }

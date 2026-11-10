@@ -40,7 +40,7 @@ export class LoginComponent implements OnInit, OnDestroy {
       return;
     }
     
-    const credentials = this.loginForm.getRawValue() as AuthCredentials;
+    const credentials = this.loginForm.getRawValue();
 
     this.authService.signin(credentials)
       .pipe(takeUntil(this.destroy$))

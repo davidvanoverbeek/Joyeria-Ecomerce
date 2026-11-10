@@ -1,35 +1,35 @@
 import { HttpClient } from "@angular/common/http";
 import { inject, Injectable, signal } from "@angular/core";
 import { Observable } from "rxjs";
-import { JewerlyItem, PaginatedResponse } from "../models/ecomerce.models";
+import { Jewel, PaginatedResponse } from "../models/ecomerce.models";
 
 @Injectable({ providedIn: 'root' })
 export class JewerlyService {
     private http = inject(HttpClient);
     private apiUrl = '/api/entities';
 
-    selectedJewel = signal<JewerlyItem | null>(null);
+    selectedJewel = signal<Jewel | null>(null);
 
-    searchSuggestions(query: string): Observable<JewerlyItem[]> {
+    searchSuggestions(query: string): Observable<Jewel[]> {
         return this.http.get<any>(`/api/paginated-entities?table=jewerly&search=${encodeURIComponent(query)}`);
     }
 
-    getPaginated(page: number, limit: number): Observable<PaginatedResponse<JewerlyItem>> {
-        return this.http.get<PaginatedResponse<JewerlyItem>>(`/api/paginated-entities?page=${page}&limit=${limit}`);
+    getPaginated(page: number, limit: number): Observable<PaginatedResponse<Jewel>> {
+        return this.http.get<PaginatedResponse<Jewel>>(`/api/paginated-entities?page=${page}&limit=${limit}`);
     }
 
     getById(id: string): void {
-        this.http.get<JewerlyItem>(`${this.apiUrl}/${id}`).subscribe(jewel => {
+        this.http.get<Jewel>(`${this.apiUrl}/${id}`).subscribe(jewel => {
             this.selectedJewel.set(jewel);
         });
     }
 
-    create(jewel: Omit<JewerlyItem, 'id'>): Observable<JewerlyItem> {
-        return this.http.post<JewerlyItem>(this.apiUrl, jewel);
+    create(jewel: Omit<Jewel, 'id'>): Observable<Jewel> {
+        return this.http.post<Jewel>(this.apiUrl, jewel);
     };
 
-    update(id: string, jewel: Partial<JewerlyItem>): Observable<JewerlyItem> {
-        return this.http.put<JewerlyItem>(`${this.apiUrl}/${id}`, jewel);
+    update(id: string, jewel: Partial<Jewel>): Observable<Jewel> {
+        return this.http.put<Jewel>(`${this.apiUrl}/${id}`, jewel);
     }
 
     delete(id: string): Observable<void> {

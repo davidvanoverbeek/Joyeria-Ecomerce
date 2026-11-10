@@ -1,10 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const entityController = require("../controllers/entityController");
-const commonController = require("../controllers/commonController");
-const auth = require("../middleware/auth");
-const fs = require("fs");
-const path = require("path");
+const { verifyAdmin } = require("../middleware/auth");
 
 /**
  * @swagger
@@ -63,7 +60,7 @@ const path = require("path");
  *             schema:
  *               $ref: '#/components/schemas/Error'
  */
-router.get("/entities", auth, entityController.getAllEntities);
+router.get("/entities", entityController.getAllEntities);
 
 /**
  * @swagger
@@ -161,7 +158,7 @@ router.get("/entities/:id", entityController.getEntityById);
  *             schema:
  *               $ref: '#/components/schemas/Error'
  */
-router.post("/entities", auth, entityController.createEntity);
+router.post("/entities", verifyAdmin, entityController.createEntity);
 
 /**
  * @swagger
@@ -220,7 +217,7 @@ router.post("/entities", auth, entityController.createEntity);
  *             schema:
  *               $ref: '#/components/schemas/Error'
  */
-router.put("/entities/:id", auth, entityController.updateEntity);
+router.put("/entities/:id", verifyAdmin, entityController.updateEntity);
 
 /**
  * @swagger
@@ -274,7 +271,7 @@ router.put("/entities/:id", auth, entityController.updateEntity);
  *             schema:
  *               $ref: '#/components/schemas/Error'
  */
-router.delete("/entities/:id", auth, entityController.deleteEntity);
+router.delete("/entities/:id", verifyAdmin, entityController.deleteEntity);
 
 /**
  * @swagger

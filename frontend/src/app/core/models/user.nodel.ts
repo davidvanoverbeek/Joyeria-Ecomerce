@@ -5,3 +5,8 @@ export interface User {
     role: 'admin' | 'user';
     token?: string;
 }
+
+export interface AuthResponse {
+    token: string;
+    user: User;
+}

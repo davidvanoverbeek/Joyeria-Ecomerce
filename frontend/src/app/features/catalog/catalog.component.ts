@@ -2,7 +2,7 @@ import { Component, inject, OnDestroy, OnInit, signal, computed } from '@angular
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { JewerlyItem } from '@app/core/models/ecomerce.models';
+import { Jewel } from '@app/core/models/ecomerce.models';
 import { JewerlyService } from '@app/core/services/jewerly.service';
 import { Subject, takeUntil } from 'rxjs';
 
@@ -18,7 +18,7 @@ export class CatalogComponent implements OnInit, OnDestroy {
   private router = inject(Router);
   private destroy$ = new Subject<void>();
 
-  rawJewels = signal<JewerlyItem[]>([]);
+  rawJewels = signal<Jewel[]>([]);
   searchQuery = signal<string>('');
   selectedCategory = signal<string>('Todas');
   maxPrice = signal<number>(5000);
@@ -70,7 +70,7 @@ export class CatalogComponent implements OnInit, OnDestroy {
           this.totalPages.set(Math.ceil((response.total || 0) / this.pageSize) || 1);
 
           if (items.length > 0) {
-            const highestPrice = Math.max(...items.map((j: JewerlyItem) => j.price));
+            const highestPrice = Math.max(...items.map((j: Jewel) => j.price));
             this.maxPrice.set(highestPrice);
           }
           this.isLoading.set(false);

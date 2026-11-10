@@ -22,8 +22,7 @@ export class AdminJewelsComponent implements OnInit, OnDestroy {
     isEditing = signal<boolean>(false);
     selectedId = signal<string | null>(null);
     isLoading = signal<boolean>(false);
-
-    categories: string[] = ['Anillos', 'Collares', 'Pendientes', 'Pulseras'];
+    categories = ['Anillos', 'Collares', 'Pendientes', 'Pulseras'];
 
     jewelForm: FormGroup = this.fb.group({
         name: ['', [Validators.required, Validators.minLength(3)]],
@@ -91,10 +90,10 @@ export class AdminJewelsComponent implements OnInit, OnDestroy {
             return;
         }
 
-        const jewelData: Jewel = this.jewelForm.value;
+        const data = this.jewelForm.value;
         
         if (this.isEditing() && this.selectedId()) {
-            this.jewelsService.updateJewel(this.selectedId()!, jewelData)
+            this.jewelsService.updateJewel(this.selectedId()!, data)
                 .pipe(takeUntil(this.destroy$))
                 .subscribe({
                     next: () => {
@@ -104,7 +103,7 @@ export class AdminJewelsComponent implements OnInit, OnDestroy {
                     error: (err) => console.error('Error al actualizar:', err)
                 });
         } else {
-            this.jewelsService.createJewel(jewelData)
+            this.jewelsService.createJewel(data)
                 .pipe(takeUntil(this.destroy$))
                 .subscribe({
                     next: () => {
@@ -117,14 +116,13 @@ export class AdminJewelsComponent implements OnInit, OnDestroy {
     }
 
     deleteJewel(id: string | undefined): void {
-        if (!id) return;
-        if (confirm('¿Estas seguro de que deseas eliminar esta pieza de la coleccion?')) {
-            this.jewelsService.deleteJewel(id)
-                .pipe(takeUntil(this.destroy$))
-                .subscribe({
-                    next: () => this.loadJewels(),
-                    error: (err) => console.error('Error al eliminar:', err)
-                });
-        }
+        if (!id || !confirm('¿Estas seguro de que deseas eliminar esta pieza de la coleccion?')) return;
+        this.jewelsService.deleteJewel(id)
+            .pipe(takeUntil(this.destroy$))
+            .subscribe({
+                next: () => this.loadJewels(),
+                error: (err) => console.error('Error al eliminar:', err)
+            });
+        
     }
 }
