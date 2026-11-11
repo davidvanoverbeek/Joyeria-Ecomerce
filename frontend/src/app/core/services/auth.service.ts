@@ -25,7 +25,7 @@ export class AuthService {
   }
 
   signin(credentials: { email: string; password: string }): Observable<AuthResponse> {
-    return this.http.post<AuthResponse>(`${this.apiUrl}/login`, credentials).pipe(
+    return this.http.post<AuthResponse>(`${this.apiUrl}/signin`, credentials).pipe(
       tap(res => {
         if (res && res.user) {
           const normUser: User = { ...res.user, role: (res.user.role.toLowerCase() as 'admin' | 'user') };
