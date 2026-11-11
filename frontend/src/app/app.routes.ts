@@ -22,8 +22,23 @@ export const routes: Routes = [
     {
         path: 'admin/jewels',
         canActivate: [adminGuard],
-        loadComponent: () => import('./features/admin/admin-jewels/admin-jewels.components')
-            .then(m => m.AdminJewelsComponent)
+        children: [
+            {
+                path: 'jewels',
+                loadComponent: () => import('./features/admin/admin-jewels/admin-jewels.components')
+                .then(m => m.AdminJewelsComponent)
+            },
+            {
+                path: 'users',
+                loadComponent: () => import('./features/admin/admin-users/admin-users.components')
+                .then(m => m.AdminUsersComponent)
+            },
+            {
+                path: '',
+                redirectTo: 'jewels',
+                pathMatch: 'full'
+            }
+        ]
     },
     {
         path: 'login',

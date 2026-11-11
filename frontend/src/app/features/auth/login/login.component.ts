@@ -4,7 +4,6 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 import { Router, RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { AuthService } from '../../../core/services/auth.service';
-import { AuthCredentials, AuthResponse } from '../../../../app/core/models/ecomerce.models';
 import { Subject, takeUntil } from 'rxjs';
 
 @Component({

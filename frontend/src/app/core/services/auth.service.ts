@@ -7,16 +7,18 @@ import { User, AuthResponse } from '../models/user.nodel';
   providedIn: 'root'
 })
 export class AuthService {
-  private http = inject(HttpClient); 
+  private http = inject(HttpClient);
   private apiUrl = '/api/auth';
+  private readonly TOKEN_KEY = 'dayla_token';
 
   private currentUserSignal = signal<User | null>(this.getStoredUser());
   public currentUser = this.currentUserSignal.asReadonly();
   public isAuthenticated = computed(() => this.currentUser() !== null);
   
   public isAdmin = computed(() => {
-    const role = this.currentUser()?.role;
-    return role ? role.toLowerCase() === 'admin' : false;
+    const role = this.currentUserSignal();
+    if (!role) return false;
+    return String(role).toLowerCase() === 'admin';
   });
 
   private getStoredUser(): User | null {
@@ -26,12 +28,12 @@ export class AuthService {
 
   signin(credentials: { email: string; password: string }): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(`${this.apiUrl}/signin`, credentials).pipe(
-      tap(res => {
-        if (res && res.user) {
-          const normUser: User = { ...res.user, role: (res.user.role.toLowerCase() as 'admin' | 'user') };
+      tap(response => {
+        if (response && response.user) {
+          const normUser = { ...response.user, role: (response.user.role.toLowerCase() as 'admin' | 'user') };
           this.currentUserSignal.set(normUser);
-          localStorage.setItem('dayla_user', JSON.stringify(normUser));
-          localStorage.setItem('dayla_token', res.token);
+          localStorage.setItem(this.TOKEN_KEY, response.token);
+          localStorage.setItem('dayla_user', JSON.stringify(response.user)) 
         }
       })
     );
@@ -44,7 +46,7 @@ export class AuthService {
           const normUser: User = { ...res.user, role: (res.user.role.toLowerCase() as 'admin' | 'user')};
           this.currentUserSignal.set(normUser);
           localStorage.setItem('dayla_user', JSON.stringify(normUser));
-          if (res.token) localStorage.setItem('jewel_token', res.token)
+          if (res.token) localStorage.setItem(this.TOKEN_KEY, res.token)
         }
       })
     );
@@ -57,6 +59,6 @@ export class AuthService {
   logout(): void {
     this.currentUserSignal.set(null);
     localStorage.removeItem('dayla_user');
-    localStorage.removeItem('dayla_token');
+    localStorage.removeItem(this.TOKEN_KEY);
   }
 }
