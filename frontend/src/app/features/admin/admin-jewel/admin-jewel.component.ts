@@ -9,10 +9,10 @@ import { Jewel } from "../interfaces/jewel.interface";
     selector: 'app-admin-jewels',
     standalone: true,
     imports: [CommonModule, ReactiveFormsModule],
-    templateUrl: './admin-jewels.component.html',
-    styleUrl: './admin-jewels.component.scss'
+    templateUrl: './admin-jewel.component.html',
+    styleUrl: './admin-jewel.component.scss'
 })
-export class AdminJewelsComponent implements OnInit, OnDestroy {
+export class AdminJewelComponent implements OnInit, OnDestroy {
     private jewelsService = inject(JewelsAdminService);
     private fb = inject(FormBuilder);
     private destroy$ = new Subject<void>();

@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { LoginComponent } from './features/auth/login/login.component';
+import { AdminJewelComponent } from './features/admin/admin-jewel/admin-jewel.component';
 import { authGuard } from './core/guards/auth.guard';
 import { adminGuard } from './core/guards/admin.guard';
 
@@ -20,17 +21,17 @@ export const routes: Routes = [
             .then(m => m.JewelDetailComponent)
     },
     {
-        path: 'admin/jewels',
+        path: 'admin',
         canActivate: [adminGuard],
         children: [
             {
                 path: 'jewels',
-                loadComponent: () => import('./features/admin/admin-jewels/admin-jewels.components')
-                .then(m => m.AdminJewelsComponent)
+                component: AdminJewelComponent,
+                canActivate: [adminGuard]
             },
             {
                 path: 'users',
-                loadComponent: () => import('./features/admin/admin-users/admin-users.components')
+                loadComponent: () => import('./features/admin/admin-user/admin-user.component')
                 .then(m => m.AdminUsersComponent)
             },
             {

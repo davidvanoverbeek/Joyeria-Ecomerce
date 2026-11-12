@@ -1,5 +1,5 @@
 import { Injectable, signal, computed, effect } from "@angular/core";
-import { Jewel } from "../models/ecomerce.models";
+import { Jewel } from "../models/jewel.model";
 
 export interface CartItem {
     product: Jewel;

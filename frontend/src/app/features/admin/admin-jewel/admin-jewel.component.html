@@ -1,8 +1,8 @@
-<div class="admin-container">
-    <header class="admin-header">
+<div class="admin__container">
+    <header class="admin__header">
         <div>
-            <span class="admin-header__subtitle">Panel de Control</span>
-            <h1 class="admin-header__title">Gestion del Catalogo de Joyas</h1>
+            <span class="admin__header-subtitle">Panel de Control</span>
+            <h1 class="admin__header-title">Gestion del Catalogo de Joyas</h1>
         </div>
         <button class="button button__primary" (click)="openCreateModal()">
             <span>+</span> Dar de Alta Nueva Joya
@@ -11,11 +11,11 @@
 
     <div class="table__card">
         @if (isLoading()) {
-            <div class="loading-state">Cargando coleccion de joyas...</div>
+            <div class="loading__state">Cargando coleccion de joyas...</div>
         } @else if (jewels().length === 0) {
             <div class="empty__state">No hay joyas registradas en el sitema.</div>
         } @else {
-            <table class="jewel-table">
+            <table class="jewel__table">
                 <thead>
                     <tr>
                         <th>Pieza</th>
@@ -26,7 +26,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @for (jewel of jewels(); track jewel.id ||$index) {
+                    @for (jewel of jewels(); track jewel.id || $index) {
                         <tr>
                             <td class="column__product">
                                 <img [src]="jewel.imageUrl" [alt]="jewel.name" class="column__product-image" />
@@ -62,7 +62,7 @@
                 </header>
 
                 <form [formGroup]="jewelForm" (ngSubmit)="saveJewel()" class="modal__body">
-                    <div class="from__group">
+                    <div class="form__group">
                         <label for="name">Nombre de la Pieza</label>
                         <input id="name" type="text" formControlName="name" placeholder="Ej. Anillo Solitario Lumiere" />
                         @if (jewelForm.get('name')?.touched && jewelForm.get('name')?.invalid) {
@@ -73,7 +73,7 @@
                     <div class="form__row">
                         <div class="form__group">
                             <label for="category">Categoría</label>
-                            <select id="category" fromControlName="category">
+                            <select id="category" formControlName="category">
                                 @for (category of categories; track category) {
                                     <option [value]="category">{{ category }}</option>
                                 }

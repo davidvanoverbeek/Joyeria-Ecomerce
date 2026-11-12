@@ -1,16 +1,7 @@
 import { Injectable, inject } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { Observable } from "rxjs";
-
-export interface Jewel {
-    id?: string;
-    name: string;
-    description: string;
-    price: number;
-    imageUrl: string;
-    stock: number;
-    category: string;
-}
+import { Jewel } from "../models/jewel.model";
 
 @Injectable({
     providedIn: 'root'

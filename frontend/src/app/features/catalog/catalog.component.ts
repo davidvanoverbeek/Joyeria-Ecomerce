@@ -2,7 +2,7 @@ import { Component, inject, OnDestroy, OnInit, signal, computed } from '@angular
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { Jewel } from '@app/core/models/ecomerce.models';
+import { Jewel } from '@app/core/models/jewel.model';
 import { JewerlyService } from '@app/core/services/jewerly.service';
 import { Subject, takeUntil } from 'rxjs';
 

@@ -1,7 +1,8 @@
 import { HttpClient } from "@angular/common/http";
 import { inject, Injectable, signal } from "@angular/core";
 import { Observable } from "rxjs";
-import { Jewel, PaginatedResponse } from "../models/ecomerce.models";
+import { Jewel } from "../models/jewel.model";
+import { PaginatedResponse } from "../models/pagination.model";
 
 @Injectable({ providedIn: 'root' })
 export class JewerlyService {
@@ -15,7 +16,7 @@ export class JewerlyService {
     }
 
     getPaginated(page: number, limit: number): Observable<PaginatedResponse<Jewel>> {
-        return this.http.get<PaginatedResponse<Jewel>>(`/api/paginated-entities?page=${page}&limit=${limit}`);
+        return this.http.get<PaginatedResponse<Jewel>>(`/api/paginated-entities?table=jewelry&page=${page}&limit=${limit}`);
     }
 
     getById(id: string): void {

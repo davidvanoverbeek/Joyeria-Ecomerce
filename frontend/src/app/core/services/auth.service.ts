@@ -1,7 +1,7 @@
 import { inject, Injectable, computed, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
-import { User, AuthResponse } from '../models/user.nodel';
+import { User, AuthResponse } from '../models/user.model';
 
 @Injectable({
   providedIn: 'root'
@@ -30,7 +30,7 @@ export class AuthService {
     return this.http.post<AuthResponse>(`${this.apiUrl}/signin`, credentials).pipe(
       tap(response => {
         if (response && response.user) {
-          const normUser = { ...response.user, role: (response.user.role.toLowerCase() as 'admin' | 'user') };
+          const normUser = { ...response.user, role: (response.user.role.toLowerCase() as 'ADMIN' | 'USER') };
           this.currentUserSignal.set(normUser);
           localStorage.setItem(this.TOKEN_KEY, response.token);
           localStorage.setItem('dayla_user', JSON.stringify(response.user)) 
@@ -43,7 +43,7 @@ export class AuthService {
     return this.http.post<AuthResponse>(`${this.apiUrl}/signup`, userData).pipe(
       tap(res => {
         if (res && res.user) {
-          const normUser: User = { ...res.user, role: (res.user.role.toLowerCase() as 'admin' | 'user')};
+          const normUser: User = { ...res.user, role: (res.user.role.toLowerCase() as 'ADMIN' | 'USER')};
           this.currentUserSignal.set(normUser);
           localStorage.setItem('dayla_user', JSON.stringify(normUser));
           if (res.token) localStorage.setItem(this.TOKEN_KEY, res.token)

@@ -1,7 +1,7 @@
 import { inject, Injectable } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { Observable } from "rxjs";
-import { Country, Comunity, Province } from "../models/ecomerce.models";
+import { Country, Comunity, Province } from "../models/location.model";
 
 @Injectable({ providedIn: 'root' })
 export class LocationService {

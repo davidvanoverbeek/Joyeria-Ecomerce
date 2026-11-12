@@ -7,7 +7,8 @@ import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { AuthService } from '@app/core/services/auth.service';
 import { LocationService } from '@app/core/services/location.service';
-import { Country, Comunity, Province, AuthCredentials } from '../../../core/models/ecomerce.models';
+import { Country, Comunity, Province } from '../../../core/models/location.model';
+import { AuthCredentials } from '@app/core/models/user.model';
 
 @Component({
   selector: 'app-signup',
