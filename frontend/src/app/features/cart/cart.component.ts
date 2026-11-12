@@ -17,10 +17,12 @@ export class CartComponent {
   }
 
   decrementQuantity(item: CartItem): void {
+    if (!item.product.id) return;
     this.cartService.decrementQuantity(item.product.id);
   }
 
   removeItem(productId: string): void {
+    if (!productId) return;
     this.cartService.removeFromCart(productId);
   }
 

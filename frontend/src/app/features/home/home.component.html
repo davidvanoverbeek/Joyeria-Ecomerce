@@ -14,7 +14,7 @@
         @if (data.slides && data.slides.length > 0) {
             <section class="carousel">
                 <div class="carousel__box">
-                    <div class="carousel__track" [style.transform]="'translateX(-' + (currentSlide() * 50) +'%)'">
+                    <div class="carousel__track" [style.transform]="'translateX(-' + (currentSlide() * 100) +'%)'">
                         @for (slide of data.slides; track $index) {
                             <div class="carousel__card">
                                 <div class="card__content">
@@ -40,7 +40,7 @@
         @if (data.gridItems && data.gridItems.length > 0) {
             <section class="grid__section">
                 <div class="grid__header">
-                    <span class="gridd__subtitle">Categorias Principales</span>
+                    <span class="grid__subtitle">Categorias Principales</span>
                     <h2 class="grid__heading">Nuestras Creaciones</h2>
                 </div>
 

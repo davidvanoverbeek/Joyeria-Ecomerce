@@ -4,14 +4,16 @@
     </div>
     <nav>
         <a routerLink="/">Inicio</a>
+        <a routerLink="/catalog">Colecciones</a>
 
         @if (authService.isAdmin()) {
             <a routerLink="/admin/jewels">⚙️ Admin Joyas</a>
             <a routerLink="/admin/users">👥 Admin Usuarios</a>
         }
 
-        @if (!authService.isAdmin()) {
+        @if (!authService.isAuthenticated()) {
             <a routerLink="/login">Iniciar Sesion</a>
+            <a routerLink="/signup">Registrar</a>
         } @else {
             <button (click)="authService.logout()">Cerrar Sesión</button>
         }

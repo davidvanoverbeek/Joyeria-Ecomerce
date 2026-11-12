@@ -16,9 +16,9 @@ export class AuthService {
   public isAuthenticated = computed(() => this.currentUser() !== null);
   
   public isAdmin = computed(() => {
-    const role = this.currentUserSignal();
-    if (!role) return false;
-    return String(role).toLowerCase() === 'admin';
+    const user = this.currentUserSignal();
+    if (!user || !user.role) return false;
+    return user.role.toLowerCase() === 'admin';
   });
 
   private getStoredUser(): User | null {

@@ -14,7 +14,7 @@ import { Subject, takeUntil } from 'rxjs';
   styleUrl: './catalog.component.scss'
 })
 export class CatalogComponent implements OnInit, OnDestroy {
-  private jewerelyService = inject(JewerlyService);
+  private jewerlyService = inject(JewerlyService);
   private router = inject(Router);
   private destroy$ = new Subject<void>();
 
@@ -23,7 +23,7 @@ export class CatalogComponent implements OnInit, OnDestroy {
   selectedCategory = signal<string>('Todas');
   maxPrice = signal<number>(5000);
 
-  category = ['Anillos', 'Collares', 'Pendientes', 'Pulseras'];
+  categories = ['Anillos', 'Collares', 'Pendientes', 'Pulseras'];
 
   currentPage =  signal<number>(1);
   totalPages = signal<number>(1);
@@ -61,12 +61,12 @@ export class CatalogComponent implements OnInit, OnDestroy {
 
   loadJewels(): void {
     this.isLoading.set(true);
-    this.jewerelyService.getPaginated(this.currentPage(), this.pageSize)
+    this.jewerlyService.getPaginated(this.currentPage(), this.pageSize)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (response: any) => {
           const items = response.data || response.entities || [];
-          this.rawJewels.set(response.data || response.entities || []);
+          this.rawJewels.set(items);
           this.totalPages.set(Math.ceil((response.total || 0) / this.pageSize) || 1);
 
           if (items.length > 0) {

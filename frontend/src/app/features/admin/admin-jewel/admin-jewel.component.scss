@@ -233,7 +233,7 @@ $color-bg: #fcfbfa;
                 border-radius: 4px;
                 font-size: 0.95rem;
 
-                &__focus {
+                &:focus {
                     outline: none;
                     border-color: $color-oro;
                 }

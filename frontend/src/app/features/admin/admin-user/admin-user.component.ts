@@ -19,7 +19,8 @@ export class AdminUsersComponent implements OnDestroy{
     userForm: FormGroup = this.fb.group({
         name: ['', [Validators.required, Validators.minLength(3)]],
         email: ['', [Validators.required, Validators.email]],
-        role: ['user', Validators.required]
+        role: ['user', Validators.required],
+        password: ['TempPassword123!', [Validators.required, Validators.minLength(6)]]
     });
 
     ngOnDestroy(): void {

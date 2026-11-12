@@ -33,7 +33,7 @@ export class SignupComponent implements OnInit, OnDestroy {
 
   signupForm = this.formBuilder.group({
     name: ['', [Validators.required, Validators.minLength(3)]],
-    suename: [''],
+    surname: [''],
     email: ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required, Validators.minLength(8)]],
     countryId: ['', [Validators.required]],

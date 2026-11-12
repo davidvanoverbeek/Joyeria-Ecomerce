@@ -15,14 +15,14 @@
     </div>
 
     <div class="filter__categories">
-      @for (cat of category; track category) {
+      @for (category of categories; track category) {
         <button
           type="button"
-          (click)="setCategory(cat)"
-          [class.active]="selectedCategory() === cat"
+          (click)="setCategory(category)"
+          [class.active]="selectedCategory() === category"
           class="button__filter-category"
         >
-          {{ cat }}
+          {{ category }}
         </button>
       }
     </div>

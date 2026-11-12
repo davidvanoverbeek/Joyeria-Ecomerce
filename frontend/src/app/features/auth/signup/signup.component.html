@@ -43,7 +43,7 @@
 
             <!-- Contraseña -->
             <div class="form__group">
-                <label for="password">Contraseñas</label>
+                <label for="password">Contraseña</label>
                 <input id="password" type="password" formControlName="password" placeholder="Mínimo 8 caracteres">
                 @if (signupForm.controls.password.touched && signupForm.controls.password.errors?.['required']) {
                     <span class="error__text">La contraseña es obligatoria.</span>
@@ -70,7 +70,7 @@
             <!-- Selector Comunidad Autonoma -->
             <div class="form__group">
                 <label for="comunity">Comunidad Autonoma</label>
-                <select id="comunity" formControlName="comunityId" class="form__select" [disabled]="comunities.length === 0">
+                <select id="comunity" formControlName="comunityId" class="form__select" [disabled]="countries().length === 0">
                     <option value="">
                         {{ comunities().length === 0 ? 'Selecciona primero un país' : 'Selecciona tu comunidad autonoma' }}
                     </option>
@@ -86,7 +86,7 @@
             <!-- Selector Provincias (Dependiente) -->
             <div class="form__group">
                 <label for="province">Provincia</label>
-                <select id="province" formControlName="provinceId" class="form__select" [disabled]="provinces().length === 0">
+                <select id="province" formControlName="provinceId" class="form__select" [disabled]="comunities().length === 0">
                     <option value="">
                         {{ provinces().length === 0 ? 'Selecciona primero una comunidad' : 'Selecciona tu provincia' }}
                     </option>
