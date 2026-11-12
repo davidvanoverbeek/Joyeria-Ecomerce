@@ -1,9 +1,9 @@
-import { Component, inject, OnDestroy, OnInit, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, RouterLink } from '@angular/router';
+import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
 import { Jewel } from '@app/core/models/jewel.model';
-import { JewerlyService } from '@app/core/services/jewerly.service';
+import { JewerlyService } from '@app/core/services/jewelry.service';
 import { Subject, takeUntil } from 'rxjs';
 
 @Component({

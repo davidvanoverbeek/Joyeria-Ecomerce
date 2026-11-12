@@ -1,7 +1,6 @@
-import { Component, inject, OnInit } from "@angular/core";
 import { CommonModule } from "@angular/common";
+import { Component, inject, OnInit } from "@angular/core";
 import { ActivatedRoute, RouterLink } from "@angular/router";
-import { JewerlyService } from "@app/core/services/jewerly.service";
 import { CartService } from "@app/core/services/cart.service";
 
 @Component({
