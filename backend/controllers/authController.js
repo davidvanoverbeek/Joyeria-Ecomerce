@@ -33,7 +33,7 @@ const writeUsers = (data) => {
 exports.signup = async (req, res) => {
   try {
     // Captura los parámetros exactos enviados por el FormBuilder de Angular
-    const { email, password, name, surname, countryId, comunityId, provinceId } = req.body;
+    const { email, password, name, surname, countryId, comunityId, provinceId, role } = req.body;
 
     if (!email || !password || !name) {
       return res.status(400).json({ message: "El nombre, el correo y la contraseña son obligatorios." });

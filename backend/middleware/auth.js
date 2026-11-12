@@ -48,5 +48,7 @@ const verifyAdmin = (req, res, next) => {
   });
 }
 
-module.exports = auth;
-module.exports.verifyAdmin = verifyAdmin;
+module.exports = {
+  auth, 
+  verifyAdmin
+};
