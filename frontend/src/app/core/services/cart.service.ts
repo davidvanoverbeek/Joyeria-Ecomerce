@@ -1,13 +1,17 @@
 import { Injectable, inject, signal, computed, effect } from "@angular/core";
 import { AuthService } from "./auth.service";
 
-export interface CartItem {
-    id: string;
-    name: string,
-    price: number,
-    quantity: number;
+export interface Product {
+    id?: string;
+    name: string;
+    price: number;
     image?: string;
-    [key: string]: any;
+    [key: string]: any
+}
+
+export interface CartItem {
+    product: Product;
+    quantity: number;
 }
 
 @Injectable({
@@ -23,20 +27,20 @@ export class CartService {
     );
 
     public totalPrice = computed(() =>
-        this.cartItemsSignal().reduce((acc, item) => acc + (item.price * item.quantity), 0)
+        this.cartItemsSignal().reduce((acc, item) => acc + (item.product.price * item.quantity), 0)
     )
 
     constructor() {
         effect(() => {
             const user = this.authService.currentUser();
+            const userKey = user?.id || (user as any)?.id || user?.email;
 
-            if (user && user.id) {
-                const savedCart = localStorage.getItem(`dayla_cart_${user.id}`);
+            if (userKey) {
+                const savedCart = localStorage.getItem(`dayla_cart_${userKey}`);
                 if (savedCart) {
                     try {
                         this.cartItemsSignal.set(JSON.parse(savedCart));
                     } catch (error) {
-                        console.error('Error al parsear el carrito del usuario', error);
                         this.cartItemsSignal.set([]);
                     }
                 } else {
@@ -49,39 +53,68 @@ export class CartService {
 
         effect(() => {
             const user = this.authService.currentUser();
-            const items = this.cartItemsSignal();
+            const userKey = user?.id || (user as any)?.id || user?.email;
+            const currentItems = this.cartItemsSignal();
 
-            if (user && user.id) {
-                localStorage.setItem(`dayla_cart_${user.id}`, JSON.stringify(items));
+            if (userKey) {
+                localStorage.setItem(`dayla_cart_${userKey}`, JSON.stringify(currentItems));
             }
         });
     }
 
-    addToCart(item: CartItem): void {
+    addToCart(product: Product, quantity: number = 1): void {
         const user = this.authService.currentUser();
 
         if (!user) {
-            console.warn('Se requiere iniciar sesion para gestionar el carrito');
+            console.warn('Inicia sesion para añadir joyas a tu cesta personal.');
             return;
         }
 
+        const productId = product.id || (product as any)._id;
+
         this,this.cartItemsSignal.update(items => {
-            const existing = items.findIndex(i => i.id === item.id)
+            const existing = items.findIndex(
+                i => (i.product.id || (i.product as any)._id) == productId
+            );
+
             if (existing > -1) {
                 const updated = [...items];
                 updated[existing] = {
                     ...updated[existing],
-                    quantity: updated[existing].quantity + (item.quantity || 1)
+                    quantity: updated[existing].quantity * quantity
                 };
                 return updated;
-            } else {
-                return [...items, { ...item, quantity: item.quantity || 1 }];
             }
+            return [...items, { product, quantity }];
         });
     }
 
-    removeFromCart(itemId: string): void {
-        this.cartItemsSignal.update(items => items.filter(i => i.id !== itemId));
+    decrementQuantity(productId: string): void {
+        this.cartItemsSignal.update(items => {
+            const existing = items.findIndex(
+                i => (i.product.id || (i.product as any)._id) === productId
+            );
+
+            if (existing === -1) return items;
+
+            const currentItem = items[existing];
+            if (currentItem.quantity <= 1) {
+                return items.filter((_, idx) => idx !== existing);
+            }
+
+            const updated = [...items];
+            updated[existing] = {
+                ...currentItem,
+                quantity: currentItem.quantity - 1
+            };
+            return updated;
+        });
+    }
+
+    removeFromCart(productId: string): void {
+        this.cartItemsSignal.update(items => 
+            items.filter(i => (i.product.id || (i.product as any)._id ) !== productId)
+        );
     }
 
     updateQuantity(itemId: string, quantity: number): void {
@@ -90,15 +123,16 @@ export class CartService {
             return;
         }
         this.cartItemsSignal.update(items =>
-            items.map(item => item.id === itemId ? { ...item, quantity } : item)
+            items.map(item => item.product.id === itemId ? { ...item, quantity } : item)
         );
     }
 
     clearCart(): void {
         const user = this.authService.currentUser();
+        const userKey = user?.id || (user as any)?._id ||user?.email;
         this.cartItemsSignal.set([]);
-        if (user && user.id) {
-            localStorage.removeItem(`dayla_cart-${user.id}`);
+        if (userKey) {
+            localStorage.removeItem(`dayla_cart-${userKey}`);
         }
     }
 }
