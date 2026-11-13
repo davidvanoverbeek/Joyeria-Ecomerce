@@ -3,7 +3,7 @@
         ← Volver al Catálogo
     </a>
 
-    @if (jewerlyService.selectedJewel(); as jewel) {
+    @if (jewelryService.selectedJewel(); as jewel) {
         <div class="detail__card">
             <div class="detail__image-wrapper">
                 <img [src]="jewel.imageUrl || 'assets/images/placeholder.jpg'" [alt]="jewel.name">

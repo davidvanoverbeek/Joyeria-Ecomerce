@@ -5,7 +5,7 @@ import { Jewel } from "../models/jewel.model";
 import { PaginatedResponse } from "../models/pagination.model";
 
 @Injectable({ providedIn: 'root' })
-export class JewerlyService {
+export class JewelryService {
     private http = inject(HttpClient);
     private apiUrl = '/api/entities';
 

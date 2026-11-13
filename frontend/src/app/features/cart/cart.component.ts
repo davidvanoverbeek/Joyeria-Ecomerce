@@ -12,6 +12,15 @@ import { CartService, CartItem } from '@app/core/services/cart.service';
 export class CartComponent {
   protected cartService = inject(CartService);
 
+  getProductId(item: any): string {
+    if (!item) return '';
+    if (typeof item === 'string') return item;
+    if (item.product) {
+      return item.product.id || item.product._id || '';
+    }
+    return item.id || item._id || '';
+  }
+
   incrementQuantity(item: CartItem): void {
     this.cartService.addToCart(item.product);
   }
@@ -21,9 +30,10 @@ export class CartComponent {
     this.cartService.decrementQuantity(item.product.id);
   }
 
-  removeItem(productId: string): void {
-    if (!productId) return;
-    this.cartService.removeFromCart(productId);
+  removeItem(ItemOrId: any): void {
+    const id = this.getProductId(ItemOrId);
+    if (!id) return;
+    this.cartService.removeFromCart(id);
   }
 
   onCheckout(): void {

@@ -6,6 +6,16 @@
 
         <nav class="header__nav">
             <a routerLink="/catalog" routerLinkActive="active" class="nav__link">Colecciones</a>
+
+            <!-- ENLACES DE GESTION EXCLUSIVOS PARA ADMIN -->
+            @if (authService.isAdmin()) {
+                <a routerLink="/admin/jewels" routerLinkActive="active" class="admin__link">
+                    Gestion Joyas
+                </a>
+                <a routerLink="/admin/users" routerLinkActive="active" class="admin__link">
+                    Gestionar Usuarios
+                </a>
+            }
         </nav>
 
         <div class="header__actions">

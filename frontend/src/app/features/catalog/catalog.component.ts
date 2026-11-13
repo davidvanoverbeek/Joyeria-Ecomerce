@@ -3,7 +3,7 @@ import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Jewel } from '@app/core/models/jewel.model';
-import { JewerlyService } from '@app/core/services/jewelry.service';
+import { JewelryService } from '@app/core/services/jewelry.service';
 import { Subject, takeUntil } from 'rxjs';
 
 @Component({
@@ -14,7 +14,7 @@ import { Subject, takeUntil } from 'rxjs';
   styleUrl: './catalog.component.scss'
 })
 export class CatalogComponent implements OnInit, OnDestroy {
-  private jewerlyService = inject(JewerlyService);
+  private jewerlyService = inject(JewelryService);
   private router = inject(Router);
   private destroy$ = new Subject<void>();
 

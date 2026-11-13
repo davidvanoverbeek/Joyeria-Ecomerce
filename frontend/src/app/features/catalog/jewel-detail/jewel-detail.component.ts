@@ -2,6 +2,7 @@ import { CommonModule } from "@angular/common";
 import { Component, inject, OnInit } from "@angular/core";
 import { ActivatedRoute, RouterLink } from "@angular/router";
 import { CartService } from "@app/core/services/cart.service";
+import { JewelryService } from "@app/core/services/jewelry.service";
 
 @Component({
     selector: 'app-jewel-detail',
@@ -12,19 +13,19 @@ import { CartService } from "@app/core/services/cart.service";
 })
 export class JewelDetailComponent implements OnInit {
     private route = inject(ActivatedRoute);
-    protected jewerlyService = inject(JewerlyService);
+    protected jewelryService = inject(JewelryService);
     private cartService = inject(CartService);
 
     ngOnInit(): void {
         const jewelId = this.route.snapshot.paramMap.get('id');
 
         if (jewelId) {
-            this.jewerlyService.getById(jewelId);
+            this.jewelryService.getById(jewelId);
         }
     }
 
     onAddToCart(): void {
-        const currentJewel = this.jewerlyService.selectedJewel();
+        const currentJewel = this.jewelryService.selectedJewel();
         if (currentJewel) {
             this.cartService.addToCart(currentJewel);
         }

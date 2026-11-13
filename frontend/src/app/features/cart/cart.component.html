@@ -4,7 +4,7 @@
     @if (cartService.cartItems().length > 0) {
         <div class="cart__layout">
             <div class="cart__items">
-                @for (item of cartService.cartItems(); track item.product.id) {
+                @for (item of cartService.cartItems(); track getProductId(item)) {
                     <div class="cart__item-card">
                         <div class="item__image">
                             <img [src]="item.product.imageUrl || 'assets/images/placeholder.jpg'" [alt]="item.product.name">
@@ -13,13 +13,13 @@
                         <div class="item__details">
                             <span class="category">{{ item.product.category }}</span>
                             <h3>{{ item.product.name }}</h3>
-                            <button class="button__remove" (click)="removeItem(item.product.id)">Eliminar pieza</button>
+                            <button class="button__remove" (click)="removeItem(item)">Eliminar pieza</button>
                         </div>
 
                         <div class="item__quantity">
                             <button (click)="decrementQuantity(item)" class="button__quantity">-</button>
                             <span class="quantity__value">{{ item.quantity }}</span>
-                            <button (click)="incrementQuantity(item)" [disabled]="item.quantity >= item.product.stock" class="button__quantity">+</button>
+                            <button (click)="incrementQuantity(item)" [disabled]="item.product.stock && item.quantity >= item.product.stock" class="button__quantity">+</button>
                         </div>
 
                         <div class="item__price">

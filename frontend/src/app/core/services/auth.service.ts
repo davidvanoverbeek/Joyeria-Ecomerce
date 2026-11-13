@@ -30,7 +30,10 @@ export class AuthService {
     return this.http.post<AuthResponse>(`${this.apiUrl}/signin`, credentials).pipe(
       tap(response => {
         if (response && response.user) {
-          const normUser = { ...response.user, role: (response.user.role.toLowerCase() as 'ADMIN' | 'USER') };
+          const normUser: User = { 
+            ...response.user, 
+            role: (response.user.role.toLowerCase() as 'ADMIN' | 'USER') 
+          };
           this.currentUserSignal.set(normUser);
           localStorage.setItem(this.TOKEN_KEY, response.token);
           localStorage.setItem('dayla_user', JSON.stringify(response.user)) 
@@ -43,7 +46,10 @@ export class AuthService {
     return this.http.post<AuthResponse>(`${this.apiUrl}/signup`, userData).pipe(
       tap(res => {
         if (res && res.user) {
-          const normUser: User = { ...res.user, role: (res.user.role.toLowerCase() as 'ADMIN' | 'USER')};
+          const normUser: User = {
+            ...res.user, 
+            role: (res.user.role.toLowerCase() as 'ADMIN' | 'USER')
+          };
           this.currentUserSignal.set(normUser);
           localStorage.setItem('dayla_user', JSON.stringify(normUser));
           if (res.token) localStorage.setItem(this.TOKEN_KEY, res.token)

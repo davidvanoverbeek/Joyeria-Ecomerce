@@ -1,18 +1,7 @@
 import { Injectable, inject, signal, computed, effect } from "@angular/core";
 import { AuthService } from "./auth.service";
-
-export interface Product {
-    id?: string;
-    name: string;
-    price: number;
-    image?: string;
-    [key: string]: any
-}
-
-export interface CartItem {
-    product: Product;
-    quantity: number;
-}
+import { Product } from "../models/product.model";
+import { CartItem } from "../models/cart-item.model";
 
 @Injectable({
     providedIn: 'root'
@@ -20,7 +9,7 @@ export interface CartItem {
 export class CartService {
     private authService = inject(AuthService);
     private cartItemsSignal = signal<CartItem[]>([]);
-    private cartItems = this.cartItemsSignal.asReadonly();
+    public cartItems = this.cartItemsSignal.asReadonly();
 
     public totalItems = computed (() =>
         this.cartItemsSignal().reduce((acc, item) => acc + item.quantity, 0)
@@ -31,6 +20,7 @@ export class CartService {
     )
 
     constructor() {
+        // Carga o limpiar el carrito automaticamente segun el usuario activo
         effect(() => {
             const user = this.authService.currentUser();
             const userKey = user?.id || (user as any)?.id || user?.email;
@@ -47,10 +37,11 @@ export class CartService {
                     this.cartItemsSignal.set([]);
                 }
             } else {
-                this.cartItemsSignal.set([]);
+                this.cartItemsSignal.set([]); // Se vacia el carrito al cerrar sesion
             }
         });
 
+        // Guarda los cambiosautomaticamente en la clave personal del usuario
         effect(() => {
             const user = this.authService.currentUser();
             const userKey = user?.id || (user as any)?.id || user?.email;
