@@ -64,8 +64,29 @@ $color-borde: #eae6e1;
   padding-bottom: 4px;
   border-bottom: 1px solid transparent;
 
-  &:hover, &.active {
+  &:hover,
+  &.active {
     color: $color-oscuro;
+    border-color: $color-oro;
+  }
+}
+
+.admin__link {
+  background-color: rgba(212, 175, 55, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  padding: 0.4rem 0.9rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  color: #2c2c2c;
+  transition: all 0.3s ease;
+
+  &::after {
+    display: none;
+  }
+
+  &:hover {
+    background-color: $color-oro;
+    color: #ffffff;
     border-color: $color-oro;
   }
 }
@@ -86,7 +107,10 @@ $color-borde: #eae6e1;
   cursor: pointer;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  &:hover { color: #ec5959; }
+  
+  &:hover { 
+    color: #ec5959; 
+  }
 }
 
 .button__signup {
@@ -99,7 +123,10 @@ $color-borde: #eae6e1;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   transition: background-color 0.2s;
-  &:hover { background-color: $color-oro; }
+  
+  &:hover { 
+    background-color: $color-oro; 
+  }
 }
 
 .header__cart {
