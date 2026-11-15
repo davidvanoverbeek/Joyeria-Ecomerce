@@ -8,7 +8,7 @@ import { Product } from "../models/product.model";
 @Injectable({ providedIn: 'root' })
 export class JewelryService {
     private http = inject(HttpClient);
-    private apiUrl = '/api/entities';
+    private apiUrl = 'http://localhost:3000/api/entities';
 
     private jewelsSignal = signal<Product[]>([]);
     public jewels = this.jewelsSignal.asReadonly();
@@ -42,12 +42,8 @@ export class JewelryService {
         });
     }
 
-    createJewel(newJewel: Partial<Product>): Observable<Product> {
-        return this.http.post<Product>(this.apiUrl, newJewel).pipe(
-            tap((createdJewel) => {
-                this.jewelsSignal.update(list => [createdJewel, ...list]);
-            })
-        );
+    createJewel(jewel: Jewel): Observable<Jewel> {
+        return this.http.post<Jewel>(this.apiUrl, jewel);
     }
 
     updateJewel(id: string, updatedData: Partial<Product>): Observable<Product> {

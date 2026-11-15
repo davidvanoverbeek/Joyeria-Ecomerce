@@ -17,6 +17,7 @@ export class AdminJewelComponent implements OnInit, OnDestroy {
     private fb = inject(FormBuilder);
     private destroy$ = new Subject<void>();
 
+    currentJewelId: string | null = null;
     jewels = signal<Jewel[]>([]);
     isModalOpen = signal<boolean>(false);
     isEditing = signal<boolean>(false);
@@ -27,9 +28,9 @@ export class AdminJewelComponent implements OnInit, OnDestroy {
     jewelForm: FormGroup = this.fb.group({
         name: ['', [Validators.required, Validators.minLength(3)]],
         description: ['', [Validators.required, Validators.minLength(10)]],
-        price: ['', [Validators.required, Validators.min(1)]],
+        price: [0, [Validators.required, Validators.min(0.01)]],
         imageUrl: ['', [Validators.required, Validators.pattern(/^(http|https):\/\/.+/)]],
-        stock: [1, [Validators.required, Validators.min(0)]],
+        stock: [0, [Validators.required, Validators.min(0)]],
         category: ['Anillos', [Validators.required]]
     });
 
@@ -43,40 +44,28 @@ export class AdminJewelComponent implements OnInit, OnDestroy {
     }
 
     loadJewels(): void {
-        this.isLoading.set(true);
         this.jewelsService.getJewels()
             .pipe(takeUntil(this.destroy$))
             .subscribe({
                 next: (data) => {
                     this.jewels.set(data);
-                    this.isLoading.set(false);
                 },
                 error: (err) => {
-                    console.error('Error al cargar joyas:', err);
-                    this.isLoading.set(false);
+                    console.error('Error al cargar las joyas:', err)
                 }
             });
     }
 
     openCreateModal(): void {
         this.isEditing.set(false);
-        this.selectedId.set(null);
-        this.jewelForm.reset({
-            name: '',
-            description: '',
-            price: 0,
-            imageUrl: '',
-            stock: 1,
-            category: 'Anillos'
-        });
+        this.currentJewelId = null;
+        this.jewelForm.reset();
         this.isModalOpen.set(true);
     }
 
     openEditModal(jewel: Jewel): void {
-        const jewelId = jewel.id || (jewel as any)._id;
-        if (!jewelId) return;
         this.isEditing.set(true);
-        this.selectedId.set(jewelId);
+        this.currentJewelId = jewel.id || jewel._id || null;
         this.jewelForm.patchValue(jewel);
         this.isModalOpen.set(true);
     }
@@ -86,32 +75,36 @@ export class AdminJewelComponent implements OnInit, OnDestroy {
     }
 
     saveJewel(): void {
+        console.log('Se ha pulsado el boton de guardar');
+        console.log('Estado del formulario', this.jewelForm.value);
+        console.log('Es valido?', this.jewelForm.valid);
+
         if (this.jewelForm.invalid) {
-            this.jewelForm.markAllAsTouched();
+            console.warn('El formulario es invalido. Campos con error:', this.jewelForm.controls);
             return;
         }
 
-        const data = this.jewelForm.value;
+        const jewelData = this.jewelForm.value;
         
-        if (this.isEditing() && this.selectedId()) {
-            this.jewelsService.updateJewel(this.selectedId()!, data)
+        if (this.isEditing() && this.currentJewelId) {
+            this.jewelsService.updateJewel(this.currentJewelId, jewelData)
                 .pipe(takeUntil(this.destroy$))
                 .subscribe({
                     next: () => {
-                        this.loadJewels();
                         this.closeModal();
+                        this.loadJewels();
                     },
-                    error: (err) => console.error('Error al actualizar:', err)
+                    error: (err) => console.error('Error al actualizar la joya:', err)
                 });
         } else {
-            this.jewelsService.createJewel(data)
+            this.jewelsService.createJewel(jewelData)
                 .pipe(takeUntil(this.destroy$))
                 .subscribe({
                     next: () => {
-                        this.loadJewels();
                         this.closeModal();
+                        this.loadJewels();
                     },
-                    error: (err) => console.error('Error al crear:', err)
+                    error: (err) => console.error('Error al crear la joya:', err)
                 });
         }
     }

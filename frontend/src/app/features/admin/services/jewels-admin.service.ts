@@ -8,7 +8,7 @@ import { Jewel } from "../interfaces/jewel.interface";
 })
 export class JewelsAdminService {
     private http = inject(HttpClient);
-    private apiUrl = 'http://localhost:3000/entities';
+    private apiUrl = 'http://localhost:3000/api/entities';
 
     getJewels(): Observable<Jewel[]> {
         return this.http.get<Jewel[]>(this.apiUrl);

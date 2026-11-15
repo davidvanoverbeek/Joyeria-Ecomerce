@@ -63,7 +63,8 @@
       "stock": 2,
       "category": "Pendientes"
     },
-    {"id": "8",
+    {
+      "id": "8",
       "name": "Pulsera Rigida Bangle Solstice",
       "description": "Brazalete rigido de lineas limpias con detalles de pequeños diamantes incrustados en su seccion frontal de oro amarillo.",
       "price": 1650,
@@ -79,6 +80,16 @@
       "imageUrl": "https://www.danielwellington.com/cdn/shop/files/i39iqhgip0icggb5zqpv.png?v=1742225574&width=780",
       "stock": 3,
       "category": "Pulseras"
+    },
+    {
+      "id": "43d6db69-d1df-4401-b240-0097e868a6cc",
+      "name": "Pendientes Rubi Rosa de oro Rosa",
+      "description": "qfqdqdqwdqdqw",
+      "price": 1300,
+      "imageUrl": "https://relojeria-alemana.s3.eu-west-1.amazonaws.com/imagenes_productos/3456/29302/source.png",
+      "stock": 4,
+      "category": "Pendientes",
+      "createdAt": "2026-11-15T19:11:34.287Z"
     }
   ]
 }
