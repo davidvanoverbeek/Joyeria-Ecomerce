@@ -1,8 +1,9 @@
 import { CommonModule } from "@angular/common";
-import { Component, inject, OnInit } from "@angular/core";
+import { Component, inject, OnDestroy, OnInit } from "@angular/core";
 import { ActivatedRoute, RouterLink } from "@angular/router";
 import { CartService } from "@app/core/services/cart.service";
 import { JewelryService } from "@app/core/services/jewelry.service";
+import { Subject, takeUntil } from "rxjs";
 
 @Component({
     selector: 'app-jewel-detail',
@@ -11,23 +12,32 @@ import { JewelryService } from "@app/core/services/jewelry.service";
     templateUrl: './jewel-detail.component.html',
     styleUrl: './jewel-detail.component.scss'
 })
-export class JewelDetailComponent implements OnInit {
+export class JewelDetailComponent implements OnInit, OnDestroy {
     private route = inject(ActivatedRoute);
     protected jewelryService = inject(JewelryService);
     private cartService = inject(CartService);
+    private destroy$ = new Subject<void>();
 
     ngOnInit(): void {
-        const jewelId = this.route.snapshot.paramMap.get('id');
+        this.route.paramMap
+            .pipe(takeUntil(this.destroy$))
+            .subscribe(params => {
+                const jewelId = params.get('id');
+                if (jewelId) {
+                    this.jewelryService.getById(jewelId);
+                }
+            });
+    }
 
-        if (jewelId) {
-            this.jewelryService.getById(jewelId);
-        }
+    ngOnDestroy(): void {
+        this.destroy$.next();
+        this.destroy$.complete();
     }
 
     onAddToCart(): void {
         const currentJewel = this.jewelryService.selectedJewel();
         if (currentJewel) {
-            this.cartService.addToCart(currentJewel);
+            this.cartService.addToCart(currentJewel, 1);
         }
     }
 }

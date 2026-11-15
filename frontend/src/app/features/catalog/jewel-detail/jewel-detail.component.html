@@ -18,10 +18,10 @@
                 <div class="divider"></div>
 
                 <p class="description__title">Descripcion de la pieza</p>
-                <p class="description">{{ jewel.description }}</p>
+                <p class="description">{{ $any(jewel).description ?? 'Sin descripcion disponible' }}</p>
 
                 <div class="stock__status">
-                    @if (jewel.stock > 0) {
+                    @if ((jewel.stock ?? 0) > 0) {
                         <span class="stock in-stock">✓ Disponible {{ jewel.stock }} unidades</span>
                     } @else {
                         <span class="stock out-of-stock">✕ Agotado temporalmente</span>

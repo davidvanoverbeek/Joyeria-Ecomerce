@@ -73,9 +73,10 @@ export class AdminJewelComponent implements OnInit, OnDestroy {
     }
 
     openEditModal(jewel: Jewel): void {
-        if (!jewel.id) return;
+        const jewelId = jewel.id || (jewel as any)._id;
+        if (!jewelId) return;
         this.isEditing.set(true);
-        this.selectedId.set(jewel.id);
+        this.selectedId.set(jewelId);
         this.jewelForm.patchValue(jewel);
         this.isModalOpen.set(true);
     }

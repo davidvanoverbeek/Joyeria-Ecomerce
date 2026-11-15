@@ -8,7 +8,7 @@ import { Product } from "../models/product.model";
 @Injectable({ providedIn: 'root' })
 export class JewelryService {
     private http = inject(HttpClient);
-    private apiUrl = '/api/jewels';
+    private apiUrl = '/api/entities';
 
     private jewelsSignal = signal<Product[]>([]);
     public jewels = this.jewelsSignal.asReadonly();

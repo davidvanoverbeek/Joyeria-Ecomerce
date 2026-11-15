@@ -38,7 +38,7 @@
                             <td><span class="badge">{{ jewel.category }}</span></td>
                             <td class="column__price">{{ jewel.price | currency:'EUR':'symbol':'1.2-2' }}</td>
                             <td>
-                                <span [class.stock-low]="jewel.stock < 3" class="column__stock">
+                                <span [class.stock-low]="(jewel.stock ?? 0) < 3" class="column__stock">
                                     {{ jewel.stock }} uds.
                                 </span>
                             </td>
