@@ -70,6 +70,7 @@ $color-bg: #fcfbfa;
         }
     }
 
+
     .table__card {
         background: #ffffff;
         border-radius: 8px;
@@ -178,9 +179,12 @@ $color-bg: #fcfbfa;
     .modal {
         background: #fff;
         width: 100%;
-        max-width: 580px;
-        border-radius: 8px;
-        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        max-width: 650px;
+        max-height: 90vh;
+        display: flex;
+        flex-direction: column;
+        border-radius: 12px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
         overflow: hidden;
 
         &__header {
@@ -189,13 +193,12 @@ $color-bg: #fcfbfa;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: #faf9f6;
+            background: #ffffff;
 
-            h2 {
-                font-family: serif;
+            h3 {
                 margin: 0;
                 font-size: 1.4rem;
-                font-weight: 400;
+                color: #2c3e50;
             }
 
             .button__close {
@@ -203,15 +206,23 @@ $color-bg: #fcfbfa;
                 border: none;
                 font-size: 1.5rem;
                 cursor: pointer;
-                color: #888;
+                color: #718096;
             }
         }
 
         &__body {
             padding: 1.5rem;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        &__footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid #eaeaea;
             display: flex;
-            flex-direction: column;
+            justify-content: flex-end;
             gap: 1rem;
+            background: #f8fafc;
         }
 
         .form__group {
@@ -272,9 +283,10 @@ $color-bg: #fcfbfa;
             display: flex;
             justify-content: flex-end;
             gap: 1rem;
-            margin-top: 1rem;
-            padding-top: 1rem;
+            margin-top: 0;
+            padding-top: 1rem 1.5rem;
             border-top: 1px solid $color-borde;
+            background: #ffffff;
         }
     }
 }
