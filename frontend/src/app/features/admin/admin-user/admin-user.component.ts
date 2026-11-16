@@ -1,47 +1,66 @@
-import { Component, inject, OnDestroy } from "@angular/core";
+import { Component, inject,OnInit, OnDestroy, signal } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from "@angular/forms";
+import { UserService } from "@app/core/services/user.service";
+import { User } from "@app/core/models/user.model";
 import { Subject, takeUntil } from "rxjs";
-import { AuthService } from "@app/core/services/auth.service";
 
 @Component({
     selector: 'app-admin-users',
     standalone: true,
-    imports: [CommonModule, ReactiveFormsModule],
-    templateUrl: './admin-users.component.html',
-    styleUrl: './admin-users.component.scss'
+    imports: [CommonModule],
+    templateUrl: './admin-user.component.html',
+    styleUrl: './admin-user.component.scss'
 })
-export class AdminUsersComponent implements OnDestroy{
-    private fb = inject(FormBuilder);
-    private authService = inject(AuthService);
+export class AdminUsersComponent implements OnInit, OnDestroy{
+    private userService = inject(UserService);
     private destroy$ = new Subject<void>();
 
-    userForm: FormGroup = this.fb.group({
-        name: ['', [Validators.required, Validators.minLength(3)]],
-        email: ['', [Validators.required, Validators.email]],
-        role: ['user', Validators.required],
-        password: ['TempPassword123!', [Validators.required, Validators.minLength(6)]]
-    });
+    users = signal<User[]>([]);
+
+    ngOnInit(): void {
+        this.loadUsers()
+    }
 
     ngOnDestroy(): void {
         this.destroy$.next();
         this.destroy$.complete();
     }
 
-    onSubmit(): void {
-        if (this.userForm.invalid) {
-            this.userForm.markAllAsTouched();
-            return;
+    loadUsers(): void {
+        this.userService.getUsers()
+            .pipe(takeUntil(this.destroy$))
+            .subscribe({
+                next: (data) => this.users.set(data),
+                error: (err) => console.error('Error al cargar los usuarios:', err)
+            });
+    }
+
+    toggleUserRole(user: User): void {
+        const userId = user.id || user._id!;
+        if (!userId) {
+            console.error('El usuario no tiene un ID válido:', user);
         }
 
-        this.authService.createUserByAdmin(this.userForm.value)
+        const newRole = user.role === 'ADMIN' ? 'USER' : 'ADMIN';
+
+        this.userService.updateUserRole(userId, newRole)
             .pipe(takeUntil(this.destroy$))
             .subscribe({
                 next: () => {
-                    alert('Usuario registrado con éxito.');
-                    this.userForm.reset({ role: 'user' });
+                    this.loadUsers();
                 },
-                error: (err) => console.error('Error al registrar usuario:', err)
+                error: (err) => console.error('Error al cambiar el rol del usuario:', err)
             });
+    }
+
+    deleteUser(id: string): void {
+        if (confirm('¿Estas seguro de que deseas eliminar este usuario?')) {
+            this.userService.deleteUser(id)
+                .pipe(takeUntil(this.destroy$))
+                .subscribe({
+                    next: () => this.loadUsers(),
+                    error: (err) => console.error('Error al eliminar el usuario:', err)
+                });
+        }
     }
 }

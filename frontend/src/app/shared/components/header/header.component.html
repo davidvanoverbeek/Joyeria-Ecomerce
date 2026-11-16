@@ -5,14 +5,15 @@
         </a>
 
         <nav class="header__nav">
+            <a routerLink="" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav__link">Inicio</a>
             <a routerLink="/catalog" routerLinkActive="active" class="nav__link">Colecciones</a>
 
             <!-- ENLACES DE GESTION EXCLUSIVOS PARA ADMIN -->
             @if (authService.isAdmin()) {
-                <a routerLink="/admin/jewels" routerLinkActive="active" class="admin__link">
+                <a routerLink="/admin/jewels" routerLinkActive="active" class="nav__link">
                     Gestion Joyas
                 </a>
-                <a routerLink="/admin/users" routerLinkActive="active" class="admin__link">
+                <a routerLink="/admin/users" routerLinkActive="active" class="nav__link">
                     Gestionar Usuarios
                 </a>
             }

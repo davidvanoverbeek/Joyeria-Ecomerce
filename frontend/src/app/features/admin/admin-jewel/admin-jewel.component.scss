@@ -71,96 +71,125 @@ $color-bg: #fcfbfa;
     }
 
 
-    .table__card {
+    .jewels__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+    }
+
+    .jewel__card {
         background: #ffffff;
         border-radius: 8px;
         border: 1px solid $color-borde;
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
         overflow: hidden;
-    }
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
 
-    .jewel__table {
-        width: 100%;
-        border-collapse: collapse;
-        text-align: left;
+        &:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
 
-        th {
+        &-img {
+            position: relative;
+            width: 100%;
+            height: 210px;
             background: #faf9f6;
-            padding: 1rem 1.5rem;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: #666;
-            border-bottom: 1px solid $color-borde;
-        }
 
-        td {
-            padding: 1rem 1.5rem;
-            border-bottom: 1px solid #f5f2ed;
-            vertical-align: middle;
-        }
-
-        .column__product {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-
-            &__img {
-                width: 48px;
-                height: 48px;
+            .jewel__img {
+                width: 100%;
+                height: 100%;
                 object-fit: cover;
-                border-radius: 6px;
-                border: 1px solid $color-borde;
             }
 
-            &__info {
-                display: flex;
-                flex-direction: column;
+            .jewel__badge {
+                position: absolute;
+                top: 12px;
+                right: 12px;
+                background: rgba(255, 255, 255, 0.95);
+                color: $color-oro;
+                border: 1px solid rgba(212, 175, 55, 0.3);
+                padding: 0.3rem 0.7rem;
+                border-radius: 4px;
+                font-size: 0.7rem;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                backdrop-filter: blur(4px);
+            }
+        }
 
-                .name {
+        &-body {
+            padding: 1.25rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+
+            .jewel__title {
+                font-family: serif;
+                font-size: 1.25rem;
+                color: $color-oscuro;
+                margin: 0;
+                font-weight: 400;
+            }
+
+            .jewel__description {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-top: auto;
+                padding-top: 0.75rem;
+                border-top: 1px solid #f5f2ed;
+
+                .column__price {
                     font-weight: 600;
                     color: $color-oscuro;
+                    font-size: 1.15rem;
                 }
 
-                .id {
-                    font-size: 0.75rem;
-                    color: #999;
+                .column__stock {
+                    font-size: 0.8rem;
+                    color: #777;
+
+                    &.stock__low {
+                        color: #d9534f;
+                        font-weight: 600;
+                    }
                 }
             }
         }
 
-        .badge {
-            background: #fdf8eb;
-            color: $color-oro;
-            border: 1px solid rgba(212, 175, 55, 0.03);
-            padding: 0.25rem 0.6rem;
-            border-radius: 4px;
-            font-size: 0.75rem;
-            font-weight: 600;
-        }
+        &-actions {
+            padding: 0.85rem 1.25rem;
+            background: #faf9f6;
+            border-top: 1px solid $color-borde;
+            display: flex;
+            gap: 0.75rem;
+            justify-content: flex-end;
 
-        .column__price {
-            font-weight: 600;
-            color: $color-oscuro;
-        }
-
-        .column__stock{
-            &.stock__low {
-            color: #d9534f;
-            font-weight: 600;
+            button {
+                padding: 0.5rem 1rem;
+                font-size: 0.75rem;
             }
-        }
 
-        .button__icon {
-            background: none;
-            border: none;
-            cursor: pointer;
-            font-size: 1.1rem;
-            padding: 0.3rem 0.5rem;
-            border-radius: 4px;
+            .button__danger {
+                background-color: #d9534f;
+                color: #ffffff;
+                border-radius: 4px;
+                border: none;
+                font-weight: 600;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+                cursor: pointer;
+                transition: background 0.3s ease;
 
-            &:hover {
-                background: #f0ece1;
+                &:hover {
+                    background-color: #c9302c;
+                }
             }
         }
     }

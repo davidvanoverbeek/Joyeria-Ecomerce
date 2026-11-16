@@ -15,41 +15,30 @@
         } @else if (jewels().length === 0) {
             <div class="empty__state">No hay joyas registradas en el sitema.</div>
         } @else {
-            <table class="jewel__table">
-                <thead>
-                    <tr>
-                        <th>Pieza</th>
-                        <th>Categoría</th>
-                        <th>Precio</th>
-                        <th>Stock</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @for (jewel of jewels(); track jewel.id || $index) {
-                        <tr>
-                            <td class="column__product">
-                                <img [src]="jewel.imageUrl" [alt]="jewel.name" class="column__product-image" />
-                                <div class="column_product-info">
-                                    <span class="name">{{ jewel.name }}</span>
-                                    <span class="id">{{ jewel.id }}</span>
-                                </div>
-                            </td>
-                            <td><span class="badge">{{ jewel.category }}</span></td>
-                            <td class="column__price">{{ jewel.price | currency:'EUR':'symbol':'1.2-2' }}</td>
-                            <td>
-                                <span [class.stock-low]="(jewel.stock ?? 0) < 3" class="column__stock">
-                                    {{ jewel.stock }} uds.
-                                </span>
-                            </td>
-                            <td class="column__actions">
-                                <button class="button__icon edit" (click)="openEditModal(jewel)" title="Editar Pieza">✏️</button>
-                                <button class="button__icon delete" (click)="deleteJewel(jewel.id)" title="Eliminar Pieza">🗑️</button>
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
+            @for (jewel of jewels(); track jewel.id || $index) {
+                <div class="jewel__card">
+                    <div class="jewel__card-img">
+                        <img [src]="jewel.imageUrl" [alt]="jewel.name" class="jewel__img" />
+                        <span class="jewel__badge">{{ jewel.category }}</span>
+                    </div>
+
+                    <div class="jewel__card-body">
+                        <h3 class="jewel__title">{{ jewel.name }}</h3>
+                        <p class="jewel__description">{{ jewel.description }}</p>
+
+                        <div class="jewel__card-details">
+                            <span class="column__price">{{ jewel.price | currency:'EUR' }}</span>
+                            <br>
+                            <span class="column__stock" [class.strock__low]="(jewel.stock ?? 0) < 3">Stock: {{ jewel.stock }} uds.</span>
+                        </div>
+                    </div>
+
+                    <div class="jewel__card-actions">
+                        <button class="button button__secondary" (click)="openEditModal(jewel)">Editar</button>
+                        <button class="button button__danger" (click)="deleteJewel(jewel.id || jewel._id!)">Delete</button>
+                    </div>
+                </div>
+            }
         }
     </div>
 

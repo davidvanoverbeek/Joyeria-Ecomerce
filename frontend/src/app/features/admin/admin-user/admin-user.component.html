@@ -1,38 +1,41 @@
-<div class="admin-users__container">
-    <header class="admin-users__header">
-        <span class="admin-users__subtitle">Seguridad y Privilegios</span>
-        <h2 class="admin-users__title">Alta de Nuevo Usuario / Administrador</h2>
-    </header>
+<div class="users__container">
+    <div class="users__header">
+        <span class="users__subtitle">Panel de Control</span>
+        <h2 class="users__title">Gestion de Usuarios</h2>
+    </div>
 
-    <form [formGroup]="userForm" (ngSubmit)="onSubmit()" class="admin-users__form">
-        <div class="form__group">
-            <label for="name">Nombre Completo</label>
-            <input id="name" type="text" formControlName="name" placeholder="Ej. Carlos Mendoza" />
-            @if (userForm.get('name')?.touched && userForm.get('name')?.invalid) {
-                <small class="error__text">El nombre es obligatorio (mínimo 3 caracteres).</small>
-            }
-        </div>
+    <div class="users__grid">
+        @for (user of users(); track user.id || user._id) {
+            <div class="user__card">
+                <div class="user__card-header">
+                    <div class="user__avatar">
+                        {{ user.name.charAt(0).toUpperCase() }}
+                    </div>
+                    <span class="badge" [class.badge__admin]="user.role === 'ADMIN'">
+                        {{ user.role }}
+                    </span>
+                </div>
 
-        <div class="form__group">
-            <label for="email">Correo Electronico</label>
-            <input id="email" type="text" formControlName="email" placeholder="usuario@dayla.com" />
-            @if (userForm.get('email')?.touched && userForm.get('email')?.invalid) {
-                <small class="error__text">Introduce un correo electronico válido.</small>
-            }
-        </div>
+                <div class="user__card-body">
+                    <h3 class="card__title">{{ user.name }} {{ user.surname || '' }}</h3>
+                    <p class="card__email">{{ user.email }}</p>
 
-        <div class="form__group">
-            <label for="role">Rol en el Sistema</label>
-            <select id="role" formControlName="role">
-                <option value="user">Usuario Estándar</option>
-                <option value="admin">Administrador</option>
-            </select>
-        </div>
+                    <div class="user__card-detail">
+                        <span class="card__detail">
+                            Registrado: {{ user.createdAt ? (user.createdAt | date:'dd/MM/yyyy') : 'N/A' }}
+                        </span>
+                    </div>
+                </div>
 
-        <footer class="admin-users__footer">
-            <button type="submit" class="button button__primary" [disabled]="userForm.invalid">
-                Registrar Usuario
-            </button>
-        </footer>
-    </form>
+                <div class="user__card-actions">
+                    <button class="button button__secondary" (click)="toggleUserRole(user)">
+                        {{ user.role === 'ADMIN' ? 'Hacer User' : 'Hacer Admin' }}
+                    </button>
+                    <button class="button button__danger" (click)="deleteUser(user.id || user._id!)">
+                        Eliminar
+                    </button>
+                </div>
+            </div>
+        }
+    </div>    
 </div>

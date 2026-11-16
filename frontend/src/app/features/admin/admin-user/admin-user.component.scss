@@ -3,7 +3,7 @@ $color-oscuro: #1a1a1a;
 $color-borde: #eae6e1;
 $color-bg: #fcfbfa;
 
-.admin-users__container {
+.users__container {
     max-width: 600px;
     margin: 3rem auto;
     padding: 2.5rem;
@@ -13,12 +13,12 @@ $color-bg: #fcfbfa;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
     font-family: system-ui, -apple-system, sans-serif;
 
-    .admin-users__header{
+    .users__header{
         margin-bottom: 2rem;
         border-bottom: 1px solid $color-borde;
         padding-bottom: 1rem;
 
-        .admin-users__subtitle {
+        .users__subtitle {
             font-size: 0.75rem;
             text-transform: uppercase;
             letter-spacing: 2px;
@@ -26,7 +26,7 @@ $color-bg: #fcfbfa;
             font-weight: 600;
         }
 
-        .admin-users__title {
+        .users__title {
             font-family: serif;
             font-size: 1.8rem;
             margin: 0.2rem 0 0 0;
@@ -35,74 +35,119 @@ $color-bg: #fcfbfa;
         }
     }
 
-    .admin-users__form {
+    .users__grid {
+        display: flex;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+    }
+
+    .users__card {
+        background: #ffffff;
+        border-radius: 8px;
+        border: 1px solid $color-borde;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+        overflow: hidden;
         display: flex;
         flex-direction: column;
-        gap: 1.25rem;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
 
-        .form__group {
+        &:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        &__header{
+            padding: 1.25rem 1.25rem 0 1.25rem;
             display: flex;
-            flex-direction: column;
-            gap: 0.4rem;
+            justify-content: space-between;
+            align-items: center;
 
-            label {
-                font-size: 0.8rem;
-                font-weight: 600;
-                text-transform: uppercase;
-                letter-spacing: 1px;
-                color: #555;
-            }
-        
-            input, select {
-                padding: 0.75rem 0.9rem;
+            .user__avatar {
+                width: 44px;
+                height: 44px;
+                background-color: #faf9f6;
                 border: 1px solid $color-borde;
-                border-radius: 4px;
-                font-size: 0.95rem;
-                background: #faf9f6;
+                color: $color-oro;
+                font-family: serif;
+                font-size: 1.2rem;
+                font-weight: bold;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
 
-                &:focus {
-                    outline: none;
-                    border-color: $color-oro;
-                    box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.15);
-                    background: #ffffff;
+            .badge {
+                background: #f0ece1;
+                color: #555;
+                padding: 0.25rem 0.6rem;
+                border-radius: 4px;
+                font-size: 0.7rem;
+                font-weight: 600;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+
+                &__admin {
+                    background: #fdf8eb;
+                    color: $color-oro;
+                    border: 1px solid rgba(212, 175, 55, 0.3);
                 }
             }
         }
 
-        .error__text {
-            color: #d9534f;
-            font-size: 0.75rem;
+        &__body {
+            padding: 1.25rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+
+            .card__title {
+                font-family: serif;
+                font-size: 1.2rem;
+                color: $color-oscuro;
+                margin: 0;
+                font-weight: 400;
+            }
+
+            .card__email {
+                font-size: 0.85rem;
+                color: #666;
+                margin: 0 0 0.5rem 0;
+            }
+
+            .user__card-detail {
+                margin-top: auto;
+                padding-top: 0.75rem;
+                border-top: 1px solid #f5f2ed;
+                font-size: 0.75rem;
+                color: #999;
+            }
         }
 
-        .admin-users__footer {
-            margin-top: 1rem;
+        &__actions {
+            padding: 0.85rem 1.25rem;
+            background: #faf9f6;
+            border-top: 1px solid $color-borde;
             display: flex;
             justify-content: flex-end;
 
-            .button {
-                padding: 0.75rem 1.5rem;
+            .button__danger {
+                background-color: #d9534f;
+                color: #ffffff;
+                padding: 0.4rem 0.9rem;
                 border-radius: 4px;
-                font-size: 0.85rem;
+                border: none;
+                font-size: 0.75rem;
                 font-weight: 600;
                 letter-spacing: 1px;
                 text-transform: uppercase;
                 cursor: pointer;
-                transition: all 0.3s ease;
-                border: none;
+                transition: background 0.3s ease;
 
-                &__primary {
-                    background-color: $color-oscuro;
-                    color: #ffffff;
-
-                    &:hover {
-                        background-color: $color-oro;
-                        color: $color-oscuro;
-                    }
-
-                    &:disabled {
-                        opacity: 0.5;
-                        cursor: not-allowed;
-                    }
+                &:hover {
+                    background-color: #c9302c;
                 }
             }
         }

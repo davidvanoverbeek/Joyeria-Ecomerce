@@ -117,6 +117,5 @@ export class AdminJewelComponent implements OnInit, OnDestroy {
                 next: () => this.loadJewels(),
                 error: (err) => console.error('Error al eliminar:', err)
             });
-        
     }
 }

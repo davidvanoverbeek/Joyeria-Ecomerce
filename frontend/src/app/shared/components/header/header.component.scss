@@ -71,25 +71,6 @@ $color-borde: #eae6e1;
   }
 }
 
-.admin__link {
-  background-color: rgba(212, 175, 55, 0.08);
-  border: 1px solid rgba(212, 175, 55, 0.3);
-  padding: 0.4rem 0.9rem;
-  border-radius: 20px;
-  font-size: 0.85rem;
-  color: #2c2c2c;
-  transition: all 0.3s ease;
-
-  &::after {
-    display: none;
-  }
-
-  &:hover {
-    background-color: $color-oro;
-    color: #ffffff;
-    border-color: $color-oro;
-  }
-}
 
 .user__greeting {
   font-size: 0.9rem;
