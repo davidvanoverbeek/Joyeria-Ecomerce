@@ -1,6 +1,6 @@
 <div class="detail__container">
     <a routerLink="/catalog" class="button__back">
-        ← Volver al Catálogo
+        {{ translationService.translate('detail.back') }}
     </a>
 
     @if (jewelryService.selectedJewel(); as jewel) {
@@ -17,25 +17,25 @@
 
                 <div class="divider"></div>
 
-                <p class="description__title">Descripcion de la pieza</p>
-                <p class="description">{{ $any(jewel).description ?? 'Sin descripcion disponible' }}</p>
+                <p class="description__title">{{ translationService.translate('detail.searchTitle') }}</p>
+                <p class="description">{{ $any(jewel).description ?? translationService.translate('detail.noDesc') }}</p>
 
                 <div class="stock__status">
                     @if ((jewel.stock ?? 0) > 0) {
-                        <span class="stock in-stock">✓ Disponible {{ jewel.stock }} unidades</span>
+                        <span class="stock in-stock">{{ translationService.translate('detail.inStock') }} {{ jewel.stock }} {{ translationService.translate('detail.units') }}</span>
                     } @else {
-                        <span class="stock out-of-stock">✕ Agotado temporalmente</span>
+                        <span class="stock out-of-stock">{{ translationService.translate('detail.outOfStock') }}</span>
                     }
                 </div>
 
                 <button class="button__cart" [disabled]="jewel.stock === 0" (click)="onAddToCart()">
-                    Añadir a la Cesta de Compra
+                    {{ translationService.translate('detail.addToCart') }}
                 </button>
             </div>
         </div>
     } @else {
         <div class="detail__loading">
-            <p>Cargando los detalles de esta pieza exclusiva...</p>
+            <p>{{ translationService.translate('detail.loading') }}</p>
         </div>
     }
 </div>

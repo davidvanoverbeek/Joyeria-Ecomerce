@@ -1,5 +1,5 @@
 <div class="cart__container">
-    <h1>Tu Cesta de Alta Joyería</h1>
+    <h1>{{ translationService.translate('cart.title') }}</h1>
 
     @if (cartService.cartItems().length > 0) {
         <div class="cart__layout">
@@ -13,7 +13,9 @@
                         <div class="item__details">
                             <span class="category">{{ item.product.category }}</span>
                             <h3>{{ item.product.name }}</h3>
-                            <button class="button__remove" (click)="removeItem(item)">Eliminar pieza</button>
+                            <button class="button__remove" (click)="removeItem(item)">
+                                {{ translationService.translate('cart.removeBtn') }}
+                            </button>
                         </div>
 
                         <div class="item__quantity">
@@ -30,33 +32,33 @@
             </div>
 
             <div class="cart__summary">
-                <h2>Resumen del Pedido</h2>
+                <h2>{{ translationService.translate('cart.summaryTitle') }}</h2>
                 <div class="summary__row">
-                    <span>Piezas añadidas:</span>
+                    <span>{{ translationService.translate('cart.itemsAdded') }}</span>
                     <strong>{{ cartService.totalItems() }}</strong>
                 </div>
                 <div class="summary__row">
-                    <span>Gastos de envio asegurado:</span>
-                    <strong class="free__shipping">Gratuito</strong>
+                    <span>{{ translationService.translate('cart.shipping') }}</span>
+                    <strong class="free__shipping">{{ translationService.translate('cart.free') }}</strong>
                 </div>
                 <div class="divider"></div>
                 <div class="summary__row total">
-                    <span>Total estimado:</span>
+                    <span>{{ translationService.translate('cart.total') }}</span>
                     <span class="price__total">{{ cartService.totalPrice() | currency:'EUR':'symbol':'1.2-2' }}</span>
                 </div>
 
                 <button class="button__checkout" (click)="onCheckout()">
-                    Proceder al Pago Seguro
+                    {{ translationService.translate('cart.checkoutBtn') }}
                 </button>
-                <a routerLink="/catalog" class="link__continue">← Seguir Explorando Colecciones</a>
+                <a routerLink="/catalog" class="link__continue">{{ translationService.translate('cart.continue') }}</a>
             </div>
         </div>
     } @else {
         <div class="cart__empty">
             <p class="icon">💎</p>
-            <h2>Tu cesta esta vacía</h2>
-            <p class="subtitle">Descubre nuestras piezas exclusivas y encuentra el diseño perfecto para ti.</p>
-            <button routerLink="/catalog" class="button__shop">Explorar Catálogo</button>
+            <h2>{{ translationService.translate('cart.emptyTitle') }}</h2>
+            <p class="subtitle">{{ translationService.translate('cart.emptySubtitle') }}</p>
+            <button routerLink="/catalog" class="button__shop">{{ translationService.translate('cart.shopBtn') }}</button>
         </div>
     }
 </div>

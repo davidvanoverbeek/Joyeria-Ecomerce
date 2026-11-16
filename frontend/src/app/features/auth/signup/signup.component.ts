@@ -9,6 +9,7 @@ import { AuthService } from '@app/core/services/auth.service';
 import { LocationService } from '@app/core/services/location.service';
 import { Country, Comunity, Province } from '../../../core/models/location.model';
 import { AuthCredentials } from '@app/core/models/user.model';
+import { TranslationService } from '@app/core/services/translation.service';
 
 @Component({
   selector: 'app-signup',
@@ -22,6 +23,7 @@ export class SignupComponent implements OnInit, OnDestroy {
   private authService = inject(AuthService);
   private locationService = inject(LocationService);
   private router = inject(Router);
+  public translationService = inject(TranslationService);
 
   private destroy$ = new Subject<void>();
 

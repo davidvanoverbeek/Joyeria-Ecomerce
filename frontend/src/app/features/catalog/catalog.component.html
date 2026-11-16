@@ -9,7 +9,7 @@
       <input 
         type="text" 
         [(ngModel)]="searchQuery"
-        placeholder="Buscar joya..."
+        [placeholder]="translationService.translate('catalog.searchPlaceholder')"
         class="input__search"
       >
     </div>

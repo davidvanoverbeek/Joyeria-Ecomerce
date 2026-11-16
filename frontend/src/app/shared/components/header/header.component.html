@@ -17,11 +17,11 @@
                     {{ translationService.translate('nav.adminUsers') }}
                 </a>
             }
-
-            <button class="lang__toggle" (click)="switchLanguage()">
-                🌐 {{ translationService.currentLang() === 'es' ? 'EN' : 'ES' }}
-            </button>
         </nav>
+
+        <button class="lang__toggle" (click)="switchLanguage()">
+                🌐 {{ translationService.currentLang() === 'es' ? 'EN' : 'ES' }}
+        </button>
 
         <div class="header__actions">
             @if (authService.isAuthenticated()) {

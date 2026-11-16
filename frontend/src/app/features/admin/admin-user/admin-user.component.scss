@@ -133,21 +133,42 @@ $color-bg: #fcfbfa;
             display: flex;
             justify-content: flex-end;
 
-            .button__danger {
-                background-color: #d9534f;
-                color: #ffffff;
-                padding: 0.4rem 0.9rem;
+            .button {
+                padding: 0.75rem 1.5rem;
                 border-radius: 4px;
-                border: none;
-                font-size: 0.75rem;
+                font-size: 0.85rem;
                 font-weight: 600;
                 letter-spacing: 1px;
                 text-transform: uppercase;
                 cursor: pointer;
-                transition: background 0.3s ease;
+                transition: all 0.3s ease;
+                border: none;
 
-                &:hover {
-                    background-color: #c9302c;
+                &__secondary {
+                    background-color: #f0ece1;
+                    color: #555;
+
+                    &:hover {
+                        background-color: #e2dcd0; 
+                    }
+                }
+
+                &__danger {
+                    background-color: #d9534f;
+                    color: #ffffff;
+                    padding: 0.4rem 0.9rem;
+                    border-radius: 4px;
+                    border: none;
+                    font-size: 0.75rem;
+                    font-weight: 600;
+                    letter-spacing: 1px;
+                    text-transform: uppercase;
+                    cursor: pointer;
+                    transition: background 0.3s ease;
+
+                    &:hover {
+                        background-color: #c9302c;
+                    }
                 }
             }
         }

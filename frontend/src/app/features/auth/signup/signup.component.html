@@ -1,7 +1,7 @@
 <div class="login__container">
     <div class="login__card">
-        <h2>Crear Cuenta</h2>
-        <p class="subtitle">Registrate para gestionar tus pedidos de Joyeria Fina</p>
+        <h2>{{ translationService.translate('signup.title') }}</h2>
+        <p class="subtitle">{{ translationService.translate('signup.subtitle') }}</p>
 
         @if (errorMessage) {
             <div class="error__banner">
@@ -13,99 +13,100 @@
 
             <!-- Nombre -->
             <div class="form__group">
-                <label for="name">Nombre</label>
-                <input id="name" type="text" formControlName="name" placeholder="Ej: Antonio Mateo">
+                <label for="name">{{ translationService.translate('signup.name') }}</label>
+                <input id="name" type="text" formControlName="name" [placeholder]="translationService.translate('signup.namePlaceholder')">
                 @if (signupForm.controls.name.touched && signupForm.controls.name.errors?.['required']) {
-                    <span class="error__text">El nombre es obligatorio.</span>
+                    <span class="error__text">{{ translationService.translate('signup.nameRequired') }}</span>
                 }
                 @if (signupForm.controls.name.touched && signupForm.controls.name.errors?.['minlength']) {
-                    <span class="error__text">Debe tener al menos 3 caracteres.</span>
+                    <span class="error__text">{{ translationService.translate('signup.nameMinLength') }}</span>
                 }
             </div>
 
             <!-- Apellidos -->
             <div class="form__group">
-                <label for="surname">Apellidos</label>
-                <input id="surname" type="text" formControlName="surname" placeholder="Ej: García López">
+                <label for="surname">{{ translationService.translate('signup.surname') }}</label>
+                <input id="surname" type="text" formControlName="surname" [placeholder]="translationService.translate('signup.surnamePlaceholder')">
             </div>
 
             <!-- Correo Electronico -->
             <div class="form__group">
-                <label for="email">Correo Electronico</label>
-                <input id="email" type="email" formControlName="email" placeholder="ejemplo@joyeria.com">
+                <label for="email">{{ translationService.translate('signup.email') }}</label>
+                <input id="email" type="email" formControlName="email" [placeholder]="translationService.translate('signup.emailPlaceholder')">
                 @if (signupForm.controls.email.touched && signupForm.controls.email.errors?.['required']) {
-                    <span class="error__text">El correo es obligatorio.</span>
+                    <span class="error__text">{{ translationService.translate('signup.emailRequired') }}</span>
                 }
                 @if (signupForm.controls.email.touched && signupForm.controls.email.errors?.['email']) {
-                    <span class="error__text">Introduce un correo valido.</span>
+                    <span class="error__text">{{ translationService.translate('signup.emailInvalid') }}</span>
                 }
             </div>
 
             <!-- Contraseña -->
             <div class="form__group">
-                <label for="password">Contraseña</label>
-                <input id="password" type="password" formControlName="password" placeholder="Mínimo 8 caracteres">
+                <label for="password">{{ translationService.translate('signup.password') }}</label>
+                <input id="password" type="password" formControlName="password" [placeholder]="translationService.translate('signup.passwordPlaceholder')">
                 @if (signupForm.controls.password.touched && signupForm.controls.password.errors?.['required']) {
-                    <span class="error__text">La contraseña es obligatoria.</span>
+                    <span class="error__text">{{ translationService.translate('signup.passwordRequired') }}</span>
                 }
                 @if (signupForm.controls.password.touched && signupForm.controls.password.errors?.['minlength']) {
-                    <span class="error__text">La contraseña de tener al menos 8 caracteres.</span>
+                    <span class="error__text">{{ translationService.translate('signup.passwordMinLength') }}</span>
                 }
             </div>
 
             <!-- Selector Paises -->
             <div class="form__group">
-                <label for="country">País</label>
+                <label for="country">{{ translationService.translate('signup.country') }}</label>
                 <select id="country" formControlName="countryId" class="form__select">
-                    <option value="">Selecciona tu país</option>
+                    <option value="">{{ translationService.translate('signup.selectCountry') }}</option>
                     @for (country of countries(); track country.id) {
                         <option [value]="country.id">{{ country.name }}</option>
                     }
                 </select>
                 @if (signupForm.controls.countryId.touched && signupForm.controls.countryId.errors?.['required']) {
-                    <span class="error__text">El país es obligatorio.</span>
+                    <span class="error__text">{{ translationService.translate('signup.countryRequired') }}</span>
                 }
             </div>
 
             <!-- Selector Comunidad Autonoma -->
             <div class="form__group">
-                <label for="comunity">Comunidad Autonoma</label>
+                <label for="comunity">{{ translationService.translate('signup.community') }}</label>
                 <select id="comunity" formControlName="comunityId" class="form__select" [disabled]="countries().length === 0">
                     <option value="">
-                        {{ comunities().length === 0 ? 'Selecciona primero un país' : 'Selecciona tu comunidad autonoma' }}
+                        {{ comunities().length === 0 ? translationService.translate('signup.selectCountryFirst') : translationService.translate('signup.selectCommunity') }}
                     </option>
                     @for (comunity of comunities(); track comunity.id) {
                         <option [value]="comunity.id">{{ comunity.name }}</option>
                     }
                 </select>
                 @if (signupForm.controls.comunityId.touched && signupForm.controls.comunityId.errors?.['required']) {
-                    <span class="error__text">La comunidad es obligatoria.</span>
+                    <span class="error__text">{{ translationService.translate('signup.communityRequired') }}</span>
                 }
             </div>
 
             <!-- Selector Provincias (Dependiente) -->
             <div class="form__group">
-                <label for="province">Provincia</label>
+                <label for="province">{{ translationService.translate('signup.province') }}</label>
                 <select id="province" formControlName="provinceId" class="form__select" [disabled]="comunities().length === 0">
                     <option value="">
-                        {{ provinces().length === 0 ? 'Selecciona primero una comunidad' : 'Selecciona tu provincia' }}
+                        {{ provinces().length === 0 ? translationService.translate('signup.selectCommunityFirst') : translationService.translate('signup.selectProvince') }}
                     </option>
                     @for (province of provinces(); track province.id) {
                         <option [value]="province.id">{{ province.name }}</option>
                     }
                 </select>
                 @if (signupForm.controls.provinceId.touched && signupForm.controls.provinceId.errors?.['required']) {
-                    <span class="error__text">La provincia es obligatoria</span>
+                    <span class="error__text">{{ translationService.translate('signup.provinceRequired') }}</span>
                 }
             </div>
 
             <button type="submit" class="button__submit" [disabled]="signupForm.invalid">
-                Registrarse
+                {{ translationService.translate('signup.submitBtn') }}
             </button>
         </form>
 
         <div class="footer__text">
-            ¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión aquí</a>
+            {{ translationService.translate('signup.hasAccount') }}
+            <a routerLink="/login">{{ translationService.translate('signup.loginLink') }}</a>
         </div>
     </div>
 </div>

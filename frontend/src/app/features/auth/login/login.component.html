@@ -1,7 +1,7 @@
 <div class="login__container">
     <div class="login__card">
-        <h2>Acceso Clientes</h2>
-        <p class="subtitle">Gestiona tus pedidos de joyeria fina</p>
+        <h2>{{ translationService.translate('login.title') }}</h2>
+        <p class="subtitle">{{ translationService.translate('login.subtitle') }}</p>
 
         @if (errorMessage) {
             <div class="error__banner">
@@ -12,25 +12,25 @@
         <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
             <!-- Campo Email -->
             <div class="form__group">
-                <label for="email">Correo Electronico</label>
+                <label for="email">{{ translationService.translate('login.email') }}</label>
                 <input
                     id ="email"
                     type="email" 
                     formControlName="email"
-                    placeholder="ejemplo@joyeria.com"
+                    placeholder="translationService.translate('login.emailPlaceholder')"
                 />
 
                 @if (loginForm.controls.email.touched && loginForm.controls.email.errors?.['required']) {
-                    <small class="error__text">El correo es obligatorio.</small>
+                    <small class="error__text">{{ translationService.translate('login.emailRequired') }}</small>
                 }
                 @if (loginForm.controls.email.touched && loginForm.controls.email.errors?.['email']) {
-                    <small class="error__text">Introduce un correo valido.</small>
+                    <small class="error__text">{{ translationService.translate('login.emailInvalid') }}</small>
                 }
             </div>
 
             <!-- Campo Password -->
             <div class="form__group">
-                <label for="password">Contraseña</label>
+                <label for="password">{{ translationService.translate('login.password') }}</label>
                 <input 
                     id="password"
                     type="password"
@@ -39,17 +39,18 @@
                 />
 
                 @if (loginForm.controls.password.touched && loginForm.controls.password.errors?.['required']) {
-                    <small class="error__text">La contraseña es obligatoria.</small>
+                    <small class="error__text">{{ translationService.translate('login.passwordRequired') }}</small>
                 }
             </div>
 
             <!-- Boton Envio -->
             <button type="submit" [disabled]="loginForm.invalid" class="button__submit">
-                Iniciar Sesion
+                {{ translationService.translate('login.submitBtn') }}
             </button>
         </form>
         <p class="footer__text">
-            ¿No tienes cuenta? <a routerLink="/signup">Registrate aqui</a>
+            {{ translationService.translate('login.noAccount') }}
+            <a routerLink="/signup">{{ translationService.translate('login.signupLink') }}</a>
         </p>
     </div>
 </div>

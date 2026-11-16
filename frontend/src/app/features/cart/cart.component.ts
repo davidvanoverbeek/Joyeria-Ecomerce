@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { CartService } from '@app/core/services/cart.service';
 import { CartItem } from '@app/core/models/cart-item.model';
+import { TranslationService } from '@app/core/services/translation.service';
 
 @Component({
   selector: 'app-cart',
@@ -12,6 +13,7 @@ import { CartItem } from '@app/core/models/cart-item.model';
 })
 export class CartComponent {
   protected cartService = inject(CartService);
+  public translationService = inject(TranslationService);
 
   getProductId(item: any): string {
     if (!item) return '';
