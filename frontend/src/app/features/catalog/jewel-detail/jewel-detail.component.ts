@@ -3,6 +3,7 @@ import { Component, inject, OnDestroy, OnInit } from "@angular/core";
 import { ActivatedRoute, RouterLink } from "@angular/router";
 import { CartService } from "@app/core/services/cart.service";
 import { JewelryService } from "@app/core/services/jewelry.service";
+import { TranslationService } from "@app/core/services/translation.service";
 import { Subject, takeUntil } from "rxjs";
 
 @Component({
@@ -17,6 +18,7 @@ export class JewelDetailComponent implements OnInit, OnDestroy {
     protected jewelryService = inject(JewelryService);
     private cartService = inject(CartService);
     private destroy$ = new Subject<void>();
+    public translationService = inject(TranslationService);
 
     ngOnInit(): void {
         this.route.paramMap

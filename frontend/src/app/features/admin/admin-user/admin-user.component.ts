@@ -3,6 +3,7 @@ import { CommonModule } from "@angular/common";
 import { UserService } from "@app/core/services/user.service";
 import { User } from "@app/core/models/user.model";
 import { Subject, takeUntil } from "rxjs";
+import { TranslationService } from "@app/core/services/translation.service";
 
 @Component({
     selector: 'app-admin-users',
@@ -14,6 +15,7 @@ import { Subject, takeUntil } from "rxjs";
 export class AdminUsersComponent implements OnInit, OnDestroy{
     private userService = inject(UserService);
     private destroy$ = new Subject<void>();
+    public translationService = inject(TranslationService);
 
     users = signal<User[]>([]);
 

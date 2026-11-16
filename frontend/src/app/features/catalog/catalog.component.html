@@ -1,7 +1,7 @@
 <div class="catalog__container">
   <div class="catalog__header">
-    <h1>Colección de Alta Joyería</h1>
-    <p>Piezas exclusivas diseñadas para brillar en tus momentos más especiales.</p>
+    <h1>{{ translationService.translate('catalog.title') }}</h1>
+    <p>{{ translationService.translate('catalog.subtitle') }}</p>
   </div>
 
   <section class="catalog__filter">
@@ -28,7 +28,9 @@
     </div>
 
     <div class="filter__price-range">
-      <label for="priceRange">Precio máximo: <strong>{{ maxPrice() | currency: 'EUR':'symbol':'1.0-0'}}</strong></label>
+      <label for="priceRange">{{ translationService.translate('catalog.maxPrice') }} 
+        <strong>{{ maxPrice() | currency: 'EUR':'symbol':'1.0-0'}}</strong>
+      </label>
       <input
         id="priceRange"
         type="range" 
@@ -44,7 +46,7 @@
   @if (isLoading()) {
     <div class="catalog__loading-box">
       <div class="luxury__spinner"></div>
-      <p>Recuperando piezas exclusivas de la cámara acorazada...</p>
+      <p>{{ translationService.translate('catalog.loading') }}</p>
     </div>
   } @else {
     <div class="products__grid">
@@ -61,13 +63,13 @@
           
             <div class="price__row">
               <span class="price">{{ jewel.price | currency:'EUR':'symbol':'1.2-2' }}</span>
-              <a [routerLink]="['/catalog', jewel.id]" class="button__view">Ver Detalles</a>
+              <a [routerLink]="['/catalog', jewel.id]" class="button__view">{{ translationService.translate('btn.viewDetails') }}</a>
             </div>
           </div>
         </article>
       } @empty {
         <div class="catalog__no-results">
-          <p>No se encontraron piezas exclusivas que coincidan con los criterios de busqueda.</p>
+          <p>{{ translationService.translate('catalog.noResults') }}</p>
         </div>
       }
     </div>
@@ -76,13 +78,13 @@
   @if (totalPages() > 1 && filteredJewels().length > 0) {
     <div class="pagination">
       <button (click)="changePage(currentPage() - 1)" [disabled]="currentPage() === 1">
-        Anterior
+        {{ translationService.translate('pagination.prev') }}
       </button>
       <span class="page__indicator">
-        Página {{ currentPage() }} de {{ totalPages() }}
+        {{ translationService.translate('pagination.page') }} {{ currentPage() }} de {{ totalPages() }}
       </span>
       <button (click)="changePage(currentPage() + 1)" [disabled]="currentPage() === totalPages()">
-        Siguiente
+        {{ translationService.translate('pagintaion.next') }}
       </button>
     </div>
   }

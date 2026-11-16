@@ -4,6 +4,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from "@angula
 import { Subject, takeUntil } from "rxjs";
 import { JewelsAdminService } from "../services/jewels-admin.service";
 import { Jewel } from "../interfaces/jewel.interface";
+import { TranslationService } from "@app/core/services/translation.service";
 
 @Component({
     selector: 'app-admin-jewels',
@@ -16,6 +17,7 @@ export class AdminJewelComponent implements OnInit, OnDestroy {
     private jewelsService = inject(JewelsAdminService);
     private fb = inject(FormBuilder);
     private destroy$ = new Subject<void>();
+    public translationService = inject(TranslationService);
 
     currentJewelId: string | null = null;
     jewels = signal<Jewel[]>([]);

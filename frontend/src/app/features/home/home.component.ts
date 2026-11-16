@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Subject, takeUntil } from 'rxjs';
 import { HomeService } from '@app/core/services/home.service';
+import { TranslationService } from '@app/core/services/translation.service';
 
 @Component({
   selector: 'app-home',
@@ -14,6 +15,7 @@ import { HomeService } from '@app/core/services/home.service';
 export class HomeComponent implements OnInit, OnDestroy {
   private homeService = inject(HomeService);
   private destroy$ = new Subject<void>();
+  public transaltionService = inject(TranslationService);
 
   homeData = signal<any>(null);
   currentSlide = signal<number>(0);

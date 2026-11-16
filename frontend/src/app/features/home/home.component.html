@@ -6,7 +6,9 @@
                     <span class="hero__tag">{{data.hero.tag}}</span>
                     <h1 class="hero__title">{{data.hero.title}}</h1>
                     <p class="hero__description">{{data.hero.description}}</p>
-                    <button routerLink="/catalog" class="hero__contact">Ver Catálogo</button>
+                    <button routerLink="/catalog" class="hero__contact">
+                        {{ transaltionService.translate('home.catalogBtn') }}
+                    </button>
                 </div>
             </section>
         }
@@ -14,7 +16,7 @@
         @if (data.slides && data.slides.length > 0) {
             <section class="carousel">
                 <div class="carousel__box">
-                    <div class="carousel__track" [style.transform]="'translateX(-' + (currentSlide() * 100) +'%)'">
+                    <div class="carousel__track" [style.transform]="'translateX(-' + (currentSlide() * 50) +'%)'">
                         @for (slide of data.slides; track $index) {
                             <div class="carousel__card">
                                 <div class="card__content">
@@ -40,8 +42,8 @@
         @if (data.gridItems && data.gridItems.length > 0) {
             <section class="grid__section">
                 <div class="grid__header">
-                    <span class="grid__subtitle">Categorias Principales</span>
-                    <h2 class="grid__heading">Nuestras Creaciones</h2>
+                    <span class="grid__subtitle">{{ transaltionService.translate('home.categoriesSubtitle') }}</span>
+                    <h2 class="grid__heading">{{ transaltionService.translate('home.categoriesTitle') }}</h2>
                 </div>
 
                 <div class="grid">
@@ -52,7 +54,7 @@
                             <div class="grid__info">
                                 <span class="grid__tag">{{item.tag}}</span>
                                 <h3 class="grid__title">{{item.title}}</h3>
-                                <span class="grid__link">Explorar &rarr;</span>
+                                <span class="grid__link">{{ transaltionService.translate('home.explore') }} &rarr;</span>
                             </div>
                         </div>
                     }
@@ -64,10 +66,10 @@
             <div class="footer__context">
                 <div>
                     <h3>DAYLA JEWELS</h3>
-                    <p>Alta Joyería de Lujo</p>
+                    <p>{{ transaltionService.translate('footer.brand') }}</p>
                 </div>
                 <div>
-                    <h4>Contacto</h4>
+                    <h4>{{ transaltionService.translate('footer.contactTitle') }}</h4>
                     <p>📨 contacto&#64;daylajewels.com</p>
                     <p>📞 +34 920 012 123</p>
                 </div>

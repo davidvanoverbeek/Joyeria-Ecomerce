@@ -71,6 +71,25 @@ $color-borde: #eae6e1;
   }
 }
 
+.lang__toggle {
+  background: transparent;
+  border: 1px solid $color-borde;
+  color: $color-oscuro;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;  
+
+  &:hover {
+    background-color: $color-oro;
+    color: #ffffff;
+    border: $color-oro;
+  }
+}
+
 
 .user__greeting {
   font-size: 0.9rem;

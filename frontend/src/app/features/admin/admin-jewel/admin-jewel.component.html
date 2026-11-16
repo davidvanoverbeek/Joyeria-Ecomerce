@@ -1,11 +1,11 @@
 <div class="admin__container">
     <header class="admin__header">
         <div>
-            <span class="admin__header-subtitle">Panel de Control</span>
-            <h1 class="admin__header-title">Gestion del Catalogo de Joyas</h1>
+            <span class="admin__header-subtitle">{{ translationService.translate('admin.jewelsSubtitle') }}</span>
+            <h1 class="admin__header-title">{{ translationService.translate('admin.jewelsTitle') }}</h1>
         </div>
         <button class="button button__primary" (click)="openCreateModal()">
-            <span>+</span> Dar de Alta Nueva Joya
+            <span>{{ translationService.translate('jewel.addBtn') }}</span>
         </button>
     </header>
 
@@ -34,8 +34,8 @@
                     </div>
 
                     <div class="jewel__card-actions">
-                        <button class="button button__secondary" (click)="openEditModal(jewel)">Editar</button>
-                        <button class="button button__danger" (click)="deleteJewel(jewel.id || jewel._id!)">Delete</button>
+                        <button class="button button__secondary" (click)="openEditModal(jewel)">{{ translationService.translate('btn.edit') }}</button>
+                        <button class="button button__danger" (click)="deleteJewel(jewel.id || jewel._id!)">{{ translationService.translate('btn.delete') }}</button>
                     </div>
                 </div>
             }

@@ -1,7 +1,7 @@
 <div class="users__container">
     <div class="users__header">
-        <span class="users__subtitle">Panel de Control</span>
-        <h2 class="users__title">Gestion de Usuarios</h2>
+        <span class="users__subtitle">{{ translationService.translate('admin.usersSubtitle') }}</span>
+        <h2 class="users__title">{{ translationService.translate('admin.usersTitle') }}</h2>
     </div>
 
     <div class="users__grid">
@@ -22,17 +22,17 @@
 
                     <div class="user__card-detail">
                         <span class="card__detail">
-                            Registrado: {{ user.createdAt ? (user.createdAt | date:'dd/MM/yyyy') : 'N/A' }}
+                            {{ translationService.translate('label.registered') }}: {{ user.createdAt ? (user.createdAt | date:'dd/MM/yyyy') : 'N/A' }}
                         </span>
                     </div>
                 </div>
 
                 <div class="user__card-actions">
                     <button class="button button__secondary" (click)="toggleUserRole(user)">
-                        {{ user.role === 'ADMIN' ? 'Hacer User' : 'Hacer Admin' }}
+                        {{ user.role === 'ADMIN' ? translationService.translate('btn.makeUser') : translationService.translate('btn.makeAdmin') }}
                     </button>
                     <button class="button button__danger" (click)="deleteUser(user.id || user._id!)">
-                        Eliminar
+                        {{ translationService.translate('btn.delete') }}
                     </button>
                 </div>
             </div>

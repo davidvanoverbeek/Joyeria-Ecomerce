@@ -5,18 +5,22 @@
         </a>
 
         <nav class="header__nav">
-            <a routerLink="" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav__link">Inicio</a>
-            <a routerLink="/catalog" routerLinkActive="active" class="nav__link">Colecciones</a>
+            <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav__link">{{ translationService.translate('nav.home') }}</a>
+            <a routerLink="/catalog" routerLinkActive="active" class="nav__link">{{ translationService.translate('nav.collections') }}</a>
 
             <!-- ENLACES DE GESTION EXCLUSIVOS PARA ADMIN -->
             @if (authService.isAdmin()) {
                 <a routerLink="/admin/jewels" routerLinkActive="active" class="nav__link">
-                    Gestion Joyas
+                    {{ translationService.translate('nav.adminJewels') }}
                 </a>
                 <a routerLink="/admin/users" routerLinkActive="active" class="nav__link">
-                    Gestionar Usuarios
+                    {{ translationService.translate('nav.adminUsers') }}
                 </a>
             }
+
+            <button class="lang__toggle" (click)="switchLanguage()">
+                🌐 {{ translationService.currentLang() === 'es' ? 'EN' : 'ES' }}
+            </button>
         </nav>
 
         <div class="header__actions">
