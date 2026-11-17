@@ -1,6 +1,6 @@
-import { Component, signal, inject, computed } from "@angular/core";
+import { Component, signal, inject, computed, OnInit } from "@angular/core";
 import { CommonModule } from "@angular/common";
-import { FormsModule } from "@angular/forms";
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from "@angular/forms";
 import { HttpClient } from "@angular/common/http";
 import { Router } from "@angular/router";
 import { TranslationService } from "@app/core/services/translation.service";
@@ -9,15 +9,21 @@ import { CartService } from "@app/core/services/cart.service";
 @Component({
     selector: 'app-checkout',
     standalone: true,
-    imports: [CommonModule, FormsModule],
+    imports: [CommonModule, ReactiveFormsModule],
     templateUrl: './checkout.component.html',
     styleUrl: './checkout.component.scss'
 })
 export class CheckoutComponent {
+    private fb = inject(FormBuilder);
     private http = inject(HttpClient);
     private router = inject(Router);
     private cartService = inject(CartService);
     public translationService = inject(TranslationService);
+
+    checkoutForm!: FormGroup;
+    isProcesing = false;
+    errorMessage = '';
+    successMessage = '';
 
     totalAmount = computed(() => {
         const items = this.cartService.cartItems();
@@ -28,32 +34,77 @@ export class CheckoutComponent {
         }, 0);
     })
 
-    paymentData = {
-        cardNumber: '4242 •••• •••• 4242',
-        cardHolder: 'Dayla Client',
-        expiry: '12/28',
-        cvv: '123'
-    };
+    ngOnInit(): void {
+        this.checkoutForm = this.fb.group({
+            carNumber: ['', [Validators.required, Validators.minLength(19)]],
+            cardHolder: ['', [Validators.required, Validators.minLength(3)]],
+            expiry: ['', [Validators.required, Validators.pattern(/^(0[1-9]|1[0-2])\/?([0-9]{2})$/)]],
+            cvv: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(4)]]
+        });
+    }
 
-    isProcesing = signal(false);
-    errorMessage = signal('');
-    successMessage = signal('');
+    formatCardNumber(event: any): void {
+        const input = event.target;
+        let selectionStart = input.selectionStart;
+        let originalValue = input.value;
 
-    processMockPayment(): void {
-        this.isProcesing.set(true);
-        this.errorMessage.set('');
+        let cleanNumbers = originalValue.replace(/\D/g, '');
+
+        if (cleanNumbers.length > 16) {
+            cleanNumbers = cleanNumbers.substring(0, 16);
+        }
+
+        let formatted = '';
+        for (let i = 0; i < cleanNumbers.length; i++) {
+            if (i > 0 && i % 4 === 0) {
+                formatted += ' ';
+            }
+
+            formatted += cleanNumbers[i];
+        }
+
+        this.checkoutForm.get('cardNumber')?.setValue(formatted, { emitEvent: false });
+
+        const digitsBeforeCursor = originalValue.substring(0, selectionStart).replace(/\D/g, '').length;
+        input.value = formatted;
+
+        let newCursorPosition = 0;
+        let digitCount = 0;
+        for (let i = 0; i < formatted.length; i++ ) {
+            if (formatted[i] !== ' ') {
+                digitCount++;
+            }
+            if (digitCount <= digitsBeforeCursor) {
+                newCursorPosition = i + 1;
+            } else {
+                break;
+            }
+        }
+
+        input.setSelectionRange(newCursorPosition, newCursorPosition);
+    }
+
+    onSubmit(): void {
+        if (this.checkoutForm.invalid) {
+            this.checkoutForm.markAllAsTouched();
+            this.errorMessage = this.translationService.translate('checkout.errorForm') || 'Por favor. completa correctamente todos los campos.';
+            return;
+        }
+
+        this.isProcesing = true;
+        this.errorMessage = '';
 
         const payload = {
-            ...this.paymentData,
-            items: [{ name: 'Joya Exclusiva Daylia', price: 150 }],
-            totalAmount: this.totalAmount()
+            ...this.checkoutForm.value,
+            items: this.cartService.cartItems(),
+            totalAmount: this.totalAmount() 
         };
 
-        this.http.post('http:localhost:3000/api/checkout/pay', payload)
+        this.http.post('http://localhost:3000/api/checkout/pay', payload)
             .subscribe({
                 next: (response: any) => {
-                    this.isProcesing.set(false);
-                    this.successMessage.set(`¡Pago exitoso! ID de pedido: ${response.orderId}`);
+                    this.isProcesing = false;
+                    this.successMessage = `¡Pago exitoso! ID de pedido: ${response.orderId}`;
 
                     if (this.cartService.clearCart) {
                         this.cartService.clearCart();
@@ -64,33 +115,9 @@ export class CheckoutComponent {
                     }, 2500);
                 },
                 error: (err) => {
-                    this.isProcesing.set(false);
-                    this.errorMessage.set(err.error?.message || 'Error al procesarel pago simulado.');
+                    this.isProcesing = false;
+                    this.errorMessage = err.error?.message || 'Error al procesar el pago simulado.';
                 }
             });
-    }
-
-    onCardNumberInput(value: string): void {
-        if (!value) {
-            this.paymentData.cardNumber = '';
-            return;
-        }
-
-        let cleanned = value.replace(/\D/g, '');
-
-        if (cleanned.length > 16) {
-            cleanned = cleanned.substring(0, 16);
-        }
-
-        let formatted = '';
-        for (let i = 0; i < cleanned.length; i++) {
-            if (i > 0 && i % 4 === 0) {
-                formatted += ''
-            }
-
-            formatted += cleanned[i];
-        }
-
-        this.paymentData.cardNumber = formatted;
     }
 }

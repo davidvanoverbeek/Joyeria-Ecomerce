@@ -12,45 +12,97 @@
     <div class="checkout__card-mock">
         <div class="card__preview">
             <div class="card__chip"></div>
-            <div class="card__number">{{ paymentData.cardNumber || '•••• •••• •••• ••••' }}</div>
+            <div class="card__number">{{ checkoutForm.get('cardNumber')?.value || '•••• •••• •••• ••••' }}</div>
             <div class="card__footer">
-                <span>{{ paymentData.cardHolder || translationService.translate('checkout.holderPlaceholder') }}</span>
-                <span>{{ paymentData.expiry || 'MM/AA' }}</span>
+                <span>{{ checkoutForm.get('cardHolder')?.value || translationService.translate('checkout.holderPlaceholder') }}</span>
+                <span>{{ checkoutForm.get('expiry')?.value || 'MM/AA' }}</span>
             </div>
         </div>
 
-        <form (submit)="$event.preventDefault(); processMockPayment()" class="checkout__form">
+        <form [formGroup]="checkoutForm" (ngSubmit)="onSubmit()" class="checkout__form">
             <div class="form__group">
-                <label>{{ translationService.translate('checkout.cardNumberLabel') }}</label>
-                <input type="text" [ngModel]="paymentData.cardNumber" (ngModelChange)="onCardNumberInput($event)" name="cardNumber" maxlength="19" required />
+                <label for="cardNumber">{{ translationService.translate('checkout.cardNumberLabel') }}</label>
+                <input
+                    id="carNumber" 
+                    type="text" 
+                    formControlName="cardNumber" 
+                    (input)="formatCardNumber($event)" 
+                    [placeholder]="translationService.translate('checkout.cardNumberPlaceholder')"
+                    maxlength="19" 
+                    autocomplete="cc-number" 
+                    required />
+
+                @if (checkoutForm.controls['cardNumber'].touched && checkoutForm.controls['cardNumber'].errors?.['required']) {
+                    <span class="error__text">{{ translationService.translate('checkout.cardNumberRequired') || 'El numero de tarjeta es obligatorio.' }}</span>
+                }
+                @if (checkoutForm.controls['cardNumber'].touched && checkoutForm.controls['cardNumber'].errors?.['required']) {
+                    <span class="error__text">{{ translationService.translate('checkout.cardNumberInvalid') || 'Introduce los 16 digitos de la tarjeta.' }}</span>
+                }
             </div>
 
             <div class="form__group">
-                <label>{{ translationService.translate('checkout.cardHolderLabel') }}</label>
-                <input type="text" [(ngModel)]="paymentData.cardHolder" name="cardHolder" required />
+                <label for="cardHolder">{{ translationService.translate('checkout.cardHolderLabel') }}</label>
+                <input 
+                    id="cardHolder"
+                    type="text" 
+                    formControlName="cardHolder" 
+                    [placeholder]="translationService.translate('checkout.cardHolderPlaceholder')" 
+                    required />
+
+                @if (checkoutForm.controls['cardHolder'].touched && checkoutForm.controls['cardHolder'].errors?.['required']) {
+                    <span class="error__text">{{ translationService.translate('checkout.cardHolderRequired') || 'El titular es obligatorio.' }}</span>
+                }
             </div>
 
             <div class="form__row">
                 <div class="form__group">
-                    <label>{{ translationService.translate('checkout.expiryLabel') }}</label>
-                    <input type="text" [(ngModel)]="paymentData.expiry" name="expiry" placeholder="MM/AA" required />
+                    <label for="expiry">{{ translationService.translate('checkout.expiryLabel') }}</label>
+                    <input 
+                        id="expiry"
+                        type="text" 
+                        formControlName="expiry"
+                        [placeholder]="translationService.translate('checkout.expiryPlaceholder')" 
+                        required />
+
+                    @if (checkoutForm.controls['expiry'].touched && checkoutForm.controls['expiry'].errors?.['required']) {
+                        <span class="error__text">{{ translationService.translate('checkout.expiryRequired') || 'Campo obligatorio.' }}</span>
+                    }
+
+                    @if (checkoutForm.controls['expiry'].touched && checkoutForm.controls['expiry'].errors?.['pattern']) {
+                        <span class="error__text">{{ translationService.translate('checkout.expiryInvalid') || 'Formato MM/AA inválido.' }}</span>
+                    }
                 </div>
+
                 <div class="form__group">
-                    <label>{{ translationService.translate('checkout.cvvLabel') }}</label>
-                    <input type="password" [(ngModel)]="paymentData.cvv" name="cvv" maxlength="4" required />
+                    <label for="cvv">{{ translationService.translate('checkout.cvvLabel') }}</label>
+                    <input 
+                        id="cvv"
+                        type="password" 
+                        formControlName="cvv" 
+                        maxlength="4"
+                        [placeholder]="translationService.translate('checkout.cvvPlaceholder')"
+                        required />
+                    
+                    @if (checkoutForm.controls['cvv'].touched && checkoutForm.controls['cvv'].errors?.['required']) {
+                        <span class="error__text">{{ translationService.translate('checkout.cvvRequired') || 'Obligatorio.' }}</span>
+                    }
+
+                    @if (checkoutForm.controls['cvv'].touched && checkoutForm.controls['cvv'].errors?.['minLength'] || checkoutForm.controls['cvv'].errors?.['maxLength']) {
+                        <span class="error__text">{{ translationService.translate('checkout.cvvInvalid') || '3-4 digitos.' }}</span>
+                    }
                 </div>
             </div>
 
-            @if (errorMessage()) {
-                <div class="alert alert__error">{{ errorMessage() }}</div>
+            @if (errorMessage) {
+                <div class="error__banner">{{ errorMessage }}</div>
             }
 
-            @if (successMessage()) {
-                <div class="alert alert__success">{{ successMessage() }}</div>
+            @if (successMessage) {
+                <div class="success__banner">{{ successMessage }}</div>
             }
 
-            <button type="submit" class="button button__primary" [disabled]="isProcesing()">
-                @if (isProcesing()) {
+            <button type="submit" class="button button__submit" [disabled]="checkoutForm.invalid">
+                @if (isProcesing) {
                     {{ translationService.translate('chekcout.processing') }} 
                 } @else {
                     {{translationService.translate('checkout.payButton') }} ({{ totalAmount() | number:'1.2-2' }})
