@@ -37,21 +37,25 @@ export class AdminUsersComponent implements OnInit, OnDestroy{
             });
     }
 
-    toggleUserRole(user: User): void {
-        const userId = user.id || user._id!;
-        if (!userId) {
-            console.error('El usuario no tiene un ID válido:', user);
-        }
-
+    toggleUserRole(user: any): void {
+        const currentRole = (user.role || '').toUpperCase();
         const newRole = user.role === 'ADMIN' ? 'USER' : 'ADMIN';
+        const userId = user.id || user._id;
 
         this.userService.updateUserRole(userId, newRole)
             .pipe(takeUntil(this.destroy$))
             .subscribe({
                 next: () => {
-                    this.loadUsers();
+                    const updatedList: any[] = this.users().map(u => {
+                        const currentId = u.id || u._id;
+                        return currentId === userId ? { ...u, role: newRole } : u;
+                    });
+
+                    this.users.set(updatedList);
                 },
-                error: (err) => console.error('Error al cambiar el rol del usuario:', err)
+                error: (err) => {
+                    console.error('Error al cambiar el rol del usuario:', err)
+                }
             });
     }
 

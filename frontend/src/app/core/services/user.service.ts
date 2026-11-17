@@ -14,8 +14,8 @@ export class UserService {
         return this.http.get<User[]>(this.apiUrl);
     }
 
-    updateUserRole(id: string, role: string): Observable<any> {
-        return this.http.patch(`${this.apiUrl}/${id}/role`, { role });
+    updateUserRole(userId: string, role: string): Observable<any> {
+        return this.http.put(`${this.apiUrl}/${userId}/role`, { role });
     }
 
     deleteUser(id: string): Observable<any> {

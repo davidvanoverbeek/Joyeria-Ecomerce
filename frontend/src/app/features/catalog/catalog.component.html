@@ -15,14 +15,20 @@
     </div>
 
     <div class="filter__categories">
-      @for (category of categories; track category) {
+      <button
+        (click)="setCategory('')"
+        [class.active]="selectedCategory() === ''"
+        class="button__filter-category"
+      >
+        {{ translationService.translate('catalog.all') || 'Todas' }}
+      </button>
+
+      @for (cat of categories; track cat) {
         <button
-          type="button"
-          (click)="setCategory(category)"
-          [class.active]="selectedCategory() === category"
           class="button__filter-category"
-        >
-          {{ category }}
+          [class.active]="selectedCategory() === cat"
+          (click)="setCategory(cat)">
+          {{ cat }}
         </button>
       }
     </div>
@@ -43,7 +49,7 @@
     </div>
 
     <button class="button__reset" (click)="resetFilters()">
-      {{ translationService.translate('catalog.resetFilters') }}
+      {{ translationService.translate('catalog.resetFilters') || 'Limpiar filtros' }}
     </button>
   </section>
 

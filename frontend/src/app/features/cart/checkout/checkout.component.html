@@ -1,0 +1,52 @@
+<div class="checkout__container">
+    <div class="checkout__header">
+        <span class="checkout__subtitle">Pasarela Segura</span>
+        <h2 class="checkout__title">Simulacion de Pago - Dayla Jewels</h2>
+    </div>
+
+    <div class="checkout__card-mock">
+        <div class="card__preview">
+            <div class="card__chip"></div>
+            <div class="card__number">{{ paymentData.cardNumber || '•••• •••• •••• ••••' }}</div>
+            <div class="card__footer">
+                <span>{{ paymentData.cardHolder || 'NOMBRE TITULAR' }}</span>
+                <span>{{ paymentData.expiry || 'MM/AA' }}</span>
+            </div>
+        </div>
+
+        <form (submit)="$event.preventDefault(); processMockPayment()" class="checkout__form">
+            <div class="form__group">
+                <label>Numero de Tarjeta (Usa cualquiera o termina en 0000 para simular error)</label>
+                <input type="text" [(ngModel)]="paymentData.cardNumber" name="cardNumber" required maxlength="19" />
+            </div>
+
+            <div class="form__group">
+                <label>Titular de la Tarjeta</label>
+                <input type="text" [(ngModel)]="paymentData.cardHolder" name="cardHolder" reuiqred />
+            </div>
+
+            <div class="form__row">
+                <div class="farm__group">
+                    <label>Caducidad</label>
+                    <input type="text" [(ngModel)]="paymentData.expiry" name="expiry" placeholder="MM/AA" required />
+                </div>
+                <div class="form__group">
+                    <label>CVV</label>
+                    <input type="password" [(ngModel)]="paymentData.cvv" name="cvv" maxlength="4" required />
+                </div>
+            </div>
+
+            @if (errorMessage()) {
+                <div class="alert alert__error">{{ errorMessage() }}</div>
+            }
+
+            @if (successMessage()) {
+                <div class="alert alert__success">{{ successMessage() }}</div>
+            }
+
+            <button type="submit" class="button button_primary" [disabled]="isProcesing()">
+                {{ isProcesing() ? 'Procesando pago seguro...' : 'Pagar 150.00 €' }}
+            </button>
+        </form>
+    </div>
+</div>

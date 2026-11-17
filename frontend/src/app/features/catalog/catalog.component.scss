@@ -15,7 +15,8 @@
 
   @media (max-width: 768px) {
     padding: 1.25rem;
-    gap: 1.5rem;
+    flex-direction: column;
+    align-items: stretch;
   }
 }
 
@@ -34,14 +35,10 @@
       border: 1px solid $color-borde;
       border-radius: $radio-sm;
       font-size: 0.95rem;
-      background-color: $color-fondo;
-      color: $color-oscuro;
-      transition: border-color 0.3s ease, background-color 0.3s ease;
+      transition: border-color 0.3s ease;
 
       &:focus {
-        outline: none;
         border-color: $color-oro;
-        background-color: $color-superficie;
       }
     }
   }
@@ -61,7 +58,6 @@
     display: flex;
     flex-direction: column;
     gap: 0.35rem;
-    min-width: 200px;
     font-size: 0.85rem;
     color: $color-texto-secundario;
 
@@ -83,24 +79,27 @@
   padding: 0.6rem 1.4rem;
   border-radius: $radio-sm;
   font-size: 0.85rem;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   text-transform: uppercase;
   letter-spacing: 0.8px;
-  transition: all 0.2s ease-in-out;
+  transition: all 0.3s ease-in-out;
   color: $color-texto-secundario;
 
   &:hover {
-    background-color: $color-fondo;
     border-color: $color-oscuro;
     color: $color-oscuro;
+  }
+
+  @media (max-width: 768px) {
+    width: 100%;
+    text-align: center;
   }
 
   &.active {
     background-color: $color-oscuro;
     border-color: $color-oscuro;
     color: $color-superficie;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
   }
 }
 
@@ -295,16 +294,16 @@
   transition: all 0.3s ease;
   white-space: nowrap;
 
+  &:hover {
+    background-color: #fdfaf6;
+    color: $color-oscuro;
+    border-color: $color-oro;
+    border-style: solid;
+  }
+
   @media (max-width: 480px) {
     width: 100%;
     margin-top: 0.5rem;
-  }
-
-  &::hover {
-    background-color: $color-fondo;
-    color: $color-oscuro;
-    border-color: $color-oscuro;
-    border-style: solid;
   }
 }
 

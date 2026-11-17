@@ -43,8 +43,9 @@ export class CatalogComponent implements OnInit, OnDestroy {
       );
     }
 
-    if (this.selectedCategory() !== 'Todas') {
-      result = result.filter(j => j.category === this.selectedCategory());
+    const category = this.selectedCategory();
+    if (category && category.toLowerCase() !== 'todas' && category.toLowerCase() !== 'todos') {
+      result = result.filter(j => j.category.toLowerCase() === category.toLowerCase());
     }
 
     result = result.filter(j => j.price <= this.maxPrice());
@@ -91,6 +92,11 @@ export class CatalogComponent implements OnInit, OnDestroy {
   resetFilters(): void {
     this.searchQuery.set('');
     this.selectedCategory.set('');
+
+    if (this.rawJewels().length > 0) {
+      const highestPrice = Math.max(...this.rawJewels().map((j: Jewel) => j.price));
+      this.maxPrice.set(highestPrice);
+    }
   }
 
   changePage(newPage: number): void {

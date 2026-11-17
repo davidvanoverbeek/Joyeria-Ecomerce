@@ -1,0 +1,178 @@
+@use '../../../../styles/utils/variables' as *;
+
+.checkout__container {
+    max-width: 500px;
+    margin: 3rem auto;
+    padding: 2.5rem;
+    background: $color-superficie;
+    border-radius: $radio-lg;
+    border: 1px solid $color-borde;
+    box-shadow: $sombre-suave;
+    font-family: system-ui, -apple-system, sans-serif;
+    box-sizing: border-box;
+
+    @media (max-width: 576px) {
+        margin: 1rem;
+        padding: 1.25rem;
+        max-width: calc(100% - 2rem);
+    }
+
+    .checkout__header {
+        margin-bottom: 2rem;
+        text-align: center;
+
+        .checkout__subtitle {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: $color-oro;
+            font-weight: 600;
+        }
+
+        .checkout__title {
+            font-family: serif;
+            font-size: 1.6rem;
+            color: $color-oscuro;
+            margin: 0.2rem 0 0 0;
+
+            @media (max-width: 480px) {
+                font-size: 1.3rem;
+            }
+        }
+    }
+
+    .card__preview {
+        background: linear-gradient(135deg, $color-oscuro 0%, #3a3530 100%);
+        color: $color-superficie;
+        padding: 1.25rem;
+        border-radius: $radio-md;
+        margin-bottom: 2rem;
+        box-shadow: $sombra-media;
+        position: relative;
+        height: 130px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        box-sizing: border-box;
+
+        @media (max-width: 480px) {
+            height: 120px;
+            padding: 1rem;
+        }
+
+        .card__chip {
+            width: 32px;
+            height: 22px;
+            background: $color-oro;
+            border-radius: $radio-sm;
+            opacity: 0.8;
+        }
+
+        .card__number {
+            font-family: monospace;
+            font-size: 1rem;
+            letter-spacing: 1.5px;
+            word-spacing: 2px;
+
+            @media (max-width: 480px) {
+                font-size: 0.9rem;
+                letter-spacing: 1px;
+            }
+        }
+
+        .card__footer {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    }
+
+    .checkout__form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem;
+
+        .form__group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+
+            label {
+                font-size: 0.8rem;
+                color: $color-texto-secundario;
+                font-weight: 500;
+            }
+
+            input {
+                padding: 0.75rem;
+                border: 1px solid $color-borde;
+                border-radius: $radio-sm;
+                font-size: 0.9rem;
+                outline: none;
+                transition: border-color 0.3s ease;
+                box-sizing: border-box;
+                width: 100%;
+
+                &:focus {
+                    border-color: $color-oro;
+                }
+            }
+        }
+
+        .form__row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+
+            @media (max-width: 480px) {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .alert {
+            padding: 0.75rem;
+            border-radius: $radio-sm;
+            font-size: 0.85rem;
+            text-align: center;
+
+            &__error {
+                background-color: #fdf2f2;
+                color: $color-error;
+                border: 1px solid rgba(212, 83, 79, 0.2);
+            }
+
+            &__success {
+                background-color: #fdf2f2;
+                color: $color-exito;
+                border: 1px solid rgba(46, 125, 50, 0.2);
+            }
+        }
+
+        .button__primary {
+            background-color: $color-oscuro;
+            color: $color-superficie;
+            padding: 0.85rem;
+            border-radius: $radio-sm;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.3s ease;
+            margin-top: 0.5rem;
+            width: 100%;
+
+            &:hover:not(:disabled) {
+                background-color: $color-oro;
+            }
+
+            &:disabled {
+                opacity: 0.6;
+                cursor: not-allowed;
+            }
+        }
+    }
+}

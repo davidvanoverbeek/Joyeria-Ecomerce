@@ -22,7 +22,7 @@ export class TranslationService {
             // Admin Users
             'admin.usersTitle': 'Gestion de Usuarios',
             'admin.usersSubtitle': 'Panel de Control',
-            'btn.makeAdmin': 'Hace Admin',
+            'btn.makeAdmin': 'Hacer Admin',
             'btn.makeUser': 'Hacer User',
             'label.registered': 'Registrado',
             
@@ -47,6 +47,7 @@ export class TranslationService {
             'footer.contactTitle': 'Contacto',
 
             // Catalog
+            'catalog.all': 'Todas',
             'catalog.resetFilters': 'Resetear Filtros',
             'catalog.title': 'Coleccion de Alta Joyeria',
             'catalog.subtitle': 'Piezas exclusivas diseñadas para brillar en tus momentos mas especiales.',
@@ -168,6 +169,7 @@ export class TranslationService {
             'footer.contactTitle': 'Contact',
 
             // Catalog
+            'catalog.all': 'All',
             'catalog.resetFilters': 'Reset Filters',
             'catalog.title': 'Fine Jewelry Collection',
             'catalog.subtitle': 'Exclusive pieces designed to shine in your most special moments.',

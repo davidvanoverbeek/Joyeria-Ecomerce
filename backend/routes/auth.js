@@ -288,8 +288,8 @@ router.delete("/users/:id", (req, res) => {
  * @Swagger
  *  /auth/users/{id}/role:
  */
-router.patch("/users/:id/role", (req, res) => {
-    const userPath = path.join(process.cwd(), "db" ,"users.json");
+router.put("/users/:id/role", (req, res) => {
+    const userPath = path.join(__dirname, "../db/users.json");
     const { id } = req.params;
     const { role } = req.body;
 
@@ -299,16 +299,25 @@ router.patch("/users/:id/role", (req, res) => {
         }
 
         const fileContent = fs.readFileSync(userPath, "utf-8");
-        let data = fileContent.trim() ? JSON.parse(fileContent) : [];
+        let data = fileContent.trim() ? JSON.parse(fileContent) : { users: [] };
 
         let usersArray = Array.isArray(data) ? data : (data.users || []);
 
-        const user = usersArray.find((u) => u.id || u._id === id);
+        const user = usersArray.find((u) => String(u.id || u._id) === String(id));
         if (!user) {
             return res.status(404).json({ message: "Usuario no encontrado" });
         }
 
+        const MASTER_ADMIN_EMAIL = 'admin@daylajewels.com';
+
+        if (user.email === MASTER_ADMIN_EMAIL) {
+            return res.status(403).json({
+                message: 'Accion prohibida: No se puede modificar el rol del administrador principal del sistema.'
+            });
+        }
+
         user.role = role;
+        
         if (Array.isArray(data)) {
             fs.writeFileSync(userPath, JSON.stringify(data, null, 2), "utf-8");
         } else {
