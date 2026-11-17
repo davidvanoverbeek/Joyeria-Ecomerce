@@ -25,14 +25,7 @@ export class CheckoutComponent {
     errorMessage = '';
     successMessage = '';
 
-    totalAmount = computed(() => {
-        const items = this.cartService.cartItems();
-        return items.reduce((acc: number, item: any) => {
-            const price = Number(item.price) || 0;
-            const quantity = Number(item.quantity || item.qty || 1);
-            return acc + (price * quantity);
-        }, 0);
-    })
+    totalAmount = computed(() => this.cartService.totalPrice())
 
     ngOnInit(): void {
         this.checkoutForm = this.fb.group({

@@ -12,29 +12,39 @@
   border-radius: $radio-sm;
   margin-bottom: 3rem;
   box-shadow: $sombre-suave;
+  box-sizing: border-box;
 
   @media (max-width: 768px) {
     padding: 1.25rem;
     flex-direction: column;
     align-items: stretch;
+    justify-content: flex-start;
+    gap: 1.25rem;
   }
 }
 
 .filter {
   &__search {
-    flex: 1;
-    min-width: 280px;
+    flex: 1 1 320px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
 
-    @media (max-width: 480px) {
-      min-width: 100%;
+    @media (max-width: 768px) {
+      flex: 0 0 auto;
+      width: 100%;
     }
 
     .input__search {
       width: 100%;
+      max-width: 100%;
       padding: 0.75rem 1rem;
       border: 1px solid $color-borde;
       border-radius: $radio-sm;
       font-size: 0.95rem;
+      background-color: $color-superficie;
+      box-sizing: border-box;
+      outline: none;
       transition: border-color 0.3s ease;
 
       &:focus {
@@ -91,7 +101,7 @@
     color: $color-oscuro;
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 480px) {
     width: 100%;
     text-align: center;
   }

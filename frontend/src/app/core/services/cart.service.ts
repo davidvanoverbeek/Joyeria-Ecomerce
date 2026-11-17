@@ -16,7 +16,11 @@ export class CartService {
     );
 
     public totalPrice = computed(() =>
-        this.cartItemsSignal().reduce((acc, item) => acc + (item.product.price * item.quantity), 0)
+        this.cartItemsSignal().reduce((acc, item) => {
+            const price = Number(item.product?.price) || 0;
+            const qty = Number(item.quantity) || 0;
+            return acc + (price * qty);
+        }, 0)
     )
 
     constructor() {
@@ -108,13 +112,34 @@ export class CartService {
         );
     }
 
+    incrementQuantity(productId: string): void {
+        this.cartItemsSignal.update(items => {
+            const existing = items.findIndex(
+                i => (i.product.id || (i.product as any)._id === productId)
+            )
+
+            if (existing === -1) return items;
+            
+            const currentItem = items[existing];
+            const updated = [...items];
+            updated[existing] = {
+                ...currentItem,
+                quantity: currentItem.quantity + 1
+            };
+            return updated;
+        });
+    }
+
     updateQuantity(itemId: string, quantity: number): void {
         if (quantity <= 0) {
             this.removeFromCart(itemId);
             return;
         }
         this.cartItemsSignal.update(items =>
-            items.map(item => item.product.id === itemId ? { ...item, quantity } : item)
+            items.map(item => {
+                const currentId = item.product.id || (item.product as any)._id;
+                return currentId === itemId ? { ...item, quantity } : item;
+            })
         );
     }
 

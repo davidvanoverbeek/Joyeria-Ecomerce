@@ -19,9 +19,22 @@
                         </div>
 
                         <div class="item__quantity">
-                            <button (click)="decrementQuantity(item)" class="button__quantity">-</button>
+                            <button
+                                type="button" 
+                                (click)="decrementQuantity(item.product.id || item.product._id)" 
+                                class="button__quantity"
+                            >
+                                -
+                            </button>
                             <span class="quantity__value">{{ item.quantity }}</span>
-                            <button (click)="incrementQuantity(item)" [disabled]="item.product.stock && item.quantity >= item.product.stock" class="button__quantity">+</button>
+                            <button
+                                type="button"
+                                (click)="incrementQuantity(item.product.id || item.product._id)"
+                                [disabled]="item.product.stock && item.quantity >= item.product.stock" 
+                                class="button__quantity"
+                            >
+                                +
+                            </button>
                         </div>
 
                         <div class="item__price">

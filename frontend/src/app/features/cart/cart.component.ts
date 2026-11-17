@@ -12,7 +12,7 @@ import { TranslationService } from '@app/core/services/translation.service';
   styleUrl: './cart.component.scss'
 })
 export class CartComponent {
-  protected cartService = inject(CartService);
+  public cartService = inject(CartService);
   public translationService = inject(TranslationService);
 
   constructor (
@@ -28,13 +28,16 @@ export class CartComponent {
     return item.id || item._id || '';
   }
 
-  incrementQuantity(item: CartItem): void {
-    this.cartService.addToCart(item.product);
+  incrementQuantity(productId?: string): void {
+    if (productId) {
+      this.cartService.incrementQuantity(productId);
+    }
   }
 
-  decrementQuantity(item: CartItem): void {
-    if (!item.product.id) return;
-    this.cartService.decrementQuantity(item.product.id);
+  decrementQuantity(productId?: string): void {
+    if (productId) {
+      this.cartService.decrementQuantity(productId);
+    }
   }
 
   removeItem(ItemOrId: any): void {
