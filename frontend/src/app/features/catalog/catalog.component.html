@@ -41,6 +41,10 @@
         class="input__range"
       >
     </div>
+
+    <button class="button__reset" (click)="resetFilters()">
+      {{ translationService.translate('catalog.resetFilters') }}
+    </button>
   </section>
 
   @if (isLoading()) {

@@ -47,6 +47,7 @@ export class TranslationService {
             'footer.contactTitle': 'Contacto',
 
             // Catalog
+            'catalog.resetFilters': 'Resetear Filtros',
             'catalog.title': 'Coleccion de Alta Joyeria',
             'catalog.subtitle': 'Piezas exclusivas diseñadas para brillar en tus momentos mas especiales.',
             'catalog.searchPlaceholder': 'Buscar Joya...',
@@ -167,6 +168,7 @@ export class TranslationService {
             'footer.contactTitle': 'Contact',
 
             // Catalog
+            'catalog.resetFilters': 'Reset Filters',
             'catalog.title': 'Fine Jewelry Collection',
             'catalog.subtitle': 'Exclusive pieces designed to shine in your most special moments.',
             'catalog.searchPlaceholder': 'Search Jewels...',

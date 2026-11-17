@@ -88,6 +88,11 @@ export class CatalogComponent implements OnInit, OnDestroy {
     this.selectedCategory.set(category);
   }
 
+  resetFilters(): void {
+    this.searchQuery.set('');
+    this.selectedCategory.set('');
+  }
+
   changePage(newPage: number): void {
     if (newPage >= 1 && newPage <= this.totalPages()) {
       this.currentPage.set(newPage);
