@@ -100,37 +100,38 @@
 
   @media (max-width: 768px) {
     margin: 1.5rem 1rem;
-    padding: 1rem 2.5rem;
+    padding: 1rem 2.75rem;
     width: auto;
+  }
+
+  @media (max-width: 480px) {
+    padding: 1rem 2.25rem;
   }
 
   .carousel__box {
     width: 100%;
-    overflow: hidden;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
     }
+  }
 
   .carousel__track {
     display: flex;
-    width: 200%;
-    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
     gap: 1.5rem;
   }
   
   .carousel__card {
     flex: 0 0 calc(50% - 0.75rem);
-    background: $color-superficie;
-    border-radius: $radio-md;
-    padding: 2rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: $sombre-suave;
-    border: 1px solid #f5efeb;
-    min-height: 185px;
+    scroll-snap-align: start;
+    box-sizing: border-box;
 
     @media (max-width: 768px) {
       flex: 0 0 100%;
-      padding: 1.25rem;
     }
   }
 
@@ -210,19 +211,26 @@
     align-items: center;
     justify-content: center;
     box-shadow: $sombre-suave;
+    font-size: 1rem;
 
-    &:hover { 
+    @media (max-width: 768px) {
+      width: 30px;
+      height: 30px;
+      font-size: 0.65rem;
+    }
+
+    &:hover {
       color: $color-superficie; 
       background-color: $color-oscuro;
       border-color: $color-borde;
     }
     
     &.prev {
-      left: 12px; 
+      left: 8px; 
     }
 
     &.next {
-      right: 12px; 
+      right: 8px; 
     }
   }
 }

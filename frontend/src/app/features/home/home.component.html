@@ -15,24 +15,25 @@
 
         @if (data.slides && data.slides.length > 0) {
             <section class="carousel">
-                <div class="carousel__box">
-                    <div class="carousel__track" [style.transform]="'translateX(-' + (currentSlide() * 50) +'%)'">
+                <div class="carousel__box" #carouselBox>
+                    <div class="carousel__track">
                         @for (slide of data.slides; track $index) {
                             <div class="carousel__card">
                                 <div class="card__content">
                                     <span class="card__subtitle">{{ slide.subtitle }}</span>
                                     <h2 class="card__title">{{slide.title}}</h2>
-                                    <p class="card__description">{{ slide.description }}</p>                                        <a [routerLink]="slide.link ||'/catalog'" class="card__contact">{{ slide.buttonText || 'Descubrir' }}</a>
+                                    <p class="card__description">{{ slide.description }}</p>
+                                    <a [routerLink]="slide.link ||'/catalog'" class="card__contact">{{ slide.buttonText || 'Descubrir' }}</a>
                                 </div>
                             </div>
                         }
                     </div>
                     
-                    <button class="carousel__arrow prev" (click)="prevSlide()" aria-label="Anterior">
+                    <button class="carousel__arrow prev" (click)="scrollPrev()" aria-label="Anterior">
                         ←
                     </button>
 
-                    <button class="carousel__arrow next" (click)="nextSlide()" aria-label="Siguiente">
+                    <button class="carousel__arrow next" (click)="scrollNext()" aria-label="Siguiente">
                         →
                     </button>
                 </div>

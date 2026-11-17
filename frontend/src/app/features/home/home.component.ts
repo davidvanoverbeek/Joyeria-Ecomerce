@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, OnDestroy, signal } from '@angular/core';
+import { Component, inject, OnInit, OnDestroy, signal, ViewChild, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Subject, takeUntil } from 'rxjs';
@@ -13,6 +13,7 @@ import { TranslationService } from '@app/core/services/translation.service';
   styleUrl: './home.component.scss'
 })
 export class HomeComponent implements OnInit, OnDestroy {
+  @ViewChild('carouselBox') carouselBox?: ElementRef<HTMLElement>;
   private homeService = inject(HomeService);
   private destroy$ = new Subject<void>();
   public transaltionService = inject(TranslationService);
@@ -38,19 +39,21 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.destroy$.complete()
   }
 
-  nextSlide(): void { 
-    const slides = this.homeData()?.slides;
-    if (!slides ||slides.length === 0) return;
+  scrollNext(): void { 
+    const el = this.carouselBox?.nativeElement;
+    if (!el) return;
     
-    const maxIndex = Math.max(0, slides.length - 1);
-    this.currentSlide.update(c => (c >= maxIndex ? 0 : c + 1));
+    el.scrollBy({ left: el.clientWidth, behavior: 'smooth'});
   }
 
-  prevSlide(): void {
-    const slides = this.homeData()?.slides;
-    if (!slides || slides.length === 0) return;
+  scrollPrev(): void { 
+    const el = this.carouselBox?.nativeElement;
+    if (!el) return;
+    
+    el.scrollBy({ left: -el.clientWidth, behavior: 'smooth'});
+  }
 
-    const maxIndex = Math.max(0, slides.length -1);
-    this.currentSlide.update(c => (c <= 0 ? maxIndex : c - 1));
+  getSlidePercent(): number {
+    return window.innerWidth <= 768 ? 100 : 50;
   }
 }
