@@ -59,7 +59,7 @@
 
     @media (max-width: 768px) {
       gap: 1rem;
-      
+
       .user__greeting,
       .button__logout,
       .nav__link,
@@ -245,7 +245,7 @@
     display: block;
   }
 
-  &.is-opem {
+  &.is-open {
     max-height: 450px;
     box-shadow: $sombre-suave;
   }
