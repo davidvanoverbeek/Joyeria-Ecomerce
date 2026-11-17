@@ -129,6 +129,18 @@ export class TranslationService {
             'login.submitBtn': 'Iniciar Sesión',
             'login.noAccount': '¿No tienes cuenta?',
             'login.signupLink': 'Registrate aquí',
+
+            // Checkout
+            'checkout.subtitle': 'Pasarela Segura',
+            'checkout.title': 'Simulacion de Pago - Dayla Jewels',
+            'checkout.holderPlaceholder': 'NOMBRE TITULAR',
+            'checkout.cardNumberLabel': 'Número de Tarjeta (Usa cualq. o termina en 0000 para simular error)',
+            'checkout.cardHolderLabel': 'Titular de la Tarjeta',
+            'checkout.expiryLabel': 'Caducidad',
+            'checkout.cvvLabel': 'CVV',
+            'checkout.processing': 'Procesando pago seguro...',
+            'checkout.payButton': 'Pagar',
+            'checkout.totalLabel': 'Total a pagar',
         },
         en: {
             // Header & Nav
@@ -251,6 +263,18 @@ export class TranslationService {
             'login.submitBtn': 'Sign In',
             'login.noAccount': "Don't have an account?",
             'login.signupLink': 'Sign up here',
+
+            // Checkout
+            'checkout.subtitle': 'Secure Checkout',
+            'checkout.title': 'Payment Simulation - Dayla Jewels',
+            'checkout.holderPlaceholder': 'CARDHOLDER NAME',
+            'checkout.cardNumberLabel': 'Card Number (Usae any or end in 0000 to simulate error)',
+            'checkout.cardHolderLabel': 'Cardholder Name',
+            'checkout.expiryLabel': 'Expiry Date',
+            'checkout.cvvLabel': 'CVV',
+            'checkout.processing': 'Processing secure payment...',
+            'checkout.payButton': 'Pay',
+            'checkout.totalLabel': 'Total due',
         }
     };
 

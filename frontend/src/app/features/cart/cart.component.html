@@ -47,7 +47,7 @@
                     <span class="price__total">{{ cartService.totalPrice() | currency:'EUR':'symbol':'1.2-2' }}</span>
                 </div>
 
-                <button class="button__checkout" (click)="onCheckout()">
+                <button class="button__checkout" (click)="proceedToCheckout()">
                     {{ translationService.translate('cart.checkoutBtn') }}
                 </button>
                 <a routerLink="/catalog" class="link__continue">{{ translationService.translate('cart.continue') }}</a>

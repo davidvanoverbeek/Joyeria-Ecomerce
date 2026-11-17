@@ -30,6 +30,11 @@ export const routes: Routes = [
             .then(m => m.CartComponent)
     },
     {
+        path: 'checkout',
+        loadComponent: () => import('./features/cart/checkout/checkout.component')
+            .then(m => m.CheckoutComponent)
+    },
+    {
         path: 'login',
         loadComponent: () => import('./features/auth/login/login.component')
             .then(m => m.LoginComponent)

@@ -41,6 +41,25 @@
         }
     }
 
+    .checkout__total-badge {
+        margin-top: 1rem;
+        padding: 0.65rem 1.25rem;
+        background-color: #fdf8eb;
+        border: 1px solid rgba(212, 175, 55, 0.35);
+        border-radius: $radio-sm;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.95rem;
+        color: $color-oscuro;
+
+        strong {
+            color: $color-oro;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+    }
+
     .card__preview {
         background: linear-gradient(135deg, $color-oscuro 0%, #3a3530 100%);
         color: $color-superficie;

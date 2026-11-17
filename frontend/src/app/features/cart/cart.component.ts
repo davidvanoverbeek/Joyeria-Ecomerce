@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { RouterLink, Router } from '@angular/router';
 import { CartService } from '@app/core/services/cart.service';
 import { CartItem } from '@app/core/models/cart-item.model';
 import { TranslationService } from '@app/core/services/translation.service';
@@ -14,6 +14,10 @@ import { TranslationService } from '@app/core/services/translation.service';
 export class CartComponent {
   protected cartService = inject(CartService);
   public translationService = inject(TranslationService);
+
+  constructor (
+    private router: Router
+  ) {}
 
   getProductId(item: any): string {
     if (!item) return '';
@@ -37,6 +41,10 @@ export class CartComponent {
     const id = this.getProductId(ItemOrId);
     if (!id) return;
     this.cartService.removeFromCart(id);
+  }
+
+  proceedToCheckout(): void {
+    this.router.navigate(['/checkout']);
   }
 
   onCheckout(): void {

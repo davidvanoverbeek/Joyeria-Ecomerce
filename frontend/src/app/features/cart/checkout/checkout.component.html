@@ -1,7 +1,12 @@
 <div class="checkout__container">
     <div class="checkout__header">
-        <span class="checkout__subtitle">Pasarela Segura</span>
-        <h2 class="checkout__title">Simulacion de Pago - Dayla Jewels</h2>
+        <span class="checkout__subtitle">{{ translationService.translate('checkout.subtitle') }}</span>
+        <h2 class="checkout__title">{{ translationService.translate('checkout.title') }}</h2>
+
+        <div class="checkout__total-badge">
+            <span>{{ translationService.translate('checkout.totalLabel') }}: </span>
+            <strong>{{ totalAmount() | number:'1.2-2' }} €</strong>
+        </div>
     </div>
 
     <div class="checkout__card-mock">
@@ -9,29 +14,29 @@
             <div class="card__chip"></div>
             <div class="card__number">{{ paymentData.cardNumber || '•••• •••• •••• ••••' }}</div>
             <div class="card__footer">
-                <span>{{ paymentData.cardHolder || 'NOMBRE TITULAR' }}</span>
+                <span>{{ paymentData.cardHolder || translationService.translate('checkout.holderPlaceholder') }}</span>
                 <span>{{ paymentData.expiry || 'MM/AA' }}</span>
             </div>
         </div>
 
         <form (submit)="$event.preventDefault(); processMockPayment()" class="checkout__form">
             <div class="form__group">
-                <label>Numero de Tarjeta (Usa cualquiera o termina en 0000 para simular error)</label>
-                <input type="text" [(ngModel)]="paymentData.cardNumber" name="cardNumber" required maxlength="19" />
+                <label>{{ translationService.translate('checkout.cardNumberLabel') }}</label>
+                <input type="text" [ngModel]="paymentData.cardNumber" (ngModelChange)="onCardNumberInput($event)" name="cardNumber" maxlength="19" required />
             </div>
 
             <div class="form__group">
-                <label>Titular de la Tarjeta</label>
-                <input type="text" [(ngModel)]="paymentData.cardHolder" name="cardHolder" reuiqred />
+                <label>{{ translationService.translate('checkout.cardHolderLabel') }}</label>
+                <input type="text" [(ngModel)]="paymentData.cardHolder" name="cardHolder" required />
             </div>
 
             <div class="form__row">
-                <div class="farm__group">
-                    <label>Caducidad</label>
+                <div class="form__group">
+                    <label>{{ translationService.translate('checkout.expiryLabel') }}</label>
                     <input type="text" [(ngModel)]="paymentData.expiry" name="expiry" placeholder="MM/AA" required />
                 </div>
                 <div class="form__group">
-                    <label>CVV</label>
+                    <label>{{ translationService.translate('checkout.cvvLabel') }}</label>
                     <input type="password" [(ngModel)]="paymentData.cvv" name="cvv" maxlength="4" required />
                 </div>
             </div>
@@ -44,8 +49,13 @@
                 <div class="alert alert__success">{{ successMessage() }}</div>
             }
 
-            <button type="submit" class="button button_primary" [disabled]="isProcesing()">
-                {{ isProcesing() ? 'Procesando pago seguro...' : 'Pagar 150.00 €' }}
+            <button type="submit" class="button button__primary" [disabled]="isProcesing()">
+                @if (isProcesing()) {
+                    {{ translationService.translate('chekcout.processing') }} 
+                } @else {
+                    {{translationService.translate('checkout.payButton') }} ({{ totalAmount() | number:'1.2-2' }})
+                } 
+                
             </button>
         </form>
     </div>
