@@ -23,7 +23,7 @@
             <div class="form__group">
                 <label for="cardNumber">{{ translationService.translate('checkout.cardNumberLabel') }}</label>
                 <input
-                    id="carNumber" 
+                    id="cardNumber" 
                     type="text" 
                     formControlName="cardNumber" 
                     (input)="formatCardNumber($event)" 
@@ -35,7 +35,7 @@
                 @if (checkoutForm.controls['cardNumber'].touched && checkoutForm.controls['cardNumber'].errors?.['required']) {
                     <span class="error__text">{{ translationService.translate('checkout.cardNumberRequired') || 'El numero de tarjeta es obligatorio.' }}</span>
                 }
-                @if (checkoutForm.controls['cardNumber'].touched && checkoutForm.controls['cardNumber'].errors?.['required']) {
+                @if (checkoutForm.controls['cardNumber'].touched && checkoutForm.controls['cardNumber'].errors?.['minLength']) {
                     <span class="error__text">{{ translationService.translate('checkout.cardNumberInvalid') || 'Introduce los 16 digitos de la tarjeta.' }}</span>
                 }
             </div>
@@ -87,7 +87,7 @@
                         <span class="error__text">{{ translationService.translate('checkout.cvvRequired') || 'Obligatorio.' }}</span>
                     }
 
-                    @if (checkoutForm.controls['cvv'].touched && checkoutForm.controls['cvv'].errors?.['minLength'] || checkoutForm.controls['cvv'].errors?.['maxLength']) {
+                    @if (checkoutForm.controls['cvv'].touched && (checkoutForm.controls['cvv'].errors?.['minLength'] || checkoutForm.controls['cvv'].errors?.['maxLength'])) {
                         <span class="error__text">{{ translationService.translate('checkout.cvvInvalid') || '3-4 digitos.' }}</span>
                     }
                 </div>
@@ -102,10 +102,10 @@
             }
 
             <button type="submit" class="button button__submit" [disabled]="checkoutForm.invalid">
-                @if (isProcesing) {
-                    {{ translationService.translate('chekcout.processing') }} 
+                @if (isProcessing) {
+                    {{ translationService.translate('checkout.processing') }} 
                 } @else {
-                    {{translationService.translate('checkout.payButton') }} ({{ totalAmount() | number:'1.2-2' }})
+                    {{translationService.translate('checkout.payButton') }} ({{ totalAmount() | number:'1.2-2' }} €)
                 } 
                 
             </button>

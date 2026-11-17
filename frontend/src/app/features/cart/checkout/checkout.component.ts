@@ -21,7 +21,7 @@ export class CheckoutComponent {
     public translationService = inject(TranslationService);
 
     checkoutForm!: FormGroup;
-    isProcesing = false;
+    isProcessing = false;
     errorMessage = '';
     successMessage = '';
 
@@ -91,7 +91,7 @@ export class CheckoutComponent {
             return;
         }
 
-        this.isProcesing = true;
+        this.isProcessing = true;
         this.errorMessage = '';
 
         const payload = {
@@ -103,7 +103,7 @@ export class CheckoutComponent {
         this.http.post('http://localhost:3000/api/checkout/pay', payload)
             .subscribe({
                 next: (response: any) => {
-                    this.isProcesing = false;
+                    this.isProcessing = false;
                     this.successMessage = `¡Pago exitoso! ID de pedido: ${response.orderId}`;
 
                     if (this.cartService.clearCart) {
@@ -115,7 +115,7 @@ export class CheckoutComponent {
                     }, 2500);
                 },
                 error: (err) => {
-                    this.isProcesing = false;
+                    this.isProcessing = false;
                     this.errorMessage = err.error?.message || 'Error al procesar el pago simulado.';
                 }
             });
