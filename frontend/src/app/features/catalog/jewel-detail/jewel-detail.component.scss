@@ -1,36 +1,46 @@
-@use '../catalog.component.scss' as catalog;
-
-$color-oro: #d4af37;
-$color-oscuro: #1a1a1a;
-$color-texto: #666;
-$color-borde: #eae6e1;
-$fondo-claro: #fcfbfa;
+@use '../../../../styles/utils/variables' as *;
 
 .detail {
     &__container {
         max-width: 1100px;
         margin: 0 auto;
         padding: 2rem 1.5rem;
-        background-color: $fondo-claro;
+        background-color: $color-fondo;
+
+        @media (max-width: 768px) {
+            padding: 1rem;
+        }
     }
 
     &__card {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
-        gap: 4rem;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 3rem;
         margin-top: 2rem;
-        background: #ffffff;
+        background: $color-superficie;
         border: 1px solid $color-borde;
         padding: 2.5rem;
-        border-radius: 4px;
+        border-radius: $radio-sm;
+        box-shadow: $sombre-suave;
+
+        @media (max-width: 768px) {
+            padding: 1.5rem;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
     }
 
     &__image-wrapper {
         width: 100%;
         height: 500px;
-        background-color: #faf9f7;
+        background-color: $color-fondo;
         overflow: hidden;
         border: 1px solid $color-borde;
+        border-radius: $radio-sm;
+
+        @media (max-width: 768px) {
+            height: 320px;
+        }
         
         img {
             width: 100%;
@@ -50,13 +60,19 @@ $fondo-claro: #fcfbfa;
             letter-spacing: 1.5px;
             color: $color-oro;
             margin-bottom: 0.5rem;
+            font-weight: 600;
         }
 
         h1 {
-            font-family: 'Playfair Display', serif;
+            font-family: serif;
             font-size: 2.5rem;
             color: $color-oscuro;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 400;
+
+            @media (max-width: 480px) {
+                font-size: 1.75rem;
+            }
         }
 
         .price {
@@ -82,18 +98,22 @@ $fondo-claro: #fcfbfa;
         }
 
         .description {
-            color: $color-texto;
+            color: $color-texto-secundario;
             font-size: 1rem;
             line-height: 1.6;
             margin-bottom: 2rem;
+
+            @media (max-width: 480px) {
+                display: none;
+            }
         }
     }
 
     &__loading {
         text-align: center;
-        padding: 5rem;
+        padding: 5rem 1rem;
         font-style: italic;
-        color: $color-texto;
+        color: $color-texto-secundario;
     }
 }
 
@@ -101,7 +121,9 @@ $fondo-claro: #fcfbfa;
     color: $color-oscuro;
     text-decoration: none;
     font-size: 0.9rem;
-    transition: color 0.2s;
+    font-weight: 600;
+    transition: color 0.3s ease;
+    display: inline-block;
 
     &:hover {
         color: $color-oro;
@@ -113,12 +135,12 @@ $fondo-claro: #fcfbfa;
     font-size: 0.95rem;
 
     .in-stock {
-        color: #2e7d32;
+        color: $color-exito;
         font-weight: 500;
     }
 
     .out-of-stock {
-        color: #c62828;
+        color: $color-error;
         font-weight: 500;
     }
 }
@@ -127,20 +149,24 @@ $fondo-claro: #fcfbfa;
     width: 100%;
     padding: 1rem;
     background-color: $color-oscuro;
-    color: white;
+    color: $color-superficie;
     border: none;
-    border-radius: 4px;
+    border-radius: $radio-sm;
     font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
     letter-spacing: 1px;
     cursor: pointer;
-    transition: background-color 0.2s;
+    transition: background-color 0.3s ease, color 0.3s ease;
 
     &:disabled {
         background-color: #cccccc;
         cursor: not-allowed;
+        opacity: 0.7;
     }
 
     &:hover:not(:disabled) {
         background-color: $color-oro;
+        color: $color-oscuro;
     }
 }

@@ -1,9 +1,4 @@
-$color-oro: #d4af37;
-$color-oscuro: #1a1a1a;
-$color-texto: #666;
-$color-mutado: #8c857b;
-$color-borde: #eae6e1;
-$fondo-claro: #fcfbfa;
+@use '../../../styles/utils/variables' as *;
 
 .catalog__filter {
   display: flex;
@@ -11,12 +6,17 @@ $fondo-claro: #fcfbfa;
   justify-content: space-between;
   align-items: center;
   gap: 2rem;
-  background: #ffffff;
-  border: 1px solid #eae6e1;
+  background: $color-superficie;
+  border: 1px solid $color-borde;
   padding: 1.5rem 2rem;
-  border-radius: 4px;
+  border-radius: $radio-sm;
   margin-bottom: 3rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.01);
+  box-shadow: $sombre-suave;
+
+  @media (max-width: 768px) {
+    padding: 1.25rem;
+    gap: 1.5rem;
+  }
 }
 
 .filter {
@@ -24,28 +24,37 @@ $fondo-claro: #fcfbfa;
     flex: 1;
     min-width: 280px;
 
+    @media (max-width: 480px) {
+      min-width: 100%;
+    }
+
     .input__search {
       width: 100%;
       padding: 0.75rem 1rem;
-      border: 1px solid #ccc6be;
-      border-radius: 4px;
+      border: 1px solid $color-borde;
+      border-radius: $radio-sm;
       font-size: 0.95rem;
-      background-color: #faf9f7;
-      color: #1a1a1a;
-      transition: border-color 0.2s;
+      background-color: $color-fondo;
+      color: $color-oscuro;
+      transition: border-color 0.3s ease, background-color 0.3s ease;
 
       &:focus {
         outline: none;
-        border-color: #d4af37;
+        border-color: $color-oro;
+        background-color: $color-superficie;
       }
     }
   }
 
-  // 🏛️ Contenedor de los botones clicables divididos
   &__categories {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem; // Espaciado elegante entre botones
+    gap: 0.75rem;
+
+    @media (max-width: 480px) {
+      width: 100%;
+      justify-content: center;
+    }
   }
 
   &__price-range {
@@ -54,15 +63,15 @@ $fondo-claro: #fcfbfa;
     gap: 0.35rem;
     min-width: 200px;
     font-size: 0.85rem;
-    color: #4a4a4a;
+    color: $color-texto-secundario;
 
     strong {
-      color: #d4af37;
+      color: $color-oro;
       font-size: 0.95rem;
     }
 
     .input__range {
-      accent-color: #d4af37;
+      accent-color: $color-oro;
       cursor: pointer;
     }
   }
@@ -70,29 +79,27 @@ $fondo-claro: #fcfbfa;
 
 .button__filter-category {
   background-color: transparent;
-  border: 1px solid #ccc6be;
+  border: 1px solid $color-borde;
   padding: 0.6rem 1.4rem;
-  border-radius: 4px;
+  border-radius: $radio-sm;
   font-size: 0.85rem;
   font-weight: 500;
   cursor: pointer;
   text-transform: uppercase;
   letter-spacing: 0.8px;
   transition: all 0.2s ease-in-out;
-  color: #666;
+  color: $color-texto-secundario;
 
-  // Efecto sutil al pasar el ratón por encima
   &:hover {
-    border-color: #1a1a1a;
-    color: #1a1a1a;
-    background-color: #faf9f7;
+    background-color: $color-fondo;
+    border-color: $color-oscuro;
+    color: $color-oscuro;
   }
 
-  // 🌟 Estado seleccionado de la categoría activa
   &.active {
-    background-color: #1a1a1a;
-    border-color: #1a1a1a;
-    color: #ffffff;
+    background-color: $color-oscuro;
+    border-color: $color-oscuro;
+    color: $color-superficie;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
   }
 }
@@ -101,11 +108,11 @@ $fondo-claro: #fcfbfa;
   grid-column: 1 / -1;
   text-align: center;
   padding: 4rem 1rem;
-  color: #8c857b;
+  color: $color-texto-suave;
   font-style: italic;
-  border: 1px dashed #eae6e1;
-  background-color: #ffffff;
-  border-radius: 4px;
+  border: 1px dashed $color-borde;
+  background-color: $color-superficie;
+  border-radius: $radio-sm;
 }
 
 .catalog {
@@ -113,23 +120,35 @@ $fondo-claro: #fcfbfa;
     max-width: 1200px;
     margin: 0 auto;
     padding: 3rem 1.5rem;
-    background-color: $fondo-claro;
+    background-color: $color-fondo;
+
+    @media (max-width: 768px) {
+      padding: 1.5rem 1rem;
+    }
   }
 
   &__header {
     text-align: center;
     margin-bottom: 4rem;
 
+    @media (max-width: 768px) {
+      margin-bottom: 2rem;
+    }
+
     h1 {
-      font-family: 'Playfair Display', serif, Georgia, sans-serif;
+      font-family: serif;
       font-size: 2.5rem;
       color: $color-oscuro;
       margin-bottom: 0.5rem;
       letter-spacing: 1px;
+
+      @media (max-width: 480px) {
+        font-size: 1.75rem;
+      }
     }
 
     p {
-      color: $color-mutado;
+      color: $color-texto-secundario;
       font-size: 1.1rem;
     }
   }
@@ -141,14 +160,14 @@ $fondo-claro: #fcfbfa;
   align-items: center;
   justify-content: center;
   padding: 5rem 1rem;
-  color: #8c857b;
+  color: $color-texto-suave;
   font-style: italic;
 
   .luxury__spinner {
     width: 40px;
     height: 40px;
-    border: 3px solid #eae6e1;
-    border-top-color: #d4af37;
+    border: 3px solid $color-borde;
+    border-top-color: $color-oro;
     border-radius: 50%;
     animation: spin 1s linear infinite;
     margin-bottom: 1.5rem;
@@ -161,16 +180,25 @@ $fondo-claro: #fcfbfa;
 
 .products__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 2.5rem;
   margin-bottom: 3rem;
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
 }
 
 .image__wrapper {
   width: 100%;
   height: 350px;
-  background-color: #faf9f7;
+  background-color: $color-fondo;
   overflow: hidden;
+
+  @media (max-width: 480px) {
+    height: 260px;
+  }
 
   img {
     width: 100%;
@@ -181,18 +209,17 @@ $fondo-claro: #fcfbfa;
 }
 
 .product__card {
-  background: #ffffff;
+  background: $color-superficie;
   border: 1px solid $color-borde;
-  border-radius: 4px;
+  border-radius: $radio-sm;
   overflow: hidden;
+  box-shadow: $sombre-suave;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 
-  // Efectos hover anidados de la tarjeta
   &:hover {
     transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    box-shadow: $sombra-media;
 
-    // Hace el zoom en la imagen interna al pasar el ratón por la tarjeta
     .image__wrapper img {
       transform: scale(1.04);
     }
@@ -202,6 +229,10 @@ $fondo-claro: #fcfbfa;
 .product__info {
   padding: 1.5rem;
 
+  @media (max-width: 480px) {
+    padding: 1.25rem;
+  }
+
   .category {
     font-size: 0.75rem;
     text-transform: uppercase;
@@ -209,23 +240,30 @@ $fondo-claro: #fcfbfa;
     color: $color-oro;
     display: block;
     margin-bottom: 0.5rem;
+    font-weight: 600;
   }
 
   h3 {
-    font-family: 'Playfair Display', serif;
+    font-family: serif;
     font-size: 1.3rem;
     color: $color-oscuro;
     margin: 0 0 0.75rem 0;
   }
 
   .description {
-    color: $color-texto;
+    color: $color-texto-secundario;
     font-size: 0.9rem;
     line-height: 1.4;
     height: 40px;
     overflow: hidden;
     text-overflow: ellipsis;
     margin-bottom: 1.5rem;
+
+    @media (max-width: 480px) {
+      display: none;
+      height: auto;
+      margin-bottom: 1rem;
+    }
   }
 }
 
@@ -252,7 +290,7 @@ $fondo-claro: #fcfbfa;
   font-weight: 500;
   border-bottom: 1px solid $color-oscuro;
   padding-bottom: 2px;
-  transition: color 0.2s, border-color 0.2s;
+  transition: color 0.3s ease, border-color 0.3s ease;
 
   &:hover {
     color: $color-oro;
@@ -260,7 +298,6 @@ $fondo-claro: #fcfbfa;
   }
 }
 
-/* Paginación */
 .pagination {
   display: flex;
   justify-content: center;
@@ -268,29 +305,36 @@ $fondo-claro: #fcfbfa;
   gap: 1.5rem;
   margin-top: 4rem;
 
+  @media (max-width: 480px) {
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
   button {
     background-color: $color-oscuro;
-    color: white;
+    color: $color-superficie;
     border: none;
     padding: 0.6rem 1.2rem;
-    border-radius: 4px;
+    border-radius: $radio-sm;
     cursor: pointer;
     font-size: 0.9rem;
-    transition: background-color 0.2s;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
 
     &:disabled {
       background-color: $color-borde;
-      color: #b5b0a8;
+      color: $color-texto-suave;
       cursor: not-allowed;
     }
 
     &:hover:not(:disabled) {
       background-color: $color-oro;
+      color: $color-oscuro;
     }
   }
 
   .page__indicator {
     font-size: 0.95rem;
-    color: #4a4a4a;
+    color: $color-texto-secundario;
   }
 }

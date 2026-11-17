@@ -1,21 +1,38 @@
-$primary-color: #1a1a1a;
-$accent-gold: #c5a880;
-$accent-gold-hover: #b3956e;
-$bg-light: #f9f9f9;
-$border-color: #e0e0e0;
-$danger-color: #d9534f;
-$white: #ffffff;
+@use '../styles/utils/variables' as *;
 
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 body {
-    background-color: $bg-light;
-    color: $primary-color;
+    background-color: $color-fondo;
+    color: $color-oscuro;
     line-height: 1.6;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: serif;
+    color: $color-oscuro;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
 }
 

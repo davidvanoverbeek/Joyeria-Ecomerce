@@ -1,16 +1,13 @@
-$color-oro: #d4af37;
-$color-oscuro: #1a1a1a;
-$color-borde: #eae6e1;
-$color-bg: #fcfbfa;
+@use '../../../../styles/utils/variables' as *;
 
 .users__container {
     max-width: 600px;
     margin: 3rem auto;
     padding: 2.5rem;
-    background: #ffffff;
-    border-radius: 8px;
+    background: $color-superficie;
+    border-radius: $radio-lg;
     border: 1px solid $color-borde;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    box-shadow: $sombre-suave;
     font-family: system-ui, -apple-system, sans-serif;
 
     .users__header{
@@ -32,21 +29,25 @@ $color-bg: #fcfbfa;
             margin: 0.2rem 0 0 0;
             color: $color-oscuro;
             font-weight: 400;
+
+            @media (max-width: 480px) {
+                font-size: 1.5rem;
+            }
         }
     }
 
     .users__grid {
         display: flex;
-        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        grid-template-columns: 1fr;
         gap: 1.5rem;
         margin-top: 1.5rem;
     }
 
     .users__card {
-        background: #ffffff;
-        border-radius: 8px;
+        background: $color-superficie;
+        border-radius: $radio-md;
         border: 1px solid $color-borde;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+        box-shadow: $sombre-suave;
         overflow: hidden;
         display: flex;
         flex-direction: column;
@@ -54,7 +55,7 @@ $color-bg: #fcfbfa;
 
         &:hover {
             transform: translateY(-4px);
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            box-shadow: $sombra-media;
         }
 
         &__header{
@@ -66,7 +67,7 @@ $color-bg: #fcfbfa;
             .user__avatar {
                 width: 44px;
                 height: 44px;
-                background-color: #faf9f6;
+                background-color: $color-fondo;
                 border: 1px solid $color-borde;
                 color: $color-oro;
                 font-family: serif;
@@ -80,9 +81,9 @@ $color-bg: #fcfbfa;
 
             .badge {
                 background: #f0ece1;
-                color: #555;
+                color: $color-texto-secundario;
                 padding: 0.25rem 0.6rem;
-                border-radius: 4px;
+                border-radius: $radio-sm;
                 font-size: 0.7rem;
                 font-weight: 600;
                 letter-spacing: 1px;
@@ -113,7 +114,7 @@ $color-bg: #fcfbfa;
 
             .card__email {
                 font-size: 0.85rem;
-                color: #666;
+                color: $color-texto-secundario;
                 margin: 0 0 0.5rem 0;
             }
 
@@ -122,20 +123,29 @@ $color-bg: #fcfbfa;
                 padding-top: 0.75rem;
                 border-top: 1px solid #f5f2ed;
                 font-size: 0.75rem;
-                color: #999;
+                color: $color-texto-suave;
+
+                @media (max-width: 480px) {
+                    display: none;
+                }
             }
         }
 
         &__actions {
             padding: 0.85rem 1.25rem;
-            background: #faf9f6;
+            background: $color-fondo;
             border-top: 1px solid $color-borde;
             display: flex;
+            gap: 0.75rem;
             justify-content: flex-end;
+
+            @media (max-width: 480px) {
+                flex-direction: column;
+            }
 
             .button {
                 padding: 0.75rem 1.5rem;
-                border-radius: 4px;
+                border-radius: $radio-sm;
                 font-size: 0.85rem;
                 font-weight: 600;
                 letter-spacing: 1px;
@@ -144,9 +154,15 @@ $color-bg: #fcfbfa;
                 transition: all 0.3s ease;
                 border: none;
 
+                @media (max-width: 480px) {
+                    width: 100%;
+                    text-align: center;
+                    padding: 0.75rem;
+                }
+
                 &__secondary {
                     background-color: #f0ece1;
-                    color: #555;
+                    color: $color-texto-secundario;
 
                     &:hover {
                         background-color: #e2dcd0; 
@@ -154,20 +170,11 @@ $color-bg: #fcfbfa;
                 }
 
                 &__danger {
-                    background-color: #d9534f;
-                    color: #ffffff;
-                    padding: 0.4rem 0.9rem;
-                    border-radius: 4px;
-                    border: none;
-                    font-size: 0.75rem;
-                    font-weight: 600;
-                    letter-spacing: 1px;
-                    text-transform: uppercase;
-                    cursor: pointer;
-                    transition: background 0.3s ease;
+                    background-color: $color-error;
+                    color: $color-superficie;
 
                     &:hover {
-                        background-color: #c9302c;
+                        background-color: #a31d1d;
                     }
                 }
             }

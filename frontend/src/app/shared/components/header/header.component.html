@@ -1,7 +1,8 @@
 <header class="header">
     <div class="header__container">
         <a routerLink="/" class="header__logo">
-            DAYLA <span class="logo__sub">JEWELS</span>
+            DAYLA 
+            <span class="logo__sub">JEWELS</span>
         </a>
 
         <nav class="header__nav">
@@ -25,11 +26,11 @@
 
         <div class="header__actions">
             @if (authService.isAuthenticated()) {
-                <span class="user__greeting">Hola, {{ authService.currentUser()?.name }}</span>
-                <button (click)="onLogout()" class="button__logout">Cerrar Sesión</button>
+                <span class="user__greeting">{{ translationService.translate('nav.greeting') }}, {{ authService.currentUser()?.name }}</span>
+                <button (click)="onLogout()" class="button__logout">{{ translationService.translate('nav.logOut') }}</button>
             } @else {
-                <a routerLink="/login" routerLinkActive="active" class="nav__link">Entrar</a>
-                <a routerLink="/signup" class="button__signup">Registrarse</a>
+                <a routerLink="/login" routerLinkActive="active" class="nav__link">{{ translationService.translate('nav.logIn') }}</a>
+                <a routerLink="/signup" class="button__signup">{{ translationService.translate('nav.register') }}</a>
             }
 
             <a routerLink="/cart" class="header__cart" title="Ver Cesta">
@@ -41,6 +42,48 @@
                     <span class="cart__badge">{{ cartService.totalItems() }}</span>
                 }
             </a>
+
+            <button
+                class="hamburger__button"
+                [class.is-active]="isMobileMenuOpen()"
+                (click)="toggleMenu()"
+                aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
         </div>
+    </div>
+
+    <div class="mobile__menu" [class.is-open]="isMobileMenuOpen()">
+        <nav class="mobile__nav">
+            <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">
+                {{ translationService.translate('nav.home') }}
+            </a>
+            <a routerLink="/catalog" routerLinkActive="active" (click)="closeMenu()">
+                {{ translationService.translate('nav.collections') }}
+            </a>
+
+            <!-- Admin en movil -->
+            @if (authService.isAdmin()) {
+                <a routerLink="/admin/jewels" routerLinkActive="active" (click)="closeMenu()">
+                    {{ translationService.translate('nav.adminJewels') }}
+                </a>
+                <a routerLink="/admin/users" routerLinkActive="active" (click)="closeMenu()">
+                    {{ translationService.translate('nav.adminUsers') }}
+                </a>
+            }
+
+            <div class="mobile__divider"></div>
+
+            <!-- Sesion en movil -->
+            @if (authService.isAuthenticated()) {
+                <span class="mobile__greeting">{{ translationService.translate('nav.greeting') }}, {{ authService.currentUser()?.name }}</span>
+                <button (click)="onLogout(); closeMenu()" class="mobile__logout">{{ translationService.translate('nav.logOut')}}</button>
+            } @else {
+                <a routerLink="/login" routerLinkActive="active" (click)="closeMenu()">{{ translationService.translate('nav.logIn') }}</a>
+                <a routerLink="/signup" routerLinkActive="active" (click)="closeMenu()">{{ translationService.translate('nav.register') }}</a>
+            }
+        </nav>
     </div>
 </header>

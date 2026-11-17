@@ -1,13 +1,15 @@
-$color-oro: #d4af37;
-$color-oscuro: #1a1a1a;
-$color-borde: #eae6e1;
-$color-bg: #fcfbfa;
+@use '../../../../styles/utils/variables' as *;
 
 .admin__container {
     max-width: 1200px;
     margin: 3rem auto;
     padding: 0 1.5rem;
     font-family: system-ui, -apple-system, sans-serif;
+
+    @media (max-width: 768px) {
+        margin: 1.5rem auto;
+        padding: 0 1rem;
+    }
 
     .admin__header {
         display: flex;
@@ -16,6 +18,12 @@ $color-bg: #fcfbfa;
         margin-bottom: 2.5rem;
         padding-bottom: 1rem;
         border-bottom: 1px solid $color-borde;
+
+        @media (max-width: 480px) {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+        }
 
         &-subtitle {
             font-size: 0.75rem;
@@ -31,12 +39,16 @@ $color-bg: #fcfbfa;
             margin: 0.2rem 0 0 0;;
             color: $color-oscuro;
             font-weight: 400;
+
+            @media (max-width: 480px) {
+                font-size: 1.75rem;
+            }
         }
     }
 
     .button {
         padding: 0.75rem 1.5rem;
-        border-radius: 4px;
+        border-radius: $radio-sm;
         font-size: 0.85rem;
         font-weight: 600;
         letter-spacing: 1px;
@@ -45,9 +57,14 @@ $color-bg: #fcfbfa;
         transition: all 0.3s ease;
         border: none;
 
+        @media (max-width: 480px) {
+            width: 100%;
+            text-align: center;
+        }
+
         &__primary {
             background-color: $color-oscuro;
-            color: #ffffff;
+            color: $color-superficie;
 
             &:hover {
                 background-color: $color-oro;
@@ -62,7 +79,7 @@ $color-bg: #fcfbfa;
 
         &__secondary {
             background-color: #f0ece1;
-            color: #555;
+            color: $color-texto-secundario;
 
             &:hover {
                 background-color: #e2dcd0; 
@@ -76,13 +93,17 @@ $color-bg: #fcfbfa;
         grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
         gap: 1.5rem;
         margin-top: 1.5rem;
+
+        @media (max-width: 480px) {
+            grid-template-columns: 1fr;
+        }
     }
 
     .jewel__card {
-        background: #ffffff;
-        border-radius: 8px;
+        background: $color-superficie;
+        border-radius: $radio-md;
         border: 1px solid $color-borde;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+        box-shadow: $sombre-suave;
         overflow: hidden;
         display: flex;
         flex-direction: column;
@@ -90,14 +111,14 @@ $color-bg: #fcfbfa;
 
         &:hover {
             transform: translateY(-4px);
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            box-shadow: $sombra-media;
         }
 
         &-img {
             position: relative;
             width: 100%;
             height: 210px;
-            background: #faf9f6;
+            background: $color-fondo;
 
             .jewel__img {
                 width: 100%;
@@ -113,7 +134,7 @@ $color-bg: #fcfbfa;
                 color: $color-oro;
                 border: 1px solid rgba(212, 175, 55, 0.3);
                 padding: 0.3rem 0.7rem;
-                border-radius: 4px;
+                border-radius: $radio-sm;
                 font-size: 0.7rem;
                 font-weight: 600;
                 text-transform: uppercase;
@@ -153,10 +174,10 @@ $color-bg: #fcfbfa;
 
                 .column__stock {
                     font-size: 0.8rem;
-                    color: #777;
+                    color: $color-texto-secundario;
 
                     &.stock__low {
-                        color: #d9534f;
+                        color: $color-error;
                         font-weight: 600;
                     }
                 }
@@ -165,21 +186,29 @@ $color-bg: #fcfbfa;
 
         &-actions {
             padding: 0.85rem 1.25rem;
-            background: #faf9f6;
+            background: $color-fondo;
             border-top: 1px solid $color-borde;
             display: flex;
             gap: 0.75rem;
             justify-content: flex-end;
 
+            @media (max-width: 480px) {
+                flex-direction: column;
+            }
+
             button {
                 padding: 0.5rem 1rem;
                 font-size: 0.75rem;
+
+                @media (max-width: 480px) {
+                    width: 100%;
+                }
             }
 
             .button__danger {
-                background-color: #d9534f;
-                color: #ffffff;
-                border-radius: 4px;
+                background-color: $color-error;
+                color: $color-superficie;
+                border-radius: $radio-sm;
                 border: none;
                 font-weight: 600;
                 letter-spacing: 1px;
@@ -188,7 +217,7 @@ $color-bg: #fcfbfa;
                 transition: background 0.3s ease;
 
                 &:hover {
-                    background-color: #c9302c;
+                    background-color: #a31d1d;
                 }
             }
         }
@@ -206,15 +235,20 @@ $color-bg: #fcfbfa;
     }
 
     .modal {
-        background: #fff;
+        background: $color-superficie;
         width: 100%;
         max-width: 650px;
         max-height: 90vh;
         display: flex;
         flex-direction: column;
-        border-radius: 12px;
+        border-radius: $radio-lg;
         box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
         overflow: hidden;
+
+        @media (max-width: 480px) {
+            max-height: 95vh;
+            border-radius: $radio-md;
+        }
 
         &__header {
             padding: 1.25rem 1.5rem;
@@ -222,12 +256,12 @@ $color-bg: #fcfbfa;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: #ffffff;
+            background: $color-superficie;
 
             h3 {
                 margin: 0;
                 font-size: 1.4rem;
-                color: #2c3e50;
+                color: $color-oscuro;
             }
 
             .button__close {
@@ -235,7 +269,7 @@ $color-bg: #fcfbfa;
                 border: none;
                 font-size: 1.5rem;
                 cursor: pointer;
-                color: #718096;
+                color: $color-texto-suave;
             }
         }
 
@@ -243,34 +277,30 @@ $color-bg: #fcfbfa;
             padding: 1.5rem;
             overflow-y: auto;
             flex: 1;
-        }
 
-        &__footer {
-            padding: 1rem 1.5rem;
-            border-top: 1px solid #eaeaea;
-            display: flex;
-            justify-content: flex-end;
-            gap: 1rem;
-            background: #f8fafc;
+            @media (max-width: 480px) {
+                padding: 1rem;
+            }
         }
 
         .form__group {
             display: flex;
             flex-direction: column;
             gap: 0.4rem;
+            margin-bottom: 1rem;
 
             label {
                 font-size: 0.8rem;
                 font-weight: 600;
                 text-transform: uppercase;
                 letter-spacing: 1px;
-                color: #555;
+                color: $color-texto-secundario;
             }
 
             input, select, textarea {
                 padding: 0.65rem 0.8rem;
                 border: 1px solid $color-borde;
-                border-radius: 4px;
+                border-radius: $radio-sm;
                 font-size: 0.95rem;
 
                 &:focus {
@@ -284,10 +314,14 @@ $color-bg: #fcfbfa;
             display: grid;
             grid-template-columns: 1.2fr 1fr 1fr;
             gap: 0.8rem;
+
+            @media (max-width: 768px) {
+                grid-template-columns: 1fr;
+            }
         }
 
         .error__text {
-            color: #d9534f;
+            color: $color-error;
             font-size: 0.75rem;
         }
 
@@ -295,16 +329,16 @@ $color-bg: #fcfbfa;
             display: flex;
             align-items: center;
             gap: 1rem;
-            background: #faf9f6;
+            background: $color-fondo;
             padding: 0.8rem;
-            border-radius: 4px;
+            border-radius: $radio-sm;
             border: 1px solid $color-borde;
 
             img {
                 width: 44px;
                 height: 44px;
                 object-fit: cover;
-                border-radius: 4px;
+                border-radius: $radio-sm;
             }
         }
 
@@ -315,7 +349,15 @@ $color-bg: #fcfbfa;
             margin-top: 0;
             padding-top: 1rem 1.5rem;
             border-top: 1px solid $color-borde;
-            background: #ffffff;
+            background: $color-superficie;
+
+            @media (max-width: 768px) {
+                flex-direction: column;
+
+                button {
+                    width: 100%;
+                }
+            }
         }
     }
 }

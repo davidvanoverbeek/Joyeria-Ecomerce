@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '@app/core/services/auth.service';
@@ -17,6 +17,16 @@ export class HeaderComponent {
   public cartService = inject(CartService);
   private router = inject(Router);
   public translationService = inject(TranslationService)
+
+  isMobileMenuOpen = signal(false);
+
+  toggleMenu(): void {
+    this.isMobileMenuOpen.update(open => !open);
+  }
+
+  closeMenu(): void {
+    this.isMobileMenuOpen.set(false);
+  }
 
   switchLanguage(): void {
     this.translationService.toggleLanguage();

@@ -14,7 +14,11 @@ export class TranslationService {
             'nav.collections': 'Colecciones',
             'nav.adminJewels': 'Gestionar Joyas',
             'nav.adminUsers': 'Gestionar Usuarios',
-            
+            'nav.logIn': 'Entrar',
+            'nav.register': 'Registrarse',
+            'nav.greeting': 'Hola',
+            'nav.logOut': 'Cerrar Sesión',
+
             // Admin Users
             'admin.usersTitle': 'Gestion de Usuarios',
             'admin.usersSubtitle': 'Panel de Control',
@@ -130,6 +134,10 @@ export class TranslationService {
             'nav.collections': 'Collections',
             'nav.adminJewels': 'Manage Jewels',
             'nav.adminUsers': 'Manage Users',
+            'nav.logIn': 'Sign In',
+            'nav.register': 'Sign Up',
+            'nav.greeting': 'Hello',
+            'nav.logOut': 'Log Out',
             
             // Admin Users
             'admin.usersTitle': 'Users Management',
