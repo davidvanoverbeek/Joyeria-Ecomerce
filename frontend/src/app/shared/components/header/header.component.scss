@@ -48,10 +48,6 @@
     gap: 2rem;
 
     @media (max-width: 768px) {
-      gap: 1rem;
-    }
-
-    @media (max-width: 480px) {
       display: none;
     }
   }
@@ -62,7 +58,14 @@
     gap: 1.5rem;
 
     @media (max-width: 768px) {
-      display: none;
+      gap: 1rem;
+      
+      .user__greeting,
+      .button__logout,
+      .nav__link,
+      .button__signup {
+        display: none;
+      }
     }
   }
 }
@@ -187,7 +190,91 @@
   }
 }
 
-.mobile__divide {
+.hamburger__button {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 24px;
+  height: 18px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 1001;
+
+  @media (max-width: 768px) {
+    display: flex;
+  }
+
+  span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: $color-oscuro;
+    border-radius: 2px;
+    transition: all 0.3s ease-in-out;
+  }
+
+  &.is-active {
+    
+    span:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+      background-color: $color-oro;
+    }
+
+    span:nth-child(2) {
+      opacity: 0;
+    }
+
+    span:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+      background-color: $color-oro;
+    }
+  }
+}
+
+.mobile__menu {
+  display: none;
+  background-color: $color-superficie;
+  border-bottom: 1px solid $color-borde;
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+
+  @media (max-width: 768px) {
+    display: block;
+  }
+
+  &.is-opem {
+    max-height: 450px;
+    box-shadow: $sombre-suave;
+  }
+
+  .mobile__nav {
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem 1.5rem;
+    gap: 1rem;
+
+    a {
+      color: $color-oscuro;
+      text-decoration: none;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      font-weight: 500;
+      padding: 0.4rem 0;
+      transition: color 0.2s ease;
+    
+      &:hover,
+      &.active {
+        color: $color-oro;
+      }
+    }
+  }
+}
+
+.mobile__divider {
   height: 1px;
   background-color: $color-borde;
   margin: 0.5rem 0;
