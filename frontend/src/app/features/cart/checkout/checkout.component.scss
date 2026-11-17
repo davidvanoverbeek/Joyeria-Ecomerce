@@ -57,6 +57,21 @@
         }
     }
     
+    .checkout__section-header {
+        font-size: 1rem;
+        color: $color-oscuro;
+        font-weight: 600;
+        margin-top: 0.5rem;
+        margin-bottom: 0.2rem;
+        border-bottom: 2px solid #f3f0aa;
+        padding-bottom: 0.3rem;
+    }
+
+    .checkout__divider {
+        border: none;
+        border-top: 1px solid $color-borde;
+        margin: 1.5rem 0;
+    }
 
     .card__preview {
         background: linear-gradient(135deg, $color-oscuro 0%, #3a3530 100%);
@@ -140,26 +155,26 @@
             font-size: 0.75rem;
             color: $color-error;
             margin-top: 0.2rem;
+        }
 
-            .error__banner {
-                background-color: #fdf2f2;
-                color: $color-error;
-                padding: 0.75rem;
-                border-radius: $radio-sm;
-                font-size: 0.85rem;
-                text-align: center;
-                border: 1px solid rgba(212, 83, 79, 0.2);
-            }
+        .error__banner {
+            background-color: #fdf2f2;
+            color: $color-error;
+            padding: 0.75rem;
+            border-radius: $radio-sm;
+            font-size: 0.85rem;
+            text-align: center;
+            border: 1px solid rgba(212, 83, 79, 0.2);
+        }
 
-            .success__banner {
-                background-color: #f0f8f0;
-                color: $color-exito;
-                padding: 0.75rem;
-                border-radius: $radio-sm;
-                font-size: 0.85rem;
-                text-align: center;
-                border: 1px solid rgba(46, 125, 50, 0.2);
-            }
+        .success__banner {
+            background-color: #f0f8f0;
+            color: $color-exito;
+            padding: 0.75rem;
+            border-radius: $radio-sm;
+            font-size: 0.85rem;
+            text-align: center;
+            border: 1px solid rgba(46, 125, 50, 0.2);
         }
 
         .button__submit {

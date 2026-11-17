@@ -10,16 +10,60 @@
     </div>
 
     <div class="checkout__card-mock">
-        <div class="card__preview">
-            <div class="card__chip"></div>
-            <div class="card__number">{{ checkoutForm.get('cardNumber')?.value || '•••• •••• •••• ••••' }}</div>
-            <div class="card__footer">
-                <span>{{ checkoutForm.get('cardHolder')?.value || translationService.translate('checkout.holderPlaceholder') }}</span>
-                <span>{{ checkoutForm.get('expiry')?.value || 'MM/AA' }}</span>
-            </div>
-        </div>
-
         <form [formGroup]="checkoutForm" (ngSubmit)="onSubmit()" class="checkout__form">
+            <h3 class="checkout__section-heading">{{ translationService.translate('checkout.shippingSection') || 'Direccion de envio' }}</h3>
+
+            <div class="form__group">
+                <label for="address">{{ translationService.translate('checkout.addressLabel') }}</label>
+                <input
+                    id="address"
+                    type="text"
+                    formControlName="address"
+                    [placeholder]="translationService.translate('checkout.addressPlaceholder')"
+                    required />
+
+                @if (checkoutForm.controls['address'].touched && checkoutForm.controls['address'].errors?.['required']) {
+                    <span class="error__text">{{ translationService.translate('checkout.addressRequired') ||'La direccion es obligatoria.' }}</span>
+                }
+            </div>
+
+            <div class="form__group">
+                <label for="city">{{ translationService.translate('checkout.cityLabel') }}</label>
+                <input
+                    id="city"
+                    type="text"
+                    formControlName="city"
+                    [placeholder]="translationService.translate('checkout.cityPlaceholder')"
+                    required />
+
+                @if (checkoutForm.controls['city'].touched && checkoutForm.controls['city'].errors?.['required']) {
+                    <span class="error__text">{{ translationService.translate('checkout.cityRequired') ||'La ciudad es obligatoria.' }}</span>
+                }
+            </div>
+
+            <div class="form__group">
+                <label for="postalCode">{{ translationService.translate('checkout.postalCodeLabel') }}</label>
+                <input
+                    id="postalCode"
+                    type="text"
+                    formControlName="postalCode"
+                    [placeholder]="translationService.translate('checkout.postalCodePlaceholder')"
+                    maxlength="5"
+                    required />
+
+                @if (checkoutForm.controls['postalCode'].touched && checkoutForm.controls['postalCode'].errors?.['required']) {
+                    <span class="error__text">{{ translationService.translate('checkout.postalCodeRequired') ||'El codigo postal es obligatoria.' }}</span>
+                }
+
+                @if (checkoutForm.controls['postalCode'].touched && checkoutForm.controls['postalCode'].errors?.['pattern']) {
+                    <span class="error__text">{{ translationService.translate('checkout.postalCodeInvalid') ||'Codigo postal invalido (5 digitos).' }}</span>
+                }
+            </div>
+
+            <hr class="checkout__divider" />
+
+            <h3 class="checkout__section-heading">{{ translationService.translate('checkout.paymentSection') || 'Metodo de Pago' }}</h3>
+
             <div class="form__group">
                 <label for="cardNumber">{{ translationService.translate('checkout.cardNumberLabel') }}</label>
                 <input
@@ -61,7 +105,9 @@
                         id="expiry"
                         type="text" 
                         formControlName="expiry"
+                        (input)="formatExpiry($event)"
                         [placeholder]="translationService.translate('checkout.expiryPlaceholder')" 
+                        maxlength="5"
                         required />
 
                     @if (checkoutForm.controls['expiry'].touched && checkoutForm.controls['expiry'].errors?.['required']) {
@@ -79,7 +125,7 @@
                         id="cvv"
                         type="password" 
                         formControlName="cvv" 
-                        maxlength="4"
+                        maxlength="3"
                         [placeholder]="translationService.translate('checkout.cvvPlaceholder')"
                         required />
                     
@@ -92,6 +138,17 @@
                     }
                 </div>
             </div>
+
+        <div class="card__preview">
+            <div class="card__chip"></div>
+            <div class="card__number">{{ checkoutForm.get('cardNumber')?.value || '•••• •••• •••• ••••' }}</div>
+            <div class="card__footer">
+                <span>{{ checkoutForm.get('cardHolder')?.value || translationService.translate('checkout.holderPlaceholder') }}</span>
+                <span>{{ checkoutForm.get('expiry')?.value || 'MM/AA' }}</span>
+            </div>
+        </div>
+
+        
 
             @if (errorMessage) {
                 <div class="error__banner">{{ errorMessage }}</div>

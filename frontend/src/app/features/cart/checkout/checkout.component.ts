@@ -36,10 +36,14 @@ export class CheckoutComponent {
 
     ngOnInit(): void {
         this.checkoutForm = this.fb.group({
-            carNumber: ['', [Validators.required, Validators.minLength(19)]],
+            cardNumber: ['', [Validators.required, Validators.minLength(19)]],
             cardHolder: ['', [Validators.required, Validators.minLength(3)]],
             expiry: ['', [Validators.required, Validators.pattern(/^(0[1-9]|1[0-2])\/?([0-9]{2})$/)]],
-            cvv: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(4)]]
+            cvv: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(4)]],
+
+            address: ['', [Validators.required, Validators.minLength(5)]],
+            city: ['', [Validators.required, Validators.minLength(2)]],
+            postalCode: ['', [Validators.required, Validators.pattern(/^[0-9]{5}$/)]]
         });
     }
 
@@ -72,6 +76,46 @@ export class CheckoutComponent {
         let digitCount = 0;
         for (let i = 0; i < formatted.length; i++ ) {
             if (formatted[i] !== ' ') {
+                digitCount++;
+            }
+            if (digitCount <= digitsBeforeCursor) {
+                newCursorPosition = i + 1;
+            } else {
+                break;
+            }
+        }
+
+        input.setSelectionRange(newCursorPosition, newCursorPosition);
+    }
+
+    formatExpiry(event: any): void {
+        const input = event.target;
+        const selectionStart = input.selectionStart;
+        const originalValue = input.value;
+
+        let cleanNumbers = originalValue.replace(/\D/g, '');
+
+        if (cleanNumbers.length > 4) {
+            cleanNumbers = cleanNumbers.substring(0, 4);
+        }
+
+        let formatted = '';
+        for (let i = 0; i < cleanNumbers.length; i++) {
+            if (i === 2) {
+                formatted += '/';
+            }
+            formatted += cleanNumbers[i];
+        }
+
+        this.checkoutForm.get('expiry')?.setValue(formatted, { emitEvent: false });
+
+        const digitsBeforeCursor = originalValue.substring(0, selectionStart).replace(/\D/g, '');
+        input.value = formatted;
+
+        let newCursorPosition = 0;
+        let digitCount = 0;
+        for (let i = 0; i < formatted.length; i++) {
+            if (formatted[i] !== '/') {
                 digitCount++;
             }
             if (digitCount <= digitsBeforeCursor) {
