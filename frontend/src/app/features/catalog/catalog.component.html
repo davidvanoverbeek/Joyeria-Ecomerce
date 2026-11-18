@@ -94,7 +94,7 @@
         {{ translationService.translate('pagination.page') }} {{ currentPage() }} de {{ totalPages() }}
       </span>
       <button (click)="changePage(currentPage() + 1)" [disabled]="currentPage() === totalPages()">
-        {{ translationService.translate('pagintaion.next') }}
+        {{ translationService.translate('pagination.next') }}
       </button>
     </div>
   }

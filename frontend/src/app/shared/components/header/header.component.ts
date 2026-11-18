@@ -16,7 +16,7 @@ export class HeaderComponent {
   public authService = inject(AuthService);
   public cartService = inject(CartService);
   private router = inject(Router);
-  public translationService = inject(TranslationService)
+  public translationService = inject(TranslationService);
 
   isMobileMenuOpen = signal(false);
 
