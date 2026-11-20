@@ -2,13 +2,23 @@ import { Injectable, inject, signal, computed, effect } from "@angular/core";
 import { AuthService } from "./auth.service";
 import { Product } from "../models/product.model";
 import { CartItem } from "../models/cart-item.model";
+import { HttpClient } from "@angular/common/http";
+
+interface CartApiResponse {
+    items: CartItem[];
+}
 
 @Injectable({
     providedIn: 'root'
 })
 export class CartService {
+    private http = inject(HttpClient);
     private authService = inject(AuthService);
+
+    private readonly apiUrl = 'http://localhost:3000/api/cart';
     private cartItemsSignal = signal<CartItem[]>([]);
+    private lastLoadedUserKey: string | null = null;
+
     public cartItems = this.cartItemsSignal.asReadonly();
 
     public totalItems = computed (() =>
@@ -27,32 +37,32 @@ export class CartService {
         // Carga o limpiar el carrito automaticamente segun el usuario activo
         effect(() => {
             const user = this.authService.currentUser();
-            const userKey = user?.id || (user as any)?.id || user?.email;
+            const userKey = user?.id != null ? String(user.id) : (user as any)?._id ? String((user as any)?.id) : null;
 
-            if (userKey) {
-                const savedCart = localStorage.getItem(`dayla_cart_${userKey}`);
-                if (savedCart) {
-                    try {
-                        this.cartItemsSignal.set(JSON.parse(savedCart));
-                    } catch (error) {
-                        this.cartItemsSignal.set([]);
-                    }
-                } else {
-                    this.cartItemsSignal.set([]);
-                }
-            } else {
-                this.cartItemsSignal.set([]); // Se vacia el carrito al cerrar sesion
+            if (!userKey) {
+                this.lastLoadedUserKey = null;
+                this.cartItemsSignal.set([]);
+                return;
+            }
+
+            if (userKey !== this.lastLoadedUserKey) {
+                this.lastLoadedUserKey = userKey;
+                this.loadCartFromBackend();
             }
         });
+    }
 
-        // Guarda los cambiosautomaticamente en la clave personal del usuario
-        effect(() => {
-            const user = this.authService.currentUser();
-            const userKey = user?.id || (user as any)?.id || user?.email;
-            const currentItems = this.cartItemsSignal();
+    private getProductId(product: Product): string {
+        return String(product.id ?? (product as any)._id ?? '');
+    }
 
-            if (userKey) {
-                localStorage.setItem(`dayla_cart_${userKey}`, JSON.stringify(currentItems));
+    public loadCartFromBackend(): void {
+        this.http.get<CartApiResponse>(this.apiUrl).subscribe({
+            next: (res) => {
+                this.cartItemsSignal.set(Array.isArray(res.items) ? res.items : []);
+            },
+            error: (err) => {
+                console.error('Error cargando el carrito desde el servidor:', err);
             }
         });
     }
@@ -65,90 +75,77 @@ export class CartService {
             return;
         }
 
-        const productId = product.id || (product as any)._id;
+        const qty = Number(quantity) || 1;
+        const productId = this.getProductId(product);
 
-        this,this.cartItemsSignal.update(items => {
-            const existing = items.findIndex(
-                i => (i.product.id || (i.product as any)._id) == productId
-            );
-
-            if (existing > -1) {
-                const updated = [...items];
-                updated[existing] = {
-                    ...updated[existing],
-                    quantity: updated[existing].quantity * quantity
-                };
-                return updated;
-            }
-            return [...items, { product, quantity }];
-        });
-    }
-
-    decrementQuantity(productId: string): void {
-        this.cartItemsSignal.update(items => {
-            const existing = items.findIndex(
-                i => (i.product.id || (i.product as any)._id) === productId
-            );
-
-            if (existing === -1) return items;
-
-            const currentItem = items[existing];
-            if (currentItem.quantity <= 1) {
-                return items.filter((_, idx) => idx !== existing);
-            }
-
-            const updated = [...items];
-            updated[existing] = {
-                ...currentItem,
-                quantity: currentItem.quantity - 1
-            };
-            return updated;
-        });
-    }
-
-    removeFromCart(productId: string): void {
-        this.cartItemsSignal.update(items => 
-            items.filter(i => (i.product.id || (i.product as any)._id ) !== productId)
-        );
+        this.http
+            .post<CartApiResponse>(`${this.apiUrl}/items`, {
+                productId,
+                product,
+                name: product.name,
+                price: product.price,
+                imageUrl: (product as any).imageUrl ?? (product as any).image ?? '',
+                quantity: qty
+            })
+            .subscribe({
+                next: (res) => this.cartItemsSignal.set(res.items),
+                error: (err) => console.error('Error al añadir añ carrito:', err)
+            });
     }
 
     incrementQuantity(productId: string): void {
-        this.cartItemsSignal.update(items => {
-            const existing = items.findIndex(
-                i => (i.product.id || (i.product as any)._id === productId)
-            )
+        const target = this.cartItemsSignal().find(
+            (i) => this.getProductId(i.product) === String(productId)
+        );
+        if (!target) return;
 
-            if (existing === -1) return items;
-            
-            const currentItem = items[existing];
-            const updated = [...items];
-            updated[existing] = {
-                ...currentItem,
-                quantity: currentItem.quantity + 1
-            };
-            return updated;
-        });
+        this.updateQuantity(productId, target.quantity + 1);
+    }
+
+    decrementQuantity(productId: string): void {
+        const target = this.cartItemsSignal().find(
+            (i) => this.getProductId(i.product) === String(productId)
+        );
+        if (!target) return;
+
+        this.updateQuantity(productId, target.quantity - 1);
     }
 
     updateQuantity(itemId: string, quantity: number): void {
+        const cleanId = String(itemId);
+
         if (quantity <= 0) {
-            this.removeFromCart(itemId);
-            return;
+            this.removeFromCart(cleanId);
+            return
         }
-        this.cartItemsSignal.update(items =>
-            items.map(item => {
-                const currentId = item.product.id || (item.product as any)._id;
-                return currentId === itemId ? { ...item, quantity } : item;
-            })
-        );
+
+        this.http
+            .patch<CartApiResponse>(`${this.apiUrl}/items/${cleanId}`, { quantity })
+            .subscribe({
+                next: (res) => this.cartItemsSignal.set(res.items),
+                error: (err) => console.error('Error al actualizar cantidad:', err)
+            });
+    }
+
+    removeFromCart(productId: string): void {
+        const cleanId = String(productId);
+
+        this.http
+            .delete<CartApiResponse>(`${this.apiUrl}/items/${cleanId}`)
+            .subscribe({
+                next: (res) => this.cartItemsSignal.set(res.items),
+                error: (err) => console.error('Error al eliminar producto del carrito:', err)
+            });
+    }
+
+    markCartAsCleared(): void {
+        this.cartItemsSignal.set([]);
     }
 
     clearCart(): void {
-        const user = this.authService.currentUser();
-        const userKey = user?.id || (user as any)?._id ||user?.email;
-        this.cartItemsSignal.set([]);
-        if (userKey) {
-            localStorage.removeItem(`dayla_cart-${userKey}`);
-        }
+        this.http.delete<CartApiResponse>(this.apiUrl).subscribe({
+            next: (res) => this.cartItemsSignal.set(res.items ?? []),
+            error: (err) => console.error('Error al vaciar el carrito:', err)
+        });
     }
 }

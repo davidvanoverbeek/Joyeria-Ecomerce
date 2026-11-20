@@ -42,7 +42,7 @@ const verifyAdmin = (req, res, next) => {
     if (role !== 'ADMIN') {
       return res
         .status(403)
-        .json({ message: "Acceso dnegado: Se requieren privilegios de Administrador." });
+        .json({ message: "Acceso denegado: Se requieren privilegios de Administrador." });
     }
     next();
   });

@@ -11,6 +11,7 @@ const swaggerSpec = require("./swagger");
 const apiRoutes = require("./routes/api");
 const authRoutes = require("./routes/auth");
 const locationRoutes = require("./routes/location");
+const cartRoutes = require("./routes/cart")
 const { create } = require("domain");
 
 const app = express();
@@ -65,6 +66,7 @@ async function ensureMainExists() {
 // API Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/location", locationRoutes);
+app.use("/api/cart", cartRoutes);
 app.use("/api", apiRoutes);
 
 // Swagger JSON

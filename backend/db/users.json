@@ -21,8 +21,20 @@
       "countryId": "01",
       "communityId": "01",
       "provinceId": "14",
-      "role": "USER",
+      "role": "ADMIN",
       "createdAt": "2026-11-12T14:32:27.263Z"
+    },
+    {
+      "id": "e7e40619-d9bc-4d74-8204-727c3d4f5052",
+      "name": "David",
+      "surname": "van Overbeek",
+      "email": "david@dayla.com",
+      "password": "$2b$10$PeAZnJ8jaZN8AeJr3vM2xu4AKEFZDvu4SV11jiPKty17fqItrzc6y",
+      "countryId": "01",
+      "communityId": "01",
+      "provinceId": "11",
+      "role": "USER",
+      "createdAt": "2026-11-19T09:16:52.653Z"
     }
   ]
 }

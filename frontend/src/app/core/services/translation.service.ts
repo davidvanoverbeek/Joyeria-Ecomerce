@@ -110,7 +110,7 @@ export class TranslationService {
             'signup.selectCommunity': 'Selecciona tu comunidad autónoma',
             'signup.communityRequired': 'La comunidad autónoma es obligatoria.',
             'signup.province': 'Provincia',
-            'signip.selectCommunityFirst': 'Selecciona primero una comunidad autónoma',
+            'signup.selectCommunityFirst': 'Selecciona primero una comunidad autónoma',
             'signup.selectProvince': 'Selecciona tu provincia',
             'signup.provinceRequired': 'La provincia es obligatoria.',
             'signup.submitBtn': 'Registrate',

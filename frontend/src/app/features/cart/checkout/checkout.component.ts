@@ -1,10 +1,19 @@
 import { Component, signal, inject, computed, OnInit } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from "@angular/forms";
-import { HttpClient } from "@angular/common/http";
+import { HttpClient, HttpHeaders } from "@angular/common/http";
 import { Router } from "@angular/router";
 import { TranslationService } from "@app/core/services/translation.service";
 import { CartService } from "@app/core/services/cart.service";
+
+interface PayResponse {
+    success?: boolean,
+    succes?: boolean,
+    message?: string,
+    orderId: string,
+    receiptUrl?: string,
+    reciptUrl: string
+}
 
 @Component({
     selector: 'app-checkout',
@@ -42,11 +51,10 @@ export class CheckoutComponent {
 
     formatCardNumber(event: any): void {
         const input = event.target;
-        let selectionStart = input.selectionStart;
-        let originalValue = input.value;
+        const selectionStart = input.selectionStart;
+        const originalValue = input.value;
 
         let cleanNumbers = originalValue.replace(/\D/g, '');
-
         if (cleanNumbers.length > 16) {
             cleanNumbers = cleanNumbers.substring(0, 16);
         }
@@ -102,7 +110,7 @@ export class CheckoutComponent {
 
         this.checkoutForm.get('expiry')?.setValue(formatted, { emitEvent: false });
 
-        const digitsBeforeCursor = originalValue.substring(0, selectionStart).replace(/\D/g, '');
+        const digitsBeforeCursor = originalValue.substring(0, selectionStart).replace(/\D/g, '').length;
         input.value = formatted;
 
         let newCursorPosition = 0;
@@ -124,26 +132,52 @@ export class CheckoutComponent {
     onSubmit(): void {
         if (this.checkoutForm.invalid) {
             this.checkoutForm.markAllAsTouched();
-            this.errorMessage = this.translationService.translate('checkout.errorForm') || 'Por favor. completa correctamente todos los campos.';
+            this.errorMessage = 
+                this.translationService.translate('checkout.errorForm') || 
+                'Por favor. completa correctamente todos los campos.';
+            return;
+        }
+
+        if (this.cartService.cartItems().length === 0) {
+            this.errorMessage = 'Tu carrito está vacío.'
             return;
         }
 
         this.isProcessing = true;
         this.errorMessage = '';
+        this.successMessage = '';
 
+        const formValue = this.checkoutForm.getRawValue();
         const payload = {
-            ...this.checkoutForm.value,
+            ...formValue,
+            shippingAddress: {
+                address: formValue.address,
+                city: formValue.city,
+                postalCode: formValue.postalCode
+            },
             items: this.cartService.cartItems(),
             totalAmount: this.totalAmount() 
         };
 
-        this.http.post('http://localhost:3000/api/checkout/pay', payload)
+        const token =
+            localStorage.getItem('dayla_token') ||
+            localStorage.getItem('token') ||
+            localStorage.getItem('auth_token');
+
+        const headers = token
+            ? new HttpHeaders({ Authotization: `Bearer ${token}` })
+            : undefined;
+
+        this.http
+            .post<PayResponse>('http://localhost:3000/api/checkout/pay', payload, { headers })
             .subscribe({
                 next: (response: any) => {
                     this.isProcessing = false;
                     this.successMessage = `¡Pago exitoso! ID de pedido: ${response.orderId}`;
 
-                    if (this.cartService.clearCart) {
+                    if (typeof(this.cartService as any).markCartAsCleared === 'function') {
+                        (this.cartService as any).markCartAsCleared();
+                    } else if (typeof this.cartService.clearCart === 'function') {
                         this.cartService.clearCart();
                     }
 

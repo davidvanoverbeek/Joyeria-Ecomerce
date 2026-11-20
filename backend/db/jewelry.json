@@ -143,6 +143,17 @@
       "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAP6Z8hZRPv0aUqJR2fB4tW4okJcD0vFnslMBGKebXjw&s=10",
       "stock": 6,
       "category": "Pendientes"
+    },
+    {
+      "id": "9cc1221c-9968-4351-9f45-a1e6af4a8d7c",
+      "name": "Anillo Aura Diamantes y Rubi",
+      "description": "Exclusiva pieza artesanal de oro blanco de 18K coronada por un rubi biramo central de talla ovalada y halo de diamantes.",
+      "price": 1000,
+      "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsyflPXjZf-6soD52aMsKy_eQWW9LDZl9zmYsL-yTjeiVfemjPyWifxCxh&s=10",
+      "stock": 5,
+      "category": "Anillos",
+      "createdAt": "2026-11-19T09:14:24.866Z",
+      "updatedAt": "2026-11-19T09:14:39.269Z"
     }
   ]
 }

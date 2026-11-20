@@ -1,0 +1,162 @@
+const { getUserCart, saveUserCart, mutateUserCart } = require('../storage/cart.storage');
+const { auth } = require('../middleware/auth');
+const express = require('express');
+const router = express.Router();
+
+const getAuthUserId = (req) => String(req.user.id);
+
+const getItemProductId = (item) =>
+    String(item?.productId ?? item?.product?.id ?? item?.product?._id ?? '');
+
+const buildProductPayload = ({ productId, product, name, price, imageUrl }) => {
+    const resolvedId = String(product == product?.id ?? product?._id ?? '');
+    const resolvedImage =
+        imageUrl ?? product?.imageUrl ?? product?.image ?? '';
+    
+    if (product && typeof product === 'object') {
+        return {
+            ...product,
+            id: product.id ?? resolvedId,
+            name: name ?? product.name,
+            price: price !== undefined ? Number(price) : Number(product.price ?? 0),
+            imageUrl: resolvedImage
+        };
+    }
+
+    return {
+        id: resolvedId,
+        name,
+        price: Number(price ?? 0),
+        imageUrl: resolvedImage
+    };
+};
+
+router.get('/', auth, async (req, res, next) => {
+    try {
+        const items = await getUserCart(getAuthUserId(req));
+        res.json({ items });
+    } catch (error) {
+        next(error);
+    }
+});
+
+router.put('/', auth, async (req, res, next) => {
+    try {
+        const { items } = req.body;
+        if (!Array.isArray(items)) {
+            return res.status(400).json({ message: 'items debe ser un array' });
+        }
+
+        const normalizedItems = items.map((item) => {
+            const prod = buildProductPayload({
+                productId: item.productId,
+                product: item.product,
+                name: item.name,
+                price: item.price,
+                imageUrl: item.imageUrl
+            });
+            return {
+                productId: String(prod.id),
+                product: prod,
+                quantity: Math.max(1, Number(item.quantity) || 1)
+            };
+        })
+        
+        const saved = await savedUserCart(getAuthUserId(req), items);
+        res.json({ items: saved });
+    } catch (error) {
+        next(error);
+    }
+});
+
+router.post('/items', auth, async (req, res, next) => {
+    try {
+        const { productId, name, price, imageUrl, quantity = 1 } = req.body;
+        const qtyToAdd = Number(quantity) || 1;
+        const builtProduct = buildProductPayload({
+            productId,
+            product,
+            name,
+            price,
+            imageUrl
+        })
+        const targedId = String(builtProduct);
+
+        if (!targedId) {
+            return res.status(400).json({ message: 'productId o product.id es obligatorio' });
+        }
+
+        const updatedItems = await mutateUserCart(getAuthUserId(req), (items) => {
+            const nextItems = [...items];
+            const existingIndex = nextItems.findIndex(
+                (item) => getItemProductId(item) === targedId
+            );
+
+            if (existingIndex >= 0) {
+                const current = nextItems[existingIndex];
+                nextItems[existingIndex] = {
+                    productId: targedId,
+                    product: current.product ?? builtProduct,
+                    quantity: (Number(current.quantity) || 0) + qtyToAdd
+                };
+            } else {
+                nextItems.push({
+                    productId: targedId,
+                    product: builtProduct,
+                    quantity: qtyToAdd
+                });
+            }
+
+            return nextItems;
+        });
+
+        res.status(201).json({ items: updatedItems });
+    } catch (error) {
+        next(error);
+    }
+});
+
+router.patch('/items/:productId', auth, async (req, res, next) => {
+    try {
+        const targedId = String(req.params.productId);
+        const nextQty = Number(req.body.quantity);
+        
+        const updatedItems = await mutateUserCart(getAuthUserId(req), (items) => {
+            if (Number.isNaN(nextQty) || nextQty <= 0) {
+                return items.filter((item) => getItemProductId(item) !== targedId);
+            }
+
+            return items.map((item) =>
+                getItemProductId(item) === targedId ? { ...i, quantity: nextQty } : item
+            );
+        });
+        res.json({ items: updatedItems });
+    } catch (error) {
+        next(error);
+    }
+});
+
+router.delete('/items/:productId', auth, async (req, res, next) => {
+    try {
+        const targedId = String(req.params.productId);
+        
+        const updatedItems = await mutateUserCart(getAuthUserId(req), (items) =>
+            items.filter((item) => getItemProductId(item) !== targedId)
+        );
+
+        res.json({ items: updatedItems });
+    } catch (error) {
+        next(error);
+    }
+});
+
+router.delete('/', auth, async (req, res, next) => {
+    try {
+        const updatedItems = await mutateUserCart(getAuthUserId(req), () => []);
+        res.json({ items: updatedItems });
+    } catch (error) {
+        next(error);
+    }
+});
+
+module.exports = router;
