@@ -3,20 +3,36 @@ const { auth } = require('../middleware/auth');
 const express = require('express');
 const router = express.Router();
 
-const getAuthUserId = (req) => String(req.user.id);
+const getAuthUserKey= (req) => {
+    const rawName =
+    req.user?.username ??
+    req.user?.name ??
+    req.user?.surname ??
+    req.user?.email ??
+    req.user?.id;
+    
+    return String(rawName ?? 'guest').trim().toLowerCase();
+};
 
 const getItemProductId = (item) =>
-    String(item?.productId ?? item?.product?.id ?? item?.product?._id ?? '');
+    String(
+        item?.productId ?? 
+        item?.id ?? 
+        item?.product?.id ??
+        item?.product?._id ??
+        item?._id ??
+        ''
+    ).trim();
 
 const buildProductPayload = ({ productId, product, name, price, imageUrl }) => {
-    const resolvedId = String(product == product?.id ?? product?._id ?? '');
+    const resolvedId = String(product?.id ?? product?._id ?? '').trim();
     const resolvedImage =
         imageUrl ?? product?.imageUrl ?? product?.image ?? '';
     
     if (product && typeof product === 'object') {
         return {
             ...product,
-            id: product.id ?? resolvedId,
+            id: resolvedId,
             name: name ?? product.name,
             price: price !== undefined ? Number(price) : Number(product.price ?? 0),
             imageUrl: resolvedImage
@@ -33,7 +49,7 @@ const buildProductPayload = ({ productId, product, name, price, imageUrl }) => {
 
 router.get('/', auth, async (req, res, next) => {
     try {
-        const items = await getUserCart(getAuthUserId(req));
+        const items = await getUserCart(getAuthUserKey(req));
         res.json({ items });
     } catch (error) {
         next(error);
@@ -62,7 +78,7 @@ router.put('/', auth, async (req, res, next) => {
             };
         })
         
-        const saved = await savedUserCart(getAuthUserId(req), items);
+        const saved = await savedUserCart(getAuthUserKey(req), items);
         res.json({ items: saved });
     } catch (error) {
         next(error);
@@ -71,7 +87,7 @@ router.put('/', auth, async (req, res, next) => {
 
 router.post('/items', auth, async (req, res, next) => {
     try {
-        const { productId, name, price, imageUrl, quantity = 1 } = req.body;
+        const { productId, product, name, price, imageUrl, quantity = 1 } = req.body;
         const qtyToAdd = Number(quantity) || 1;
         const builtProduct = buildProductPayload({
             productId,
@@ -86,7 +102,7 @@ router.post('/items', auth, async (req, res, next) => {
             return res.status(400).json({ message: 'productId o product.id es obligatorio' });
         }
 
-        const updatedItems = await mutateUserCart(getAuthUserId(req), (items) => {
+        const updatedItems = await mutateUserCart(getAuthUserKey(req), (items) => {
             const nextItems = [...items];
             const existingIndex = nextItems.findIndex(
                 (item) => getItemProductId(item) === targedId
@@ -121,7 +137,7 @@ router.patch('/items/:productId', auth, async (req, res, next) => {
         const targedId = String(req.params.productId);
         const nextQty = Number(req.body.quantity);
         
-        const updatedItems = await mutateUserCart(getAuthUserId(req), (items) => {
+        const updatedItems = await mutateUserCart(getAuthUserKey(req), (items) => {
             if (Number.isNaN(nextQty) || nextQty <= 0) {
                 return items.filter((item) => getItemProductId(item) !== targedId);
             }
@@ -140,7 +156,7 @@ router.delete('/items/:productId', auth, async (req, res, next) => {
     try {
         const targedId = String(req.params.productId);
         
-        const updatedItems = await mutateUserCart(getAuthUserId(req), (items) =>
+        const updatedItems = await mutateUserCart(getAuthUserKey(req), (items) =>
             items.filter((item) => getItemProductId(item) !== targedId)
         );
 
@@ -152,7 +168,7 @@ router.delete('/items/:productId', auth, async (req, res, next) => {
 
 router.delete('/', auth, async (req, res, next) => {
     try {
-        const updatedItems = await mutateUserCart(getAuthUserId(req), () => []);
+        const updatedItems = await mutateUserCart(getAuthUserKey(req), () => []);
         res.json({ items: updatedItems });
     } catch (error) {
         next(error);

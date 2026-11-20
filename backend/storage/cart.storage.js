@@ -37,26 +37,27 @@ async function writeCartDb(data) {
     await fs.writeFile(cartFilePath, JSON.stringify(data, null, 2), 'utf-8');
 }
 
-async function getUserCart(userId) {
+async function getUserCart(userKey) {
+    const key = String(userKey);
     const db = await readCartsDb();
-    return Array.isArray(db[userId]) ? db[userId] : [];
+    return Array.isArray(db[key]) ? db[key] : [];
 }
 
-async function saveUserCart(userId, items) {
-    const db = await readCartsDb();
-    db[userId] = items;
-    await writeCartDb(db);
-    return db[userId];
+async function saveUserCart(userKey, items) {
+    const key = String(userKey);
+    const normalized = Array.isArray(items) ? items : [];
+    return mutateUserCart(key, () => normalized);
 }
 
-async function mutateUserCart(userId, mutator) {
+async function mutateUserCart(userKey, mutator) {
+    const key = String(userKey);
     return enqueueOperation(async () => {
         const db = await readCartsDb();
-        const currentItems = Array.isArray(db[userId]) ? db[userId] : [];
-        const updatedItems = await mutator(currentItems);
-        db[userId] = updatedItems;
-        await writeCartDbAtomic(db);
-        return updatedItems;
+        const currentItems = Array.isArray(db[key]) ? db[key] : [];
+        const nextItems = await mutator(currentItems);
+        db[key] = Array.isArray(nextItems) ? nextItems : [];
+        await writeCartDb(db);
+        return db[key];
     });
 }
 

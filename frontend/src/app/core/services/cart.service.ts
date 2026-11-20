@@ -52,8 +52,18 @@ export class CartService {
         });
     }
 
-    private getProductId(product: Product): string {
-        return String(product.id ?? (product as any)._id ?? '');
+    private getProductId(product: Product | any): string {
+        return String(product.id ?? product._id ?? '').trim();
+    }
+
+    private getCartItemId(item: CartItem | any): string {
+        return String(
+            item?.productId ??
+            item?.product?.id ??
+            item?.product?._id ??
+            item?.id ??
+            ''
+        ).trim();
     }
 
     public loadCartFromBackend(): void {
@@ -94,21 +104,23 @@ export class CartService {
     }
 
     incrementQuantity(productId: string): void {
+        const cleanId = String(productId).trim();
         const target = this.cartItemsSignal().find(
-            (i) => this.getProductId(i.product) === String(productId)
+            (i) => this.getProductId(i) === cleanId
         );
         if (!target) return;
 
-        this.updateQuantity(productId, target.quantity + 1);
+        this.updateQuantity(cleanId, (Number(target.quantity) || 0) + 1);
     }
 
     decrementQuantity(productId: string): void {
+        const cleanId = String(productId).trim();
         const target = this.cartItemsSignal().find(
-            (i) => this.getProductId(i.product) === String(productId)
+            (i) => this.getProductId(i) === cleanId
         );
         if (!target) return;
 
-        this.updateQuantity(productId, target.quantity - 1);
+        this.updateQuantity(productId, (Number(target.quantity) || 0) - 1);
     }
 
     updateQuantity(itemId: string, quantity: number): void {
