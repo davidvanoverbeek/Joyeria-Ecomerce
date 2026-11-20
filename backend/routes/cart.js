@@ -25,7 +25,10 @@ const getItemProductId = (item) =>
     ).trim();
 
 const buildProductPayload = ({ productId, product, name, price, imageUrl }) => {
-    const resolvedId = String(product?.id ?? product?._id ?? '').trim();
+    const resolvedId = String(
+        product?.id ?? product?._id ?? ''
+    ).trim();
+
     const resolvedImage =
         imageUrl ?? product?.imageUrl ?? product?.image ?? '';
     
@@ -72,11 +75,11 @@ router.put('/', auth, async (req, res, next) => {
                 imageUrl: item.imageUrl
             });
             return {
-                productId: String(prod.id),
+                productId: prod.id,
                 product: prod,
                 quantity: Math.max(1, Number(item.quantity) || 1)
             };
-        })
+        }).filter((item) => Boolean(item.productId));
         
         const saved = await savedUserCart(getAuthUserKey(req), items);
         res.json({ items: saved });
@@ -88,7 +91,7 @@ router.put('/', auth, async (req, res, next) => {
 router.post('/items', auth, async (req, res, next) => {
     try {
         const { productId, product, name, price, imageUrl, quantity = 1 } = req.body;
-        const qtyToAdd = Number(quantity) || 1;
+        const qtyToAdd = Math.max(1, Number(quantity) || 1);
         const builtProduct = buildProductPayload({
             productId,
             product,
@@ -96,7 +99,7 @@ router.post('/items', auth, async (req, res, next) => {
             price,
             imageUrl
         })
-        const targedId = String(builtProduct);
+        const targedId = String(builtProduct.id || productId || '').trim();
 
         if (!targedId) {
             return res.status(400).json({ message: 'productId o product.id es obligatorio' });
@@ -139,7 +142,7 @@ router.post('/items', auth, async (req, res, next) => {
 
 router.patch('/items/:productId', auth, async (req, res, next) => {
     try {
-        const targedId = String(req.params.productId);
+        const targedId = String(req.params.productId).trim();
         const nextQty = Number(req.body.quantity);
         
         const updatedItems = await mutateUserCart(getAuthUserKey(req), (items) => {
@@ -148,7 +151,7 @@ router.patch('/items/:productId', auth, async (req, res, next) => {
             }
 
             return items.map((item) =>
-                getItemProductId(item) === targedId ? { ...i, quantity: nextQty } : item
+                getItemProductId(item) === targedId ? { ...item, quantity: nextQty } : item
             );
         });
         res.json({ items: updatedItems });
@@ -159,7 +162,7 @@ router.patch('/items/:productId', auth, async (req, res, next) => {
 
 router.delete('/items/:productId', auth, async (req, res, next) => {
     try {
-        const targedId = String(req.params.productId);
+        const targedId = String(req.params.productId).trim();
         
         const updatedItems = await mutateUserCart(getAuthUserKey(req), (items) =>
             items.filter((item) => getItemProductId(item) !== targedId)

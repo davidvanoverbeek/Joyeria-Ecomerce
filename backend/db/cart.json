@@ -1,9 +1,9 @@
 {
   "cornelis": [
     {
-      "productId": "[object Object]",
+      "productId": "9",
       "product": {
-        "id": "[object Object]",
+        "id": "9",
         "name": "Pulsera Tennis Classic",
         "description": "La clasica pulsera tennis flexible de oro blanco, una pieza indispensable que aporta un brillo continuo alrededor de la muñeca.",
         "price": 2890,
@@ -11,7 +11,7 @@
         "stock": 3,
         "category": "Pulseras"
       },
-      "quantity": 2
+      "quantity": 1
     }
   ]
 }

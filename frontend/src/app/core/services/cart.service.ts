@@ -106,9 +106,13 @@ export class CartService {
     incrementQuantity(productId: string): void {
         const cleanId = String(productId).trim();
         const target = this.cartItemsSignal().find(
-            (i) => this.getProductId(i) === cleanId
+            (i) => this.getCartItemId(i) === cleanId
         );
-        if (!target) return;
+
+        if (!target) {
+            console.warn('No se encontro el item para incrementar:', cleanId, this.cartItemsSignal());
+            return;
+        };
 
         this.updateQuantity(cleanId, (Number(target.quantity) || 0) + 1);
     }
@@ -116,9 +120,13 @@ export class CartService {
     decrementQuantity(productId: string): void {
         const cleanId = String(productId).trim();
         const target = this.cartItemsSignal().find(
-            (i) => this.getProductId(i) === cleanId
+            (i) => this.getCartItemId(i) === cleanId
         );
-        if (!target) return;
+        
+        if (!target) {
+            console.warn('No se encontro el item para decrementar:', cleanId, this.cartItemsSignal());
+            return;
+        };
 
         this.updateQuantity(productId, (Number(target.quantity) || 0) - 1);
     }
