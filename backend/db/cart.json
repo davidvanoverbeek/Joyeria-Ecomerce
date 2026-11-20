@@ -3,7 +3,7 @@
     {
       "productId": "[object Object]",
       "product": {
-        "id": "9",
+        "id": "[object Object]",
         "name": "Pulsera Tennis Classic",
         "description": "La clasica pulsera tennis flexible de oro blanco, una pieza indispensable que aporta un brillo continuo alrededor de la muñeca.",
         "price": 2890,
@@ -11,7 +11,7 @@
         "stock": 3,
         "category": "Pulseras"
       },
-      "quantity": 3
+      "quantity": 2
     }
   ]
 }

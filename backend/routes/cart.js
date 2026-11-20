@@ -102,6 +102,11 @@ router.post('/items', auth, async (req, res, next) => {
             return res.status(400).json({ message: 'productId o product.id es obligatorio' });
         }
 
+        const normalizedProduct = {
+            ...builtProduct,
+            id: targedId
+        };
+
         const updatedItems = await mutateUserCart(getAuthUserKey(req), (items) => {
             const nextItems = [...items];
             const existingIndex = nextItems.findIndex(
@@ -112,13 +117,13 @@ router.post('/items', auth, async (req, res, next) => {
                 const current = nextItems[existingIndex];
                 nextItems[existingIndex] = {
                     productId: targedId,
-                    product: current.product ?? builtProduct,
+                    product: current.product ?? normalizedProduct,
                     quantity: (Number(current.quantity) || 0) + qtyToAdd
                 };
             } else {
                 nextItems.push({
                     productId: targedId,
-                    product: builtProduct,
+                    product: normalizedProduct,
                     quantity: qtyToAdd
                 });
             }
