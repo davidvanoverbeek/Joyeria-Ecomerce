@@ -1,6 +1,8 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth.guard';
 import { adminGuard } from './core/guards/admin.guard';
+import { CheckoutComponent } from './features/cart/checkout/checkout.component';
+import { MyOrdersComponent } from './features/my-orders/my-orders.component';
 
 export const routes: Routes = [
     {
@@ -33,6 +35,11 @@ export const routes: Routes = [
         path: 'checkout',
         loadComponent: () => import('./features/cart/checkout/checkout.component')
             .then(m => m.CheckoutComponent)
+    },
+    {
+        path: 'orders',
+        loadComponent: () => import('./features/my-orders/my-orders.component')
+            .then(m => m.MyOrdersComponent) 
     },
     {
         path: 'login',

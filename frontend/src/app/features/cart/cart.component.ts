@@ -14,7 +14,7 @@ import { TranslationService } from '@app/core/services/translation.service';
 export class CartComponent {
   public cartService = inject(CartService);
   public translationService = inject(TranslationService);
-
+  
   constructor (
     private router: Router
   ) {}

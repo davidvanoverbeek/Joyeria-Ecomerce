@@ -1,0 +1,47 @@
+<div class="orders__container">
+    <div class="orders__headers">
+        <h1>Mis pedidos</h1>
+        <a routerLink="/catalog">Volver al catálogo</a>
+    </div>
+
+    @if (orderService.isLoading()) {
+        <p>Cargando tus pedidos...</p>
+    } @else if (orderService.error()) {
+        <p class="error__text">{{ orderService.console.error() }}</p>
+    } @else if (orderService.length > 0) {
+        <div class="orders__list">
+            @for (order of orderService.order(); track order.id) {
+                <article class="order__card">
+                    <div class="order__top">
+                        <div>
+                            <strong>Pedido #{{ order.id }}</strong>
+                            <span class="order__date">{{ order.createdAt | date:'dd/MM/yyyy HH:mm' }}</span>
+                        </div>
+                        <div class="order__meta">
+                            <span class="order__status">{{ order.status }}</span>
+                            <strong class="order__total">{{ order.totalAmount | currency:'EUR':'symbol':'1.2-2' }}</strong>
+                        </div>
+                    </div>
+
+                    <p class="order__address">
+                        Envío a: {{ order.customer.fullName }} - {{ order.customer.address }}, {{ orde.customer.city }} {{ order.customer.postalCode }}
+                    </p>
+
+                    <ul class="order__items">
+                        @for (item of order.items; track item.productId || item.product.id) {
+                            <li>
+                                <span>{{ item.product.name }} (x{{ item.quantity }})</span>
+                                <strong>{{ item.subtotal | currency:'EUR':'symbol':'1.2-2' }}</strong>
+                            </li>
+                        }
+                    </ul>
+                </article>
+            } @else {
+                <div class="order__empty">
+                    <p>Todavía no has realizado ningún pedido.</p>
+                    <a routerLink="/catalog">Explorar joyas</a>
+                </div>
+            }
+        </div>
+    }
+</div>
