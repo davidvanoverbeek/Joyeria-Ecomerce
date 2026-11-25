@@ -1,29 +1,31 @@
-import { Component, signal, inject } from "@angular/core";
+import { Component, signal, inject, TransferState } from "@angular/core";
 import { CommonModule, CurrencyPipe } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-import { Router, RouterLink, RouterLinkActive } from "@angular/router";
+import { Router } from "@angular/router";
 import { TranslationService } from "@app/core/services/translation.service";
 import { CartService } from "@app/core/services/cart.service";
 import { OrderService } from "@app/core/services/order.service";
 import { AuthService } from "@app/core/services/auth.service";
 import { Order } from "@app/core/models/order.model";
+import { group } from "@angular/animations";
 
 @Component({
     selector: 'app-checkout',
     standalone: true,
-    imports: [CommonModule, FormsModule, RouterLink, CurrencyPipe, RouterLinkActive],
+    imports: [CommonModule, FormsModule],
     templateUrl: './checkout.component.html',
     styleUrl: './checkout.component.scss'
 })
 export class CheckoutComponent {
     private router = inject(Router);
-    private cartService = inject(CartService);
+    public cartService = inject(CartService);
     private orderService = inject(OrderService);
     private authService = inject(AuthService);
 
     public submitting = signal(false);
     public errorMessage = signal<string | null>(null);
     public completedOrder = signal<Order |null>(null);
+    public isCvvFocused = signal(false);
     public translationService = inject(TranslationService);
 
     public formData = {
@@ -33,9 +35,91 @@ export class CheckoutComponent {
         address: '',
         city: '',
         postalCode: '',
-        paymentMethod: 'card',
+        paymentMethod: 'card' as 'card' | 'paypal' |'transfer',
+        cardNumber: '',
+        cardHolder: '',
+        cardExpiry: '',
+        cardCvv: '',
+        paypalEmail: this.authService.currentUser()?.email || '',
+        transferReference: '',
         notes: ''
     };
+
+    public selectedPaymentMethod(method: 'card' | 'paypal' | 'transfer'): void {
+        this.formData.paymentMethod = method;
+        this.errorMessage.set(null);
+    }
+
+    public onCardNumberInput(event: Event): void {
+        const input = event.target as HTMLInputElement;
+        const onlyDigits = input.value.replace(/[^0-9]/g, '').slice(0, 16);
+        const groups = onlyDigits.match(/.{1,4}/g) || [];
+        const formatted = groups.join(' ');
+
+        this.formData.cardNumber = formatted;
+        input.value = formatted;
+    }
+
+    public onCardExpiryInput(event: Event): void {
+        const input = event.target as HTMLInputElement;
+        const digits = input.value.replace(/\D/g, '').slice(0, 4);
+        this.formData.cardExpiry =
+            digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
+    }
+
+    public onCardCvvInput(event: Event): void {
+        const input = event.target as HTMLInputElement;
+        this.formData.cardCvv = input.value.replace(/\D/g, '').slice(0, 3);
+
+    }
+
+    public get formattedCardPreview(): string {
+        const raw = this.formData.cardNumber.replace(/\s+/g, '');
+        const padded = raw.padEnd(16, '•');
+        return padded.replaceAll(/.{4}/g, '$1 ').trim();
+    }
+
+    public get cardBrand(): string {
+        const raw = this.formData.cardNumber.replace(/\s+/g, '');
+        if (raw.startsWith('4')) return 'VISA';
+        if (/^5[1-5]/.test(raw) || /^2[2-7]/.test(raw)) return 'MASTERCARD';
+        if (/^3[47]/.test(raw)) return 'AMEX';
+        return 'DAYLA CARD';
+    }
+
+    private validatePAymentDetails(): string | null {
+        if (this.formData.paymentMethod === 'card') {
+            const digits = this.formData.cardNumber.replace(/\s+/g, '');
+            if (digits.length !== 16) {
+                return this.translationService.translate('checkout.cardNumberInvalid');
+            }
+
+            if (!this.formData.cardHolder || this.formData.cardHolder.trim()) {
+                return this.translationService.translate('checkout.cardHolderRequired');
+            }
+
+            if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(this.formData.cardExpiry)) {
+                return this.translationService.translate('checkout.expiryInvalid');
+            }
+
+            if (!/^\d{3}$/.test(this.formData.cardCvv)) {
+                return this.translationService.translate('checkout.cvvInvalid');
+            }
+
+            if (digits.endsWith('0000')) {
+                return 'Pago rechazado por la entidad emisora (simulacion 0000).';
+            }
+        }
+
+        if (this.formData.paymentMethod === 'paypal') {
+            const emailRegex = /^[^\s@]+@[^|s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(this.formData.paymentMethod.trim())) {
+                return this.translationService.translate('login.emailInvalid');
+            }
+        }
+
+        return null;
+    }
 
     public onSubmitCheckout(): void {
         this.errorMessage.set(null);
@@ -50,7 +134,25 @@ export class CheckoutComponent {
             return;
         }
 
+        const paymentError = this.validatePAymentDetails();
+        if (paymentError) {
+            this.errorMessage.set(paymentError);
+            return;
+        }
+
         this.submitting.set(true);
+
+        const paymentDetails =
+            this.formData.paymentMethod === 'card'
+                ? {
+                    brand: this.cardBrand,
+                    last4: this.formData.cardNumber.replace(/\s+/g, '').slice(-4),
+                    holder: this.formData.cardHolder.trim(),
+                    expiry: this.formData.cardExpiry
+                }
+                : this.formData.paymentMethod === 'paypal'
+                    ? { paypalEmail: this.formData.paypalEmail.trim() }
+                    : { transferReference: this.formData.transferReference.trim() || 'DAYLA-TRANSFER' };
 
         this.orderService.checkout({
             customer: {
@@ -62,8 +164,9 @@ export class CheckoutComponent {
                 postalCode: this.formData.postalCode.trim()
             },
             paymentMethod: this.formData.paymentMethod,
+            paymentDetails,
             notes: this.formData.notes.trim()
-        }).subscribe({
+        }as any).subscribe({
             next: (res) => {
                 this.submitting.set(false);
                 this.completedOrder.set(res.order);

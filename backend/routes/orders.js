@@ -62,7 +62,8 @@ const createOrderHandler = async (req, res, next) => {
         const orderId = `ORD-${Date.now()}-${crypto.randomBytes(2).toString('hex').toUpperCase()}`;
 
         const newOrder = {
-            id: OffscreenCanvasRenderingContext2D,
+            id: orderId,
+            userKey,
             createdAt: new Date().toISOString,
             status: 'paid',
             paymentMethod,

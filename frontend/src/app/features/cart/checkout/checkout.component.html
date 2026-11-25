@@ -1,93 +1,374 @@
-<div class="checkout__container">
-    <h1>Finalizar compra</h1>
+<div class="checkout__page">
+    <header>
+        <p class="checkout__subtitle">
+            {{ translationService.translate('checkout.subtitle') }}
+        </p>
+        <h1 class="checkout__title">
+            {{ translationService.translate('checkout.title') }}
+        </h1>
+    </header>
 
     @if (completedOrder(); as order) {
-        <div class="order__success">
-            <h2>¡Gracias por tu compra en Dayla Jewels!</h2>
-            <p><strong>Número de pedidos:</strong> {{ order.id }}</p>
-            <p><strong>Total pagado:</strong> {{ order.totalAmount | currency:'EUR':'symbol':'1.2-2' }}</p>
-            <div class="actions">
-                <button type="button" (click)="goToOrders()">Ver mis pedidos</button>
-                <a routerLink="/catalog">Seguir comprando</a>
+        <section class="order__completed-card" aria-live="polite">
+            <span class="completed__badge">
+                {{ translationService.translate('checkout.confirmedBadge') }}
+            </span>
+            <h2>{{ translationService.translate('checkout.confirmedTitle') }}</h2>
+            <p class="completed__subtitle">
+                {{ translationService.translate('checkout.confirmedSubtitle') }}
+            </p>
+
+            <div class="completed__meta">
+                <div>
+                    <span>{{ translationService.translate('checkout.orderNumberLabel') }}</span>
+                    <strong>#{{ order.id }}</strong>
+                </div>
+                <div>
+                    <span>{{ translationService.translate('checkout.orderStatusLabel') }}</span>
+                    <strong>{{ order.status ||translationService.translate('checkout.orderStatusConfirmed') }}</strong>
+                </div>
+                <div>
+                    <span>{{ translationService.translate('checkout.totalPaidLabel') }}</span>
+                    <strong>{{ order.totalAmount | currency:'EUR' }}</strong>
+                </div>
             </div>
-        </div>
-    } @else if (cartService.cartItems().length > 0) {
+
+            <div class="completed__actions">
+                <button type="button" class="btn__primary" (click)="goToOrders()">
+                    {{ translationService.translate('nav.orders') }}
+                </button>
+                <a routerLink="/catalog" class="btn__secondary">
+                    {{ translationService.translate('cart.continue') }}
+                </a>
+            </div>
+        </section>
+    } @else {
         <div class="checkout__grid">
-            <form (ngSubmit)="onSubmitCheckout()" class="checkout__form">
-                <h2>Datos de envío</h2>
+            <form class="checkout__card" (ngSubmit)="onSubmitCheckout()" novalidate>
+                <section class="checkout__shipping">
+                    <h2 class="section__title">
+                        {{ translationService.translate('checkout.shippingSection') }}
+                    </h2>
 
-                <label>
-                    Nombre completo *
-                    <input type="text" name="fullName" [(ngModel)]="formData.fullName" required />
-                </label>
+                    <div class="form__row-2">
+                        <div class="form__group">
+                            <label for="fullName">
+                                {{ translationService.translate('signup.nameLabel') }} *
+                            </label>
+                            <input 
+                                id="fullName"
+                                type="text"
+                                name="fullName"
+                                [(ngModel)]="formData.fullName"
+                                [placeholder]="translationService.translate('signup.namePlaceholder')"
+                            />
+                        </div>
+                    
+                        <div class="form__group">
+                            <label for="email">
+                                {{ translationService.translate('signup.emailLabel') }} *
+                            </label>
+                            <input 
+                                id="email"
+                                type="email"
+                                name="email"
+                                [(ngModel)]="formData.email"
+                                [placeholder]="translationService.translate('signup.emailPlaceholder')"
+                            />
+                        </div>
+                    </div>
 
-                <label>
-                    Correo electrónico
-                    <input type="email" name="email" [(ngModel)]="formData.email" />
-                </label>
+                    <div class="form__row-2">
+                        <div class="form__group">
+                            <label for="phone">
+                                {{ translationService.translate('signup.phoneLabel') }} *
+                            </label>
+                            <input 
+                                id="phone"
+                                type="tel"
+                                name="phone"
+                                [(ngModel)]="formData.phone"
+                                [placeholder]="translationService.translate('signup.phonePlaceholder')"
+                            />
+                        </div>
 
-                <label>
-                    Teléfono
-                    <input type="tel" name="phone" [(ngModel)]="formData.phone" />
-                </label>
+                        <div class="form__group">
+                            <label for="postalCode">
+                                {{ translationService.translate('signup.postalCodeLabel') }} *
+                            </label>
+                            <input 
+                                id="postalCode"
+                                type="text"
+                                name="postalCode"
+                                [(ngModel)]="formData.postalCode"
+                                [placeholder]="translationService.translate('signup.postalCodePlaceholder')"
+                            />
+                        </div>
 
-                <label>
-                    Direccion *
-                    <input type="text" name="address" [(ngModel)]="formData.address" required />
-                </label>
+                        <div class="form__group">
+                            <label for="address">
+                                {{ translationService.translate('signup.addressLabel') }} *
+                            </label>
+                            <input 
+                                id="address"
+                                type="text"
+                                name="address"
+                                [(ngModel)]="formData.address"
+                                [placeholder]="translationService.translate('signup.addressPlaceholder')"
+                            />
+                        </div>
+                    </div>
 
-                <label>
-                    Ciudad *
-                    <input type="text" name="city" [(ngModel)]="formData.city" required />
-                </label>
+                    <div class="form__row-2">
+                        <div class="form__group">
+                            <label for="city">
+                                {{ translationService.translate('signup.cityLabel') }} *
+                            </label>
+                            <input 
+                                id="city"
+                                type="text"
+                                name="city"
+                                [(ngModel)]="formData.city"
+                                [placeholder]="translationService.translate('signup.cityPlaceholder')"
+                            />
+                        </div>
+                    
+                        <div class="form__group">
+                            <label for="notes">
+                                {{ translationService.translate('signup.notesLabel') }} *
+                            </label>
+                            <input 
+                                id="notes"
+                                type="text"
+                                name="notes"
+                                [(ngModel)]="formData.notes"
+                                [placeholder]="translationService.translate('signup.notesPlaceholder')"
+                            />
+                        </div>
+                    </div>
+                </section>
 
-                <label>
-                    Código postal
-                    <input type="text" name="postalCode" [(ngModel)]="formData.postalCode" />
-                </label>
+                <section class="checkout__payment">
+                    <h3>{{ translationService.translate('checkout.paymentSection') }}</h3>
 
-                <label>
-                    Método de pagado
-                    <select name="paymentMethod" [(ngModel)]="formData.paymentMethod">
-                        <option value="card">Tarjeta Bancaria</option>
-                        <option value="paypal">PayPal</option>
-                        <option value="transfer">Transferencia</option>
-                    </select>
-                </label>
+                    <div class="payment__methods">
+                        <button
+                            type="button"
+                            class="method__btn"
+                            [class.active]="formData.paymentMethod === 'card'"
+                            (click)="selectedPaymentMethod('card')"
+                        >
+                            {{ translationService.translate('checkout.methodCart') }}
+                        </button>
 
-                <label>
-                    NOyas del pedidos
-                    <textarea name="notes" [(ngModel)]="formData.notes" rows="2"></textarea>
-                </label>
+                        <button
+                            type="button"
+                            class="method__btn"
+                            [class.active]="formData.paymentMethod === 'paypal'"
+                            (click)="selectedPaymentMethod('paypal')"
+                        >
+                            {{ translationService.translate('checkout.methodPaypal') }}
+                        </button>
+
+                        <button
+                            type="button"
+                            class="method__btn"
+                            [class.active]="formData.paymentMethod === 'transfer'"
+                            (click)="selectedPaymentMethod('transfer')"
+                        >
+                            {{ translationService.translate('checkout.methodTransfer') }}
+                        </button>
+                    </div>
+
+                    @if (formData.paymentMethod === 'card') {
+                        <div class="card__preview-wrapper">
+                            <div class="virtual__card" [class.flipped]="isCvvFocused()">
+                                <div class="virtual__card-front">
+                                    <div class="card__header">
+                                        <span class="card__brand-logo">DAYLA JEWELS</span>
+                                        <span class="card__network">{{ cardBrand }}</span>
+                                    </div>
+
+                                    <div class="card__chip"></div>
+
+                                    <div class="card__number-display">
+                                        {{ formattedCardPreview }}
+                                    </div>
+
+                                    <div class="card__footer">
+                                        <div class="card__holder-box">
+                                            <span class="card__label">{{ translationService.translate('checkout.cardHolderLabel') }}</span>
+                                            <span class="card__value">
+                                                {{ (formData.cardHolder || translationService.translate('checkout.cardHolderPlaceholder')) | uppercase }}
+                                            </span>
+                                        </div>
+
+                                        <div class="card__expiry-box">
+                                            <span class="card__label">{{ translationService.translate('checkout.cardExpiryLabel') }}</span>
+                                            <span class="card__value">{{ formData.cardExpiry || 'MM/AA' }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="virtual__card-back">
+                                    <div class="magnetic__chip"></div>
+                                    <div class="cvv__brand">
+                                        <span>CVV</span>
+                                        <div class="cvv__box">{{ formData.cardCvv || '•••' }}</div>
+                                    </div>
+                                    <p class="card__back-note">Dayla Jewels • Fine Jewerly Secure Payment</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="payment__fields-grid">
+                            <div class="form__group full__width">
+                                <label>{{ translationService.translate('checkout.cardNumberLabel') }}</label>
+                                <input
+                                    id="cardNumber"
+                                    type="text"
+                                    name="cardNumber"
+                                    [ngModel]="formData.cardNumber"
+                                    (input)="onCardNumberInput($event)"
+                                    [placeholder]="translationService.translate('checkout.cardNumberPlaceholder')"
+                                    maxlength="19"
+                                    inputmode="numeric"
+                                    autocomplete="cc-number"
+                                />
+                            </div>
+
+                            <div class="form__group full__width">
+                                <label>{{ translationService.translate('checkout.cardHolderLabel') }}</label>
+                                <input
+                                    id="cardHolder"
+                                    type="text"
+                                    name="cardHolder"
+                                    [ngModel]="formData.cardHolder"
+                                    [placeholder]="translationService.translate('checkout.cardHolderPlaceholder')"
+                                />
+                            </div>
+
+                            <div class="form__group">
+                                <label>{{ translationService.translate('checkout.cardExpiryLabel') }}</label>
+                                <input
+                                    id="cardExpiry"
+                                    type="text"
+                                    name="cardExpiry"
+                                    [ngModel]="formData.cardExpiry"
+                                    (input)="onCardExpiryInput($event)"
+                                    [placeholder]="translationService.translate('checkout.cardExpiryPlaceholder')"
+                                    maxlength="5"
+                                    inputmode="numeric"
+                                />
+                            </div>
+
+                            <div class="form__group">
+                                <label>{{ translationService.translate('checkout.cardCvvLabel') }}</label>
+                                <input
+                                    id="cardCvv"
+                                    type="password"
+                                    name="cardCvv"
+                                    [ngModel]="formData.cardCvv"
+                                    (input)="onCardCvvInput($event)"
+                                    (focus)="isCvvFocused.set(true)"
+                                    (blur)="isCvvFocused.set(false)"
+                                    [placeholder]="translationService.translate('checkout.cardCvvPlaceholder')"
+                                    maxlength="3"
+                                    inputmode="numeric"
+                                />
+                            </div>
+                        </div>
+                    }
+
+                    @if (formData.paymentMethod === 'paypal') {
+                        <div class="payment__method-box">
+                            <div class="form__group">
+                                <label>{{ translationService.translate('checkout.paypalEmailLabel') }}</label>
+                                <input
+                                    id="paypalEmail"
+                                    type="email"
+                                    name="paypalEmail"
+                                    [(ngModel)]="formData.paypalEmail"
+                                    [placeholder]="translationService.translate('checkout.paypalEmailPlaceholder')"
+                                />
+                            </div>
+                            <p class="method__info">{{ translationService.translate('checkout.paypalHint') }}</p>
+                        </div> 
+                    }
+
+                    @if (formData.paymentMethod === 'transfer') {
+                        <div class="payment__method-box">
+                            <p class="method__info">{{ translationService.translate('checkout.transferInfo') }}</p>
+                            <div class="bank__details">
+                                <p><strong>Titular:</strong> Dayla Jewels S.L.</p>
+                                <p><strong>IBAN:</strong> ES91 2100 0418 4502 0005 1332</p>
+                                <p><strong>Concepto sugerido:</strong> {{ formData.fullName || 'Pedido Dayla Jewels' }}</p>
+                            </div>
+                        </div>
+                    }
+                </section>
 
                 @if (errorMessage()) {
-                    <p class="error__text">{{ errorMessage() }}</p>
+                    <p class="checkout__error" role="alert">{{ errorMessage() }}</p>
                 }
 
-                <button type="submit" [disabled]="submitting()">
-                    {{ submitting() ? 'Procesando pago...' : 'Confirmar y pagar' }}
+                <button
+                    type="submit"
+                    class="checkout__submit-btn"
+                    [disabled]="submitting() || cartService.cartItems().length === 0"
+                >
+                    @if (submitting()) {
+                        {{ translationService.translate('checkout.processing') }}
+                    } @else {
+                        {{ translationService.translate('checkout.payButton') }} • {{ cartService.totalPrice() | currency:'EUR' }}
+                    }
                 </button>
             </form>
 
-            <aside class="checkout__summary">
-                <h2>Resumen del pedido</h2>
-                @for (item of cartService.cartItems(); track item.productId || item.product?.id) {
-                    <div class="summary__item">
-                        <span>{{ item.product.name }} x {{ item.quantity }}</span>
-                        <strong>{{ (item.product.price * item.quantity) | currency:'EUR':'symbol':'1.2-2' }}</strong>
+            <aside class="order__summary-card">
+                <h2 class="section__title">
+                    {{ translationService.translate('cart.summaryTitle') }}
+                </h2>
+
+                @if (cartService.cartItems().length > 0) {
+                    <div class="summary__items">
+                        @for (item of cartService.cartItems(); track item.product?.id ?? $index) {
+                            <div class="summary__item">
+                                <div class="summary__item-info">
+                                    @if (item.product?.imageUrl) {
+                                        <img 
+                                            [src]="item.product?.imageUrl" 
+                                            [alt]="item.product?.imageUrl"
+                                        />
+                                    }
+                                    <div>
+                                        <p class="summary__item-name">{{ item.product?.name }}</p>
+                                        <p class="summary__item-qty">
+                                            {{ translationService.translate('cart.itemsAdded') }} {{ item.quantity }}
+                                        </p>
+                                    </div>
+                                </div>
+                                <span class="summary__item-price">
+                                    {{ ((item.product?.price || 0) * item.quantity) | currency:'EUR' }}
+                                </span>
+                            </div>
+                        }
                     </div>
+                } @else {
+                    <p class="method__info">{{ translationService.translate('cart.emptyTitle') }}</p>
                 }
-                <hr />
-                <div class="summary__total">
-                    <span>Total ({{ cartService.totalItems() }} artículos)</span>
-                    <strong>{{ cartService.totalPrice() | currency:'EUR':'symbol':'1.2-2' }}</strong>
+
+                <div class="summary__totals">
+                    <div class="summary__row">
+                        <span>{{ translationService.translate('cart.itemsAdded') }}</span>
+                        <span>{{ cartService.totalItems() }}</span>
+                    </div>
+                    <div class="summary__row">
+                        <span>{{ translationService.translate('checkout.totalLabel') }}</span>
+                        <span>{{ cartService.totalPrice() | currency:'EUR' }}</span>
+                    </div>
                 </div>
             </aside>
-        </div>
-    } @else {
-        <div class="checkout__empty">
-            <p>No tienes productos en el carrito para finalizar la compra.</p>
-            <a routerLink="/catalog">Ir al catalogo</a>
         </div>
     }
 </div>

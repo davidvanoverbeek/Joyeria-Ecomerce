@@ -14,6 +14,7 @@ export class TranslationService {
             'nav.collections': 'Colecciones',
             'nav.adminJewels': 'Gestionar Joyas',
             'nav.adminUsers': 'Gestionar Usuarios',
+            'nav.orders': 'Pedidos',
             'nav.logIn': 'Entrar',
             'nav.register': 'Registrarse',
             'nav.greeting': 'Hola',
@@ -131,9 +132,9 @@ export class TranslationService {
             'login.signupLink': 'Registrate aquí',
 
             // Checkout
-            'checkout.subtitle': 'Pasarela Segura',
-            'checkout.title': 'Simulacion de Pago - Dayla Jewels',
+            'checkout.title': 'Finalizar Compra',
             'checkout.totalLabel': 'Total a pagar',
+            'checkout.shippingTitle': 'Datos de envio',
             'checkout.shippingSection': 'Dirección de Envío',
             'checkout.addressLabel': 'Dirección',
             'checkout.addressPlaceholder': 'Calle, numero, piso...',
@@ -145,7 +146,10 @@ export class TranslationService {
             'checkout.postalCodePlaceholder': '28001',
             'checkout.postalCodeRequired': 'El codigo postal es obligatorio.',
             'checkout.postalCodeInvalid': 'Código postal invalido (5 digitos).',
-            'checkout.paymentSection': 'Metodo de Pago',
+            'checkout.paymentMethod': 'Metodo de Pago',
+            'checkout.paymentCard': 'Tarjeta',
+            'checkout.paymentPaypal': 'PayPal',
+            'checkout.paymentTransfer': 'Transferencia',
             'checkout.holderPlaceholder': 'NOMBRE TITULAR',
             'checkout.cardNumberLabel': 'Número de Tarjeta (Usa cualq. o termina en 0000 para simular error)',
             'checkout.cardNumberPlaceholder': '1234 5678 9012 3456',
@@ -171,6 +175,7 @@ export class TranslationService {
             'nav.collections': 'Collections',
             'nav.adminJewels': 'Manage Jewels',
             'nav.adminUsers': 'Manage Users',
+            'nav.orders': 'Orders',
             'nav.logIn': 'Sign In',
             'nav.register': 'Sign Up',
             'nav.greeting': 'Hello',
@@ -288,7 +293,6 @@ export class TranslationService {
             'login.signupLink': 'Sign up here',
 
             // Checkout
-            'checkout.subtitle': 'Secure Checkout',
             'checkout.title': 'Payment Simulation - Dayla Jewels',
             'checkout.totalLabel': 'Total due',
             'checkout.shippingSection': 'Shipping Address',

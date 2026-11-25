@@ -7,10 +7,10 @@
     @if (orderService.isLoading()) {
         <p>Cargando tus pedidos...</p>
     } @else if (orderService.error()) {
-        <p class="error__text">{{ orderService.console.error() }}</p>
-    } @else if (orderService.length > 0) {
+        <p class="error__text">{{ orderService.error() }}</p>
+    } @else if (orderService.orders().length > 0) {
         <div class="orders__list">
-            @for (order of orderService.order(); track order.id) {
+            @for (order of orderService.orders(); track order.id) {
                 <article class="order__card">
                     <div class="order__top">
                         <div>
@@ -24,7 +24,7 @@
                     </div>
 
                     <p class="order__address">
-                        Envío a: {{ order.customer.fullName }} - {{ order.customer.address }}, {{ orde.customer.city }} {{ order.customer.postalCode }}
+                        Envío a: {{ order.customer.fullName }} - {{ order.customer.address }}, {{ order.customer.city }} {{ order.customer.postalCode }}
                     </p>
 
                     <ul class="order__items">
@@ -36,12 +36,12 @@
                         }
                     </ul>
                 </article>
-            } @else {
-                <div class="order__empty">
-                    <p>Todavía no has realizado ningún pedido.</p>
-                    <a routerLink="/catalog">Explorar joyas</a>
-                </div>
             }
         </div>
+    } @else {
+        <div class="order__empty">
+            <p>Todavía no has realizado ningún pedido.</p>
+            <a routerLink="/catalog">Explorar joyas</a>
+        </div>
     }
-</div>
+</div>    

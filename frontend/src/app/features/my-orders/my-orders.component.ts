@@ -7,7 +7,8 @@ import { OrderService } from "@app/core/services/order.service";
     selector: 'app-my-orders',
     standalone: true,
     imports: [CommonModule, RouterLink, CurrencyPipe, DatePipe],
-    templateUrl: './my-orders.component.html'
+    templateUrl: './my-orders.component.html',
+    styleUrl: './my-orders.component.scss'
 })
 export class MyOrdersComponent implements OnInit {
     public orderService = inject(OrderService);

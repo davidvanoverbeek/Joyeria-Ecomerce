@@ -13,7 +13,6 @@ const authRoutes = require("./routes/auth");
 const locationRoutes = require("./routes/location");
 const cartRoutes = require("./routes/cart");
 const ordesRoutes = require("./routes/orders");
-const { create } = require("domain");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -69,7 +68,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/location", locationRoutes);
 app.use("/api/cart", cartRoutes);
 app.use("/api/orders", ordesRoutes);
-app.use("api/checkout", ordesRoutes);
+app.use("/api/checkout", ordesRoutes);
 app.use("/api", apiRoutes);
 
 // Swagger JSON

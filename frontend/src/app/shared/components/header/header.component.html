@@ -18,7 +18,11 @@
                     {{ translationService.translate('nav.adminUsers') }}
                 </a>
             }
-        </nav>
+
+            @if (authService.isAuthenticated()) {
+                <a routerLink="/orders" routerLinkActive="active-link" class="nav__link">{{ translationService.translate('nav.orders') }}</a>
+            }
+            </nav>
 
         <button class="lang__toggle" (click)="switchLanguage()">
                 🌐 {{ translationService.currentLang() === 'es' ? 'EN' : 'ES' }}
