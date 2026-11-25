@@ -228,12 +228,11 @@
                                     id="cardNumber"
                                     type="text"
                                     name="cardNumber"
-                                    [ngModel]="formData.cardNumber"
+                                    [(ngModel)]="formData.cardNumber"
                                     (input)="onCardNumberInput($event)"
                                     [placeholder]="translationService.translate('checkout.cardNumberPlaceholder')"
                                     maxlength="19"
                                     inputmode="numeric"
-                                    autocomplete="cc-number"
                                 />
                             </div>
 
@@ -243,7 +242,7 @@
                                     id="cardHolder"
                                     type="text"
                                     name="cardHolder"
-                                    [ngModel]="formData.cardHolder"
+                                    [(ngModel)]="formData.cardHolder"
                                     [placeholder]="translationService.translate('checkout.cardHolderPlaceholder')"
                                 />
                             </div>
@@ -254,7 +253,7 @@
                                     id="cardExpiry"
                                     type="text"
                                     name="cardExpiry"
-                                    [ngModel]="formData.cardExpiry"
+                                    [(ngModel)]="formData.cardExpiry"
                                     (input)="onCardExpiryInput($event)"
                                     [placeholder]="translationService.translate('checkout.cardExpiryPlaceholder')"
                                     maxlength="5"
@@ -268,7 +267,7 @@
                                     id="cardCvv"
                                     type="password"
                                     name="cardCvv"
-                                    [ngModel]="formData.cardCvv"
+                                    [(ngModel)]="formData.cardCvv"
                                     (input)="onCardCvvInput($event)"
                                     (focus)="isCvvFocused.set(true)"
                                     (blur)="isCvvFocused.set(false)"

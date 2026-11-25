@@ -111,6 +111,30 @@ export class OrderService {
             );
     }
 
+    public deleteOrder(orderId: string | number): Observable<void> {
+        const cleanId = encodeURIComponent(String(orderId ?? '').trim());
+        this.errorsSignal.set(null);
+
+        return this.http.delete<void>(`${this.ordersApiUrl}/${cleanId}`).pipe(
+            tap(() => {
+                this.ordersSignal.update((current) =>
+                    current.filter(
+                        (order) => 
+                            String(order.id) !== String(orderId) &&
+                            String((order as any)._id) !== String(orderId)
+                    )
+                );
+            }),
+            catchError((err) => {
+                console.error('Error eliminando el pedido:', err);
+                const message =
+                    err?.error?.message || 'No se pudo eliminar el pedido. Inténtalo de nuevo.';
+                this.errorsSignal.set(message);
+                return throwError(() => err);
+            })
+        );
+    }
+
     public checkout(payload: CheckoutPayload): Observable<CheckoutResponse> {
         this.loadingSignal.set(true);
         this.errorsSignal.set(null);

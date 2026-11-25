@@ -1,7 +1,8 @@
-import { Component, OnInit, inject } from "@angular/core";
+import { Component, OnInit, inject, signal } from "@angular/core";
 import { CommonModule, CurrencyPipe, DatePipe } from "@angular/common";
 import { RouterLink } from "@angular/router";
 import { OrderService } from "@app/core/services/order.service";
+import { TranslationService } from "@app/core/services/translation.service";
 
 @Component({
     selector: 'app-my-orders',
@@ -11,9 +12,25 @@ import { OrderService } from "@app/core/services/order.service";
     styleUrl: './my-orders.component.scss'
 })
 export class MyOrdersComponent implements OnInit {
+    public translationService = inject(TranslationService);
     public orderService = inject(OrderService);
+    public deletingOrderId = signal<string | number | null>(null);
 
     ngOnInit(): void {
         this.orderService.loadMyOrders();
+    }
+
+    public onDeleteOrder(orderId: string | number): void {
+        if (this.deletingOrderId() === orderId) return;
+        this.deletingOrderId.set(orderId);
+
+        this.orderService.deleteOrder(orderId).subscribe({
+            next: () => {
+                this.deletingOrderId.set(null);
+            },
+            error: () => {
+                this.deletingOrderId.set(null);
+            }
+        });
     }
 }

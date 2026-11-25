@@ -1,7 +1,7 @@
 import { Component, signal, inject, TransferState } from "@angular/core";
 import { CommonModule, CurrencyPipe } from "@angular/common";
 import { FormsModule } from "@angular/forms";
-import { Router } from "@angular/router";
+import { Router, RouterLink } from "@angular/router";
 import { TranslationService } from "@app/core/services/translation.service";
 import { CartService } from "@app/core/services/cart.service";
 import { OrderService } from "@app/core/services/order.service";
@@ -12,7 +12,7 @@ import { group } from "@angular/animations";
 @Component({
     selector: 'app-checkout',
     standalone: true,
-    imports: [CommonModule, FormsModule],
+    imports: [CommonModule, FormsModule, RouterLink],
     templateUrl: './checkout.component.html',
     styleUrl: './checkout.component.scss'
 })
@@ -52,9 +52,8 @@ export class CheckoutComponent {
 
     public onCardNumberInput(event: Event): void {
         const input = event.target as HTMLInputElement;
-        const onlyDigits = input.value.replace(/[^0-9]/g, '').slice(0, 16);
-        const groups = onlyDigits.match(/.{1,4}/g) || [];
-        const formatted = groups.join(' ');
+        const digits = input.value.replace(/\D/g, '').slice(0, 16);
+        const formatted = digits.replace(/(.{4})/g, '$1 ').trim();
 
         this.formData.cardNumber = formatted;
         input.value = formatted;
@@ -76,7 +75,7 @@ export class CheckoutComponent {
     public get formattedCardPreview(): string {
         const raw = this.formData.cardNumber.replace(/\s+/g, '');
         const padded = raw.padEnd(16, '•');
-        return padded.replaceAll(/.{4}/g, '$1 ').trim();
+        return padded.replaceAll(/(.{4})/g, '$1 ').trim();
     }
 
     public get cardBrand(): string {
@@ -87,14 +86,15 @@ export class CheckoutComponent {
         return 'DAYLA CARD';
     }
 
-    private validatePAymentDetails(): string | null {
+    private validatePaymentDetails(): string | null {
         if (this.formData.paymentMethod === 'card') {
             const digits = this.formData.cardNumber.replace(/\s+/g, '');
             if (digits.length !== 16) {
                 return this.translationService.translate('checkout.cardNumberInvalid');
             }
 
-            if (!this.formData.cardHolder || this.formData.cardHolder.trim()) {
+            const holder = String(this.formData.cardHolder ?? '').trim();
+            if (!holder) {
                 return this.translationService.translate('checkout.cardHolderRequired');
             }
 
@@ -112,8 +112,9 @@ export class CheckoutComponent {
         }
 
         if (this.formData.paymentMethod === 'paypal') {
+            const paypalEmail = String(this.formData.paypalEmail ?? '').trim();
             const emailRegex = /^[^\s@]+@[^|s@]+\.[^\s@]+$/;
-            if (!emailRegex.test(this.formData.paymentMethod.trim())) {
+            if (!emailRegex.test(paypalEmail)) {
                 return this.translationService.translate('login.emailInvalid');
             }
         }
@@ -134,7 +135,7 @@ export class CheckoutComponent {
             return;
         }
 
-        const paymentError = this.validatePAymentDetails();
+        const paymentError = this.validatePaymentDetails();
         if (paymentError) {
             this.errorMessage.set(paymentError);
             return;

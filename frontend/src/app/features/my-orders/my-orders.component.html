@@ -35,6 +35,17 @@
                             </li>
                         }
                     </ul>
+
+                    <button
+                        type="button"
+                        class="btn__delete-order"
+                        [disabled]="deletingOrderId() === ($any(order)._id ?? order.id)"
+                        (click)="onDeleteOrder($any(order)._id ?? order.id)"
+                    >
+                        {{ deletingOrderId() === ($any(order).id ?? order.id) 
+                            ? translationService.translate('orders.deleting') 
+                            : translationService.translate('orders.deleteButton') }}
+                    </button>
                 </article>
             }
         </div>
