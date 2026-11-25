@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Jewel } from '@app/core/models/jewel.model';
 import { JewelryService } from '@app/core/services/jewelry.service';
+import { CartToastService } from '@app/core/services/cart-toast.service';
 import { TranslationService } from '@app/core/services/translation.service';
 import { Subject, takeUntil } from 'rxjs';
 
@@ -19,6 +20,7 @@ export class CatalogComponent implements OnInit, OnDestroy {
   private router = inject(Router);
   private destroy$ = new Subject<void>();
   public translationService = inject(TranslationService);
+  public cartToastService = inject(CartToastService);
 
   rawJewels = signal<Jewel[]>([]);
   searchQuery = signal<string>('');

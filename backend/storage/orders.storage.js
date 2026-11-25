@@ -59,7 +59,26 @@ const addUserOrder = (userKey, newOrder) =>
         return newOrder;
     });
 
+const deleteUSerOrder = (userKey, orderId) =>
+    enqueueWrite(async () => {
+        const db = await readOrdersDb();
+        const key = normalizeKey(userKey);
+        const current = Array.isArray(db[key]) ? db[key] : [];
+        const targetId = String(orderId ?? '').trim();
+
+        const filtered = current.filter((order) => String(order.id) !== targetId);
+        const deleted = filtered.length !== current.length;
+
+        if (deleted) {
+            db[key] = filtered;
+            await writeOrdersDbAtomic(db);
+        }
+
+        return deleted;
+    })
+
 module.exports = {
     getUserOrders,
-    addUserOrder
+    addUserOrder,
+    deleteUSerOrder
 };

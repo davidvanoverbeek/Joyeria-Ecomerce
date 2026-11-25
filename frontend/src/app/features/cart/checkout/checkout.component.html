@@ -53,27 +53,27 @@
                     <div class="form__row-2">
                         <div class="form__group">
                             <label for="fullName">
-                                {{ translationService.translate('signup.nameLabel') }} *
+                                {{ translationService.translate('checkout.nameLabel') }} *
                             </label>
                             <input 
                                 id="fullName"
                                 type="text"
                                 name="fullName"
                                 [(ngModel)]="formData.fullName"
-                                [placeholder]="translationService.translate('signup.namePlaceholder')"
+                                [placeholder]="translationService.translate('checkout.namePlaceholder')"
                             />
                         </div>
                     
                         <div class="form__group">
                             <label for="email">
-                                {{ translationService.translate('signup.emailLabel') }} *
+                                {{ translationService.translate('checkout.emailLabel') }} *
                             </label>
                             <input 
                                 id="email"
                                 type="email"
                                 name="email"
                                 [(ngModel)]="formData.email"
-                                [placeholder]="translationService.translate('signup.emailPlaceholder')"
+                                [placeholder]="translationService.translate('checkout.emailPlaceholder')"
                             />
                         </div>
                     </div>
@@ -81,40 +81,40 @@
                     <div class="form__row-2">
                         <div class="form__group">
                             <label for="phone">
-                                {{ translationService.translate('signup.phoneLabel') }} *
+                                {{ translationService.translate('checkout.phoneLabel') }} *
                             </label>
                             <input 
                                 id="phone"
                                 type="tel"
                                 name="phone"
                                 [(ngModel)]="formData.phone"
-                                [placeholder]="translationService.translate('signup.phonePlaceholder')"
+                                [placeholder]="translationService.translate('checkout.phonePlaceholder')"
                             />
                         </div>
 
                         <div class="form__group">
                             <label for="postalCode">
-                                {{ translationService.translate('signup.postalCodeLabel') }} *
+                                {{ translationService.translate('checkout.postalCodeLabel') }} *
                             </label>
                             <input 
                                 id="postalCode"
                                 type="text"
                                 name="postalCode"
                                 [(ngModel)]="formData.postalCode"
-                                [placeholder]="translationService.translate('signup.postalCodePlaceholder')"
+                                [placeholder]="translationService.translate('checkout.postalCodePlaceholder')"
                             />
                         </div>
 
                         <div class="form__group">
                             <label for="address">
-                                {{ translationService.translate('signup.addressLabel') }} *
+                                {{ translationService.translate('checkout.addressLabel') }} *
                             </label>
                             <input 
                                 id="address"
                                 type="text"
                                 name="address"
                                 [(ngModel)]="formData.address"
-                                [placeholder]="translationService.translate('signup.addressPlaceholder')"
+                                [placeholder]="translationService.translate('checkout.addressPlaceholder')"
                             />
                         </div>
                     </div>
@@ -122,27 +122,27 @@
                     <div class="form__row-2">
                         <div class="form__group">
                             <label for="city">
-                                {{ translationService.translate('signup.cityLabel') }} *
+                                {{ translationService.translate('checkout.cityLabel') }} *
                             </label>
                             <input 
                                 id="city"
                                 type="text"
                                 name="city"
                                 [(ngModel)]="formData.city"
-                                [placeholder]="translationService.translate('signup.cityPlaceholder')"
+                                [placeholder]="translationService.translate('checkout.cityPlaceholder')"
                             />
                         </div>
                     
                         <div class="form__group">
                             <label for="notes">
-                                {{ translationService.translate('signup.notesLabel') }} *
+                                {{ translationService.translate('checkout.notesLabel') }} *
                             </label>
                             <input 
                                 id="notes"
                                 type="text"
                                 name="notes"
                                 [(ngModel)]="formData.notes"
-                                [placeholder]="translationService.translate('signup.notesPlaceholder')"
+                                [placeholder]="translationService.translate('checkout.notesPlaceholder')"
                             />
                         </div>
                     </div>
@@ -158,7 +158,7 @@
                             [class.active]="formData.paymentMethod === 'card'"
                             (click)="selectedPaymentMethod('card')"
                         >
-                            {{ translationService.translate('checkout.methodCart') }}
+                            {{ translationService.translate('checkout.methodCard') }}
                         </button>
 
                         <button
@@ -337,7 +337,7 @@
                                     @if (item.product?.imageUrl) {
                                         <img 
                                             [src]="item.product?.imageUrl" 
-                                            [alt]="item.product?.imageUrl"
+                                            [alt]="item.product?.name"
                                         />
                                     }
                                     <div>

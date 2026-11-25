@@ -67,6 +67,11 @@
             <a routerLink="/catalog" routerLinkActive="active" (click)="closeMenu()">
                 {{ translationService.translate('nav.collections') }}
             </a>
+            @if (authService.isAuthenticated()) {
+                <a routerLink="/orders" routerLinkActive="active" (click)="closeMenu()">
+                    {{ translationService.translate('nav.orders') }}
+                </a>
+            }
 
             <!-- Admin en movil -->
             @if (authService.isAdmin()) {

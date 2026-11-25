@@ -1,20 +1,20 @@
 <div class="orders__container">
     <div class="orders__headers">
-        <h1>Mis pedidos</h1>
-        <a routerLink="/catalog">Volver al catálogo</a>
+        <h1>{{ translationService.translate('orders.title') }}</h1>
+        <a routerLink="/catalog">{{ translationService.translate('orders.backToCatalog') }}</a>
     </div>
 
     @if (orderService.isLoading()) {
-        <p>Cargando tus pedidos...</p>
+        <p>{{ translationService.translate('orders.loading') }}</p>
     } @else if (orderService.error()) {
         <p class="error__text">{{ orderService.error() }}</p>
     } @else if (orderService.orders().length > 0) {
         <div class="orders__list">
-            @for (order of orderService.orders(); track order.id) {
+            @for (order of orderService.orders(); track order.id ?? $any(order)._id) {
                 <article class="order__card">
                     <div class="order__top">
                         <div>
-                            <strong>Pedido #{{ order.id }}</strong>
+                            <strong>{{ translationService.translate('orders.orderLabel') }} #{{ order.id }}</strong>
                             <span class="order__date">{{ order.createdAt | date:'dd/MM/yyyy HH:mm' }}</span>
                         </div>
                         <div class="order__meta">
@@ -24,7 +24,7 @@
                     </div>
 
                     <p class="order__address">
-                        Envío a: {{ order.customer.fullName }} - {{ order.customer.address }}, {{ order.customer.city }} {{ order.customer.postalCode }}
+                        {{ translationService.translate('orders.shippingTo') }}: {{ order.customer.fullName }} - {{ order.customer.address }}, {{ order.customer.city }} {{ order.customer.postalCode }}
                     </p>
 
                     <ul class="order__items">
@@ -50,9 +50,9 @@
             }
         </div>
     } @else {
-        <div class="order__empty">
-            <p>Todavía no has realizado ningún pedido.</p>
-            <a routerLink="/catalog">Explorar joyas</a>
+        <div class="orders__empty">
+            <p>{{ translationService.translate('orders.emptyTitle') }}</p>
+            <a routerLink="/catalog">{{ translationService.translate('orders.exploreJewels') }}</a>
         </div>
     }
 </div>    

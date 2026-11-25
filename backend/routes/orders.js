@@ -2,7 +2,7 @@ const express = require("express");
 const crypto = require("crypto");
 const { auth } = require("../middleware/auth");
 const { getUserCart, saveUserCart } = require("../storage/cart.storage");
-const { getUserOrders, addUserOrder } = require("../storage/orders.storage");
+const { getUserOrders, addUserOrder, deleteUSerOrder } = require("../storage/orders.storage");
 
 const router = express.Router();
 
@@ -50,7 +50,7 @@ const createOrderHandler = async (req, res, next) => {
                     category: item.product?.category ?? ''
                 },
                 quantity,
-                subtotal: Number((unitPrice + quantity).toFixed(2))
+                subtotal: Number((unitPrice * quantity).toFixed(2))
             };
         });
 
@@ -64,7 +64,7 @@ const createOrderHandler = async (req, res, next) => {
         const newOrder = {
             id: orderId,
             userKey,
-            createdAt: new Date().toISOString,
+            createdAt: new Date().toISOString(),
             status: 'paid',
             paymentMethod,
             customer: {
@@ -122,5 +122,25 @@ router.get('/:orderId', auth, async (req, res, next) => {
         next(error);
     }
 });
+
+router.delete('/:orderId', auth, async (req, res,next) => {
+    try {
+        const userKey = getAuthUserKey(req);
+        const targetId = String(req.params.orderId ?? '').trim();
+
+        if (!targetId) {
+            return res.status(400).json({ message: 'ID de pedido no valido.' });
+        }
+
+        const deleted = await deleteUSerOrder(userKey, targetId); 
+        if (!deleted) {
+            return res.status(404).json({ message: 'Pedido no encontrado' });
+        }
+
+        res.json({ message: 'Pedido eliminado correctamente', orderId: targetId });
+    } catch (error) {
+        next(error);
+    }
+})
 
 module.exports = router;
