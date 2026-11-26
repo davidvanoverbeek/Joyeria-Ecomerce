@@ -20,7 +20,7 @@ export class CatalogComponent implements OnInit, OnDestroy {
   private router = inject(Router);
   private destroy$ = new Subject<void>();
   public translationService = inject(TranslationService);
-  public cartToastService = inject(CartToastService);
+  
 
   rawJewels = signal<Jewel[]>([]);
   searchQuery = signal<string>('');
