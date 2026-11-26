@@ -16,7 +16,7 @@ export class CartToastService {
         itemName: ''
     })
 
-    public show(itemName: string, dureationMS = 3000): void {
+    public show(itemName: string, durationMS = 3000): void {
         if (this.hideTimeout) {
             clearTimeout(this.hideTimeout);
         }
@@ -28,7 +28,7 @@ export class CartToastService {
 
         this.hideTimeout = setTimeout(() => {
             this.hide();
-        }, dureationMS);
+        }, durationMS);
     }
 
     public hide(): void {
@@ -39,7 +39,7 @@ export class CartToastService {
 
         this.toastService.update((current) => ({
             ...current,
-            visible: true
+            visible: false
         }));
     }
 }

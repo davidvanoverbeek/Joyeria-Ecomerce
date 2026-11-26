@@ -3,6 +3,7 @@ import { AuthService } from "./auth.service";
 import { Product } from "../models/product.model";
 import { CartItem } from "../models/cart-item.model";
 import { HttpClient } from "@angular/common/http";
+import { CartToastService } from "./cart-toast.service";
 
 interface CartApiResponse {
     items: CartItem[];
@@ -14,6 +15,7 @@ interface CartApiResponse {
 export class CartService {
     private http = inject(HttpClient);
     private authService = inject(AuthService);
+    private cartToastService = inject(CartToastService);
 
     private readonly apiUrl = 'http://localhost:3000/api/cart';
     private cartItemsSignal = signal<CartItem[]>([]);
@@ -98,7 +100,10 @@ export class CartService {
                 quantity: qty
             })
             .subscribe({
-                next: (res) => this.cartItemsSignal.set(res.items),
+                next: (res) => {
+                    this.cartItemsSignal.set(res.items);
+                    this.cartToastService.show(product.name);
+                },
                 error: (err) => console.error('Error al añadir añ carrito:', err)
             });
     }
