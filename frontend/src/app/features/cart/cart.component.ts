@@ -14,12 +14,9 @@ import { TranslationService } from '@app/core/services/translation.service';
 export class CartComponent {
   public cartService = inject(CartService);
   public translationService = inject(TranslationService);
+  private router = inject(Router);
   
-  constructor (
-    private router: Router
-  ) {}
-
-  getProductId(item: any): string {
+  getProductId(item: CartItem | any): string {
     if (!item) return '';
     if (typeof item === 'string') return item;
     if (item.product) {
@@ -48,9 +45,5 @@ export class CartComponent {
 
   proceedToCheckout(): void {
     this.router.navigate(['/checkout']);
-  }
-
-  onCheckout(): void {
-    console.log('Procesando orden de compra segura por un valor total de: ', this.cartService.totalPrice());
   }
 }

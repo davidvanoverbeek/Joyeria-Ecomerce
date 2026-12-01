@@ -1,8 +1,7 @@
-const { write, read } = require("fs");
 const fs = require("fs/promises");
 const path = require("path");
 
-const ORDERS_DB_PATH = path.join(__dirname, '..', 'db/orders.json');
+const ORDERS_DB_PATH = path.join(__dirname, '..', 'db', 'orders.json');
 
 let writeQueue = Promise.resolve();
 
@@ -59,7 +58,7 @@ const addUserOrder = (userKey, newOrder) =>
         return newOrder;
     });
 
-const deleteUSerOrder = (userKey, orderId) =>
+const deleteUserOrder = (userKey, orderId) =>
     enqueueWrite(async () => {
         const db = await readOrdersDb();
         const key = normalizeKey(userKey);
@@ -80,5 +79,5 @@ const deleteUSerOrder = (userKey, orderId) =>
 module.exports = {
     getUserOrders,
     addUserOrder,
-    deleteUSerOrder
+    deleteUserOrder
 };

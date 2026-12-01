@@ -15,7 +15,7 @@ export interface OrderItem {
     subtotal: number;
 }
 
-export interface OrderCustomaerInfo {
+export interface OrderCustomerInfo {
     fullName: string;
     email: string;
     phone?: string;
@@ -31,7 +31,7 @@ export interface Order {
     createdAt: string;
     status: OrderStatus;
     paymentMethod: string;
-    customer: OrderCustomaerInfo;
+    customer: OrderCustomerInfo;
     notes?: string;
     items: OrderItem[];
     totalItems: number;
@@ -39,8 +39,8 @@ export interface Order {
 }
 
 export interface CheckoutPayload {
-    customer: OrderCustomaerInfo;
-    shippingAddress?: Partial<OrderCustomaerInfo>;
+    customer: OrderCustomerInfo;
+    shippingAddress?: Partial<OrderCustomerInfo>;
     paymentMethod?: string;
     notes?: string;
 }

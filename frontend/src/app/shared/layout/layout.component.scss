@@ -1,0 +1,182 @@
+@use '../../../styles/utils/variables' as *;
+
+.layout__shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: $color-fondo;
+}
+
+.layout__main {
+    flex: 1 0 auto;
+    width: 100%;
+}
+
+.app__toast {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: 400px;
+    width: calc(100% - 3rem);
+    padding: 0.95rem 1.1rem;
+    border-radius: $radio-lg;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    animation: toastSlideIn 0.22s ease-out;
+
+    &-succes {
+        background-color: rgba(232, 245, 233, 0.86);
+        border: 1px solid rgba(46, 125, 50, 0.35);
+        color: #1b4d20;
+
+        .app__toast-title {
+            color: #2e7d32;
+        }
+
+        .app__toast-link {
+            background-color: #2e7d32;
+            color: #ffffff;
+
+            &:hover {
+                background-color: #1b5e20;
+            }
+        }
+    }
+
+    &-error {
+        background-color: rgba(255, 235, 238, 0.88);
+        border: 1px solid rgba(198, 40, 40, 0.35);
+        color: #5c1414;
+
+        .app__toast-title {
+            color: #c62828;
+        }
+
+        .app__toast-link {
+            background-color: #c62828;
+            color: #ffffff;
+
+            &:hover {
+                background-color: #8e0000;
+            }
+        }
+    }
+
+    &-info {
+        background-color: rgba(250, 246, 236, 0.88);
+        border: 1px solid rgba(212, 175, 55, 0.45);
+        color: $color-oscuro;
+
+        .app__toast-title {
+            color: $color-oro-hover;
+        }
+    }
+}
+
+.app__toast-title {
+    display: block;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06rem;
+    color: $color-oro;
+}
+
+.app__toast-text {
+    margin: 0.2rem 0 0;
+    font-size: 0.9rem;
+    line-height: 1.35;
+}
+
+.app__toast-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-shrink: 0;
+}
+
+.app__toast-link {
+    padding: 0.4rem 0.75rem;
+    border-radius: $radio-md;
+    background-color: $color-oscuro;
+    color: $color-superficie;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover {
+        background-color: $color-oro;
+        color: $color-oscuro;
+    }
+}
+
+.app__toast-close {
+    background: transparent;
+    border: none;
+    color: $color-texto-secundario;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0.15rem 0.35rem;
+
+    &:hover {
+        color: $color-oscuro;
+    }
+}
+
+.global__spinner-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    background-color: rgba(26, 26, 26, 0.35);
+    backdrop-filter: blur(2px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.global__spinner-box {
+    background-color: $color-superficie;
+    border: 1px solid $color-borde;
+    border-radius: $radio-md;
+    padding: 1.75rem 2.25rem;
+    box-shadow: $sombra-media;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+    color: $color-texto-secundario;
+    font-size: 0.9rem;
+}
+
+.luxury__spinner {
+    width: 38px;
+    height: 38px;
+    border: 3px solid $color-borde;
+    border-top-color: $color-oro;
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+}
+
+@keyframes toastSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

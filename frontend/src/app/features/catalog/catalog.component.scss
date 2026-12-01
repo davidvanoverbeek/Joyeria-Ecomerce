@@ -11,7 +11,7 @@
   padding: 1.5rem 2rem;
   border-radius: $radio-sm;
   margin-bottom: 3rem;
-  box-shadow: $sombre-suave;
+  box-shadow: $sombra-suave;
   box-sizing: border-box;
 
   @media (max-width: 768px) {
@@ -222,7 +222,7 @@
   border: 1px solid $color-borde;
   border-radius: $radio-sm;
   overflow: hidden;
-  box-shadow: $sombre-suave;
+  box-shadow: $sombra-suave;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 
   &:hover {

@@ -7,7 +7,7 @@
   background-color: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid $color-borde;
-  box-shadow: $sombre-suave;
+  box-shadow: $sombra-suave;
 
   &__container {
     max-width: 1200px;
@@ -103,7 +103,7 @@
   &:hover {
     background-color: $color-oro;
     color: $color-superficie;
-    border: $color-oro;
+    border-color: $color-oro;
   }
 }
 
@@ -246,7 +246,7 @@
 
   &.is-open {
     max-height: 450px;
-    box-shadow: $sombre-suave;
+    box-shadow: $sombra-suave;
   }
 
   .mobile__nav {

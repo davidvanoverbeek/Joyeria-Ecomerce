@@ -68,7 +68,11 @@ export class SignupComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (countryId) => {
-          if (countryId === '1') {
+          this.comunities.set([]);
+          this.provinces.set([]);
+          this.signupForm.controls.comunityId.setValue('');
+          this.signupForm.controls.provinceId.setValue('');
+          if (countryId) {
             // Carga comunidades solo si hay un país seleccionado en este caso España
             this.locationService.getComunities()
               .pipe(takeUntil(this.destroy$))
@@ -76,12 +80,6 @@ export class SignupComponent implements OnInit, OnDestroy {
                 next: (data: Comunity[]) => this.comunities.set(data),
                 error: (err: unknown) => console.error('Error cargando comunidades: ', err)
               });
-          } else {
-            // Limpieza si el país vuelve a estar vacío
-            this.comunities.set([]);
-            this.provinces.set([]);
-            this.signupForm.controls.comunityId.setValue('');
-            this.signupForm.controls.provinceId.setValue('');
           }
         }
       });
@@ -123,7 +121,7 @@ export class SignupComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: () => {
-          window.location.href = '/catalog';
+        this.router.navigate(['/catalog']);
         },
         error: (err: HttpErrorResponse) => {
           this.errorMessage = err.error?.message || 'Ocurrio un error durante el registro. Intentalo de nuevo.';

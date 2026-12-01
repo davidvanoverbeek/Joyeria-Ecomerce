@@ -1,5 +1,5 @@
-import { Component, signal, inject, TransferState } from "@angular/core";
-import { CommonModule, CurrencyPipe } from "@angular/common";
+import { Component, signal, inject } from "@angular/core";
+import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { Router, RouterLink } from "@angular/router";
 import { TranslationService } from "@app/core/services/translation.service";
@@ -7,7 +7,6 @@ import { CartService } from "@app/core/services/cart.service";
 import { OrderService } from "@app/core/services/order.service";
 import { AuthService } from "@app/core/services/auth.service";
 import { Order } from "@app/core/models/order.model";
-import { group } from "@angular/animations";
 
 @Component({
     selector: 'app-checkout',
@@ -99,7 +98,7 @@ export class CheckoutComponent {
             }
 
             if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(this.formData.cardExpiry)) {
-                return this.translationService.translate('checkout.expiryInvalid');
+                return this.translationService.translate('checkout.cardExpiryInvalid');
             }
 
             if (!/^\d{3}$/.test(this.formData.cardCvv)) {

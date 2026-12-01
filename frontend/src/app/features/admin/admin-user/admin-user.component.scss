@@ -7,7 +7,7 @@
     background: $color-superficie;
     border-radius: $radio-lg;
     border: 1px solid $color-borde;
-    box-shadow: $sombre-suave;
+    box-shadow: $sombra-suave;
     font-family: system-ui, -apple-system, sans-serif;
 
     @media (max-width: 768px) {
@@ -58,7 +58,7 @@
         background: $color-superficie;
         border-radius: $radio-md;
         border: 1px solid $color-borde;
-        box-shadow: $sombre-suave;
+        box-shadow: $sombra-suave;
         overflow: hidden;
         display: flex;
         flex-direction: column;

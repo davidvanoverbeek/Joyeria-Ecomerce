@@ -60,7 +60,7 @@
     </div>
   } @else {
     <div class="products__grid">
-      @for (jewel of filteredJewels(); track jewel.id) {
+      @for (jewel of filteredJewels(); track jewel.id || jewel._id || $index) {
         <article class="product__card">
           <div class="image__wrapper">
             <img [src]="jewel.imageUrl || 'assets/images/placeholder.jpg'" [alt]="jewel.name">
@@ -91,7 +91,7 @@
         {{ translationService.translate('pagination.prev') }}
       </button>
       <span class="page__indicator">
-        {{ translationService.translate('pagination.page') }} {{ currentPage() }} de {{ totalPages() }}
+        {{ translationService.translate('pagination.page') }} {{ currentPage() }} {{ totalPages() }}
       </span>
       <button (click)="changePage(currentPage() + 1)" [disabled]="currentPage() === totalPages()">
         {{ translationService.translate('pagination.next') }}

@@ -1,6 +1,8 @@
 @use '../../../styles/utils/variables' as *;
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -210,7 +212,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: $sombre-suave;
+    box-shadow: $sombra-suave;
     font-size: 1rem;
 
     @media (max-width: 768px) {
@@ -288,7 +290,7 @@
     border-radius: $radio-md; 
     overflow: hidden; 
     cursor: pointer;
-    box-shadow: $sombre-suave;
+    box-shadow: $sombra-suave;
     transition: transform 0.4s ease, box-shadow 0.4s ease;
 
     &:hover {
@@ -361,22 +363,3 @@
     }
   }
 } 
-
-.footer { 
-    background: $color-oscuro; 
-    color: $color-texto-suave;
-    padding: 3rem 1rem;
-
-    .footer__content { 
-        max-width: 1200px; 
-        margin: 0 auto; 
-        display: flex; 
-        justify-content: space-between; 
-        flex-wrap: wrap; 
-        gap: 2rem;
-        
-        h3, h4 { 
-            color: $color-superficie; 
-        } 
-    } 
-}

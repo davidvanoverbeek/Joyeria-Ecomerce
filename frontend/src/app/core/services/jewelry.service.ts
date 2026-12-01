@@ -28,7 +28,7 @@ export class JewelryService {
     }
 
     searchSuggestions(query: string): Observable<Jewel[]> {
-        return this.http.get<any>(`/api/paginated-entities?table=jewerly&search=${encodeURIComponent(query)}`);
+        return this.http.get<any>(`/api/paginated-entities?table=jewelry&search=${encodeURIComponent(query)}`);
     }
 
     getPaginated(page: number, limit: number): Observable<PaginatedResponse<Jewel>> {

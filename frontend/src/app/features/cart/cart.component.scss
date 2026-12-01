@@ -48,7 +48,7 @@
   border-radius: $radio-sm;
   margin-bottom: 1.5rem;
   gap: 1.5rem;
-  box-shadow: $sombre-suave;
+  box-shadow: $sombra-suave;
 
   @media (max-width: 480px) {
     flex-direction: column;
@@ -173,7 +173,7 @@
   border-radius: $radio-sm;
   position: sticky;
   top: 100px;
-  box-shadow: $sombre-suave;
+  box-shadow: $sombra-suave;
 
   @media (max-width: 480px) {
     padding: 1.25rem;
@@ -260,7 +260,7 @@
   background: $color-superficie;
   border: 1px solid $color-borde;
   border-radius: $radio-sm;
-  box-shadow: $sombre-suave;
+  box-shadow: $sombra-suave;
 
   .icon { 
     font-size: 3rem; 

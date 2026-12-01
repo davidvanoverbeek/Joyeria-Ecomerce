@@ -1,0 +1,29 @@
+@use '../../../../styles/utils/variables' as *;
+
+.footer {
+    background-color: $color-oscuro;
+    color: #e6dfd5;
+    padding: 3rem 1.5rem;
+    margin-top: auto;
+
+    &__content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 2rem;
+
+        h3,
+        h4 {
+            color: $color-superficie;
+            margin: 0 0 0.5rem;
+        }
+
+        p {
+            margin: 0.25rem 0;
+            font-size: 0.92rem;
+        }
+    }
+}

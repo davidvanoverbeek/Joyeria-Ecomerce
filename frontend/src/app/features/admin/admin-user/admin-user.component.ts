@@ -39,14 +39,16 @@ export class AdminUsersComponent implements OnInit, OnDestroy{
 
     toggleUserRole(user: any): void {
         const currentRole = (user.role || '').toUpperCase();
-        const newRole = user.role === 'ADMIN' ? 'USER' : 'ADMIN';
+        const newRole: 'ADMIN' | 'USER' = currentRole === 'ADMIN' ? 'USER' : 'ADMIN';
         const userId = user.id || user._id;
+
+        if (!userId) return;
 
         this.userService.updateUserRole(userId, newRole)
             .pipe(takeUntil(this.destroy$))
             .subscribe({
                 next: () => {
-                    const updatedList: any[] = this.users().map(u => {
+                    const updatedList: User[] = this.users().map(u => {
                         const currentId = u.id || u._id;
                         return currentId === userId ? { ...u, role: newRole } : u;
                     });

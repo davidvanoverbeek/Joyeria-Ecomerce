@@ -1,0 +1,58 @@
+<div class="layout__shell">
+    <app-header></app-header>
+
+    <main class="layout__main">
+        <router-outlet></router-outlet>
+    </main>
+
+    <app-footer></app-footer>
+
+    @if (toastService.toast().visible) {
+        <div 
+            class="app__toast"
+            [class.app__toast-success]="toastService.toast().variant === 'success'"
+            [class.app__toast-error]="toastService.toast().variant === 'error'"
+            [class.app__toast-info]="toastService.toast().variant === 'info'"
+            role="status"
+            aria-live="polite"
+        >
+            <div class="app__toast-content">
+                <strong class="app__toast-title">
+                    {{ translationService.translate(toastService.toast().titleKey) }}
+                </strong>
+                <p class="cart__toast-text">
+                    {{ toastService.toast().message }}
+                </p>
+            </div>
+
+            <div class="app__toast-actions">
+                @if (toastService.toast().action; as act) {
+                    <a
+                        [routerLink]="act.route"
+                        class="app__toast-link"
+                        (click)="toastService.hide()"
+                    >
+                        {{ translationService.translate('cart.viewCart') }}
+                    </a>
+                }
+                <button
+                    type="button"
+                    class="app__toast-close"
+                    aria-label="Cerrar"
+                    (click)="toastService.hide()"
+                >
+                    &times;
+                </button>
+            </div>
+        </div>
+    }
+
+    @if (loadingService.isLoading()) {
+        <div class="global__spinner-backdrop" role="status" aria-live="polite">
+            <div class="global__spinner-box">
+                <div class="luxury__spinner"></div>
+                <p>{{ translationService.translate('catalog.loading') }}</p>
+            </div>
+        </div>
+    }
+</div>

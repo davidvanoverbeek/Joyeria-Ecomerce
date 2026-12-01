@@ -61,7 +61,14 @@ export class AdminJewelComponent implements OnInit, OnDestroy {
     openCreateModal(): void {
         this.isEditing.set(false);
         this.currentJewelId = null;
-        this.jewelForm.reset();
+        this.jewelForm.reset({
+            name: '',
+            description: '',
+            price: 0,
+            imageUrl: '',
+            stock: 0,
+            category: 'Anillos'
+        });
         this.isModalOpen.set(true);
     }
 
@@ -82,6 +89,7 @@ export class AdminJewelComponent implements OnInit, OnDestroy {
         console.log('Es valido?', this.jewelForm.valid);
 
         if (this.jewelForm.invalid) {
+            this.jewelForm.markAllAsTouched();
             console.warn('El formulario es invalido. Campos con error:', this.jewelForm.controls);
             return;
         }

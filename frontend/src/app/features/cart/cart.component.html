@@ -30,7 +30,7 @@
                             <button
                                 type="button"
                                 (click)="incrementQuantity(item.product.id || item.product._id)"
-                                [disabled]="item.product.stock && item.quantity >= item.product.stock" 
+                                [disabled]="item.product.stock !== undefined && item.quantity >= item.product.stock" 
                                 class="button__quantity"
                             >
                                 +

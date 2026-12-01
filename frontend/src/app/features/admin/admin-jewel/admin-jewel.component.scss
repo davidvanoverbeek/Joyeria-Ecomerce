@@ -103,7 +103,7 @@
         background: $color-superficie;
         border-radius: $radio-md;
         border: 1px solid $color-borde;
-        box-shadow: $sombre-suave;
+        box-shadow: $sombra-suave;
         overflow: hidden;
         display: flex;
         flex-direction: column;
@@ -158,7 +158,13 @@
                 font-weight: 400;
             }
 
-            .jewel__description {
+            .jewels__description {
+                margin: 0;
+                font-size: 0.9rem;
+                color: $color-texto-secundario;
+            }
+
+            .jewel__card-details {
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
@@ -258,6 +264,7 @@
             align-items: center;
             background: $color-superficie;
 
+            h2,
             h3 {
                 margin: 0;
                 font-size: 1.4rem;
@@ -297,7 +304,9 @@
                 color: $color-texto-secundario;
             }
 
-            input, select, textarea {
+            input,
+            select, 
+            textarea {
                 padding: 0.65rem 0.8rem;
                 border: 1px solid $color-borde;
                 border-radius: $radio-sm;

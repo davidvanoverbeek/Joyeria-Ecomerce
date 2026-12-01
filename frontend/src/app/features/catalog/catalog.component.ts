@@ -1,10 +1,9 @@
 import { CommonModule } from '@angular/common';
 import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { Jewel } from '@app/core/models/jewel.model';
 import { JewelryService } from '@app/core/services/jewelry.service';
-import { CartToastService } from '@app/core/services/cart-toast.service';
 import { TranslationService } from '@app/core/services/translation.service';
 import { Subject, takeUntil } from 'rxjs';
 
@@ -17,7 +16,6 @@ import { Subject, takeUntil } from 'rxjs';
 })
 export class CatalogComponent implements OnInit, OnDestroy {
   private jewerlyService = inject(JewelryService);
-  private router = inject(Router);
   private destroy$ = new Subject<void>();
   public translationService = inject(TranslationService);
   

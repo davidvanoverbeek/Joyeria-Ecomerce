@@ -1,9 +1,9 @@
-import { Injectable, inject, signal, computed, effect } from "@angular/core";
-import { AuthService } from "./auth.service";
-import { Product } from "../models/product.model";
-import { CartItem } from "../models/cart-item.model";
 import { HttpClient } from "@angular/common/http";
-import { CartToastService } from "./cart-toast.service";
+import { Injectable, computed, effect, inject, signal } from "@angular/core";
+import { CartItem } from "../models/cart-item.model";
+import { Product } from "../models/product.model";
+import { AuthService } from "./auth.service";
+import { ToastService } from "./toast.service";
 
 interface CartApiResponse {
     items: CartItem[];
@@ -15,7 +15,7 @@ interface CartApiResponse {
 export class CartService {
     private http = inject(HttpClient);
     private authService = inject(AuthService);
-    private cartToastService = inject(CartToastService);
+    private toastService = inject(ToastService);
 
     private readonly apiUrl = 'http://localhost:3000/api/cart';
     private cartItemsSignal = signal<CartItem[]>([]);
@@ -102,7 +102,7 @@ export class CartService {
             .subscribe({
                 next: (res) => {
                     this.cartItemsSignal.set(res.items);
-                    this.cartToastService.show(product.name);
+                    this.toastService.show(product.name);
                 },
                 error: (err) => console.error('Error al añadir añ carrito:', err)
             });

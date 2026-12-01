@@ -38,36 +38,4 @@
             <p>{{ translationService.translate('detail.loading') }}</p>
         </div>
     }
-
-    @if (cartToastService.toastService().visible) {
-        <div class="cart__toast" role="status" aria-live="polite">
-            <div class="cart__toast-content">
-                <strong class="cart__toast-tiltle">
-                    {{ translationService.translate('cart.addedToastTitle') }}
-                </strong>
-                <p class="cart__toast-text">
-                    <strong>{{ cartToastService.toastService().itemName }}</strong>
-                    {{ translationService.translate('cart.addedToastMessage') }}
-                </p>
-            </div>
-
-            <div class="cart__toast-actions">
-                <a 
-                routerLink="/cart"
-                class="cart__toast-link"
-                (click)="cartToastService.hide()"
-                >
-                    {{ translationService.translate('cart.viewCart') }}
-                </a>
-                <button
-                    type="button"
-                    class="cart__toast-close"
-                    aria-label="Cerrar"
-                    (click)="cartToastService.hide()"
-                >
-                    X
-                </button>
-            </div>
-        </div>
-    }
 </div>

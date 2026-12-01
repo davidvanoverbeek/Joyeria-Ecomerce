@@ -29,7 +29,7 @@
                         <div class="jewel__card-details">
                             <span class="column__price">{{ jewel.price | currency:'EUR' }}</span>
                             <br>
-                            <span class="column__stock" [class.strock__low]="(jewel.stock ?? 0) < 3">Stock: {{ jewel.stock }} uds.</span>
+                            <span class="column__stock" [class.stock__low]="(jewel.stock ?? 0) < 3">Stock: {{ jewel.stock }} uds.</span>
                         </div>
                     </div>
 

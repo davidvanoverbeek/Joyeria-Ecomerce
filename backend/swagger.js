@@ -3,14 +3,13 @@ const swaggerJSDoc = require("swagger-jsdoc");
 const swaggerDefinition = {
   openapi: "3.0.0",
   info: {
-    title: "Generic CRUD API",
+    title: "Dayla Jewels API",
     version: "1.0.0",
     description:
-      "A simple Node.js API that provides CRUD operations for any entity type using a JSON file as a database",
+      "API en Node.js y Express para gestion de joyas, usuarios, ubicacion, carrito y pedidos de Dayla Jewels",
     contact: {
-      name: "API Support",
-      url: "https://example.com",
-      email: "support@example.com",
+      name: "Dayla Jewels",
+      email: "admin@dayalajewels.com",
     },
   },
   servers: [

@@ -1,17 +1,15 @@
 {
   "cornelis": [
     {
-      "productId": "9cc1221c-9968-4351-9f45-a1e6af4a8d7c",
+      "productId": "8",
       "product": {
-        "id": "9cc1221c-9968-4351-9f45-a1e6af4a8d7c",
-        "name": "Anillo Aura Diamantes y Rubi",
-        "description": "Exclusiva pieza artesanal de oro blanco de 18K coronada por un rubi biramo central de talla ovalada y halo de diamantes.",
-        "price": 1000,
-        "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsyflPXjZf-6soD52aMsKy_eQWW9LDZl9zmYsL-yTjeiVfemjPyWifxCxh&s=10",
-        "stock": 5,
-        "category": "Anillos",
-        "createdAt": "2026-11-19T09:14:24.866Z",
-        "updatedAt": "2026-11-19T09:14:39.269Z"
+        "id": "8",
+        "name": "Pulsera Rigida Bangle Solstice",
+        "description": "Brazalete rigido de lineas limpias con detalles de pequeños diamantes incrustados en su seccion frontal de oro amarillo.",
+        "price": 1650,
+        "imageUrl": "https://joyeroscabranes.com/7275-large_default/pulsera-rigida-de-oro-amarillo-con-diamantes-1343.jpg",
+        "stock": 6,
+        "category": "Pulseras"
       },
       "quantity": 1
     }

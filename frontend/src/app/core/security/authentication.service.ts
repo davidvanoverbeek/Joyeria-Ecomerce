@@ -11,7 +11,7 @@ export class AuthenticationService {
   private http: HttpClient = inject(HttpClient);
   private router = inject(Router);
 
-  private apiUrl = 'htpps://localhost:3000';
+  private apiUrl = 'http://localhost:3000';
 
   public readonly LOGIN_PATH = '/api/auth/signin';
   public readonly SIGNUP_PATH = '/api/auth/signup';

@@ -1,5 +1,5 @@
 <div class="checkout__page">
-    <header>
+    <header class="checkout__header">
         <p class="checkout__subtitle">
             {{ translationService.translate('checkout.subtitle') }}
         </p>
@@ -212,7 +212,7 @@
 
                                 <div class="virtual__card-back">
                                     <div class="magnetic__strip"></div>
-                                    <div class="cvv__brand">
+                                    <div class="cvv__band">
                                         <span class="cvv__label">CVV</span>
                                         <div class="cvv__box">{{ formData.cardCvv || '•••' }}</div>
                                     </div>
@@ -299,9 +299,9 @@
                         <div class="payment__method-box">
                             <p class="method__info">{{ translationService.translate('checkout.transferInfo') }}</p>
                             <div class="bank__details">
-                                <p><strong>Titular:</strong> Dayla Jewels S.L.</p>
+                                <p><strong>{{ translationService.translate('checkout.transferHolderLabel') }}</strong> Dayla Jewels S.L.</p>
                                 <p><strong>IBAN:</strong> ES91 2100 0418 4502 0005 1332</p>
-                                <p><strong>Concepto sugerido:</strong> {{ formData.fullName || 'Pedido Dayla Jewels' }}</p>
+                                <p><strong>{{ translationService.translate('checout.transferConceptLabel') }}</strong> {{ formData.fullName || translationService.translate('checkout.transferDefaultConcept') }}</p>
                             </div>
                         </div>
                     }
