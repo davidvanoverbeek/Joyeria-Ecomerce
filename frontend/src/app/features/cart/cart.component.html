@@ -13,7 +13,11 @@
                         <div class="item__details">
                             <span class="category">{{ item.product.category }}</span>
                             <h3>{{ item.product.name }}</h3>
-                            <button class="button__remove" (click)="removeItem(item)">
+                            <button
+                                type="button"
+                                class="button__remove" 
+                                (click)="removeItem(item)"
+                            >
                                 {{ translationService.translate('cart.removeBtn') }}
                             </button>
                         </div>

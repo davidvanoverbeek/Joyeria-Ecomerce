@@ -50,6 +50,10 @@ export class CartComponent {
       return;
     }
     this.cartService.removeFromCart(id);
+    this.toastService.showSuccess(
+      'cart.itemRemovedTitle',
+      this.translationService.translate('cart.itemRemovedMsg')
+    );
   }
 
   proceedToCheckout(): void {

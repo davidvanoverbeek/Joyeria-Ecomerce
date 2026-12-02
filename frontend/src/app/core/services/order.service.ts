@@ -7,10 +7,10 @@ import {
     Order,
     CheckoutPayload,
     CheckoutResponse,
-    OrdersListResponse,
-    SingleOrderResponse
+    OrdersListResponse
 } from "../models/order.model";
-import { CurrencyPipe } from "@angular/common";
+import { TranslationService } from "./translation.service";
+import { ToastService } from "./toast.service";
 
 @Injectable({
     providedIn: 'root'
@@ -19,6 +19,8 @@ export class OrderService {
     private http = inject(HttpClient);
     private authService = inject(AuthService);
     private cartService = inject(CartService);
+    private toastService = inject(ToastService);
+    public translationService = inject(TranslationService);
 
     private readonly ordersApiUrl = 'http://localhost:3000/api/orders';
     private readonly checkoutPayUrl = 'http://localhost:3000/api/checkout/pay';
@@ -112,6 +114,12 @@ export class OrderService {
     }
 
     public deleteOrder(orderId: string | number): Observable<void> {
+        const rawId = String(orderId ?? '').trim();
+        if (!rawId) {
+            this.toastService.showError(undefined, 'toast.genericError');
+            return throwError(() => new Error('Order ID missing'));
+        }
+
         const cleanId = encodeURIComponent(String(orderId ?? '').trim());
         this.errorsSignal.set(null);
 
@@ -127,9 +135,8 @@ export class OrderService {
             }),
             catchError((err) => {
                 console.error('Error eliminando el pedido:', err);
-                const message =
-                    err?.error?.message || 'No se pudo eliminar el pedido. Inténtalo de nuevo.';
-                this.errorsSignal.set(message);
+                this.errorsSignal.set('No se pudo eliminar el pedido. Intentalo de nuevo.');
+                this.toastService.showError(err, 'toast.genericError');
                 return throwError(() => err);
             })
         );

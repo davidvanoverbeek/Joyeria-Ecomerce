@@ -2,7 +2,7 @@ const express = require("express");
 const crypto = require("crypto");
 const { auth } = require("../middleware/auth");
 const { getUserCart, saveUserCart } = require("../storage/cart.storage");
-const { getUserOrders, addUserOrder, deleteUSerOrder } = require("../storage/orders.storage");
+const { getUserOrders, addUserOrder, deleteUserOrder } = require("../storage/orders.storage");
 
 const router = express.Router();
 
@@ -132,7 +132,7 @@ router.delete('/:orderId', auth, async (req, res,next) => {
             return res.status(400).json({ message: 'ID de pedido no valido.' });
         }
 
-        const deleted = await deleteUSerOrder(userKey, targetId); 
+        const deleted = await deleteUserOrder(userKey, targetId); 
         if (!deleted) {
             return res.status(404).json({ message: 'Pedido no encontrado' });
         }

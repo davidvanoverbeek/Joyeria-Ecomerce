@@ -81,6 +81,8 @@ export class TranslationService {
             // Cart
             'cart.title': 'Tu Cesta de Alta Joyeria',
             'cart.removeBtn': 'Eliminar pieza',
+            'cart.itemRemovedTitle': 'Pieza eliminada',
+            'cart.itemRemovedMsg': 'La pieza se ha eliminado de tu cesta.', 
             'cart.summaryTitle': 'Resumen del Pedido',
             'cart.itemsAdded': 'Piezas añadidas:',
             'cart.shipping': 'Gastos de envio asegurado:',
@@ -293,6 +295,8 @@ export class TranslationService {
             // Cart
             'cart.title': 'Your Fine Jewelrty Cart',
             'cart.removeBtn': 'Remove piece',
+            'cart.itemRemovedTitle': 'Piece removed',
+            'cart.itemRemovedMsg': 'The piece has been removed from your bag.',
             'cart.summaryTitle': 'Order Summary',
             'cart.itemsAdded': 'Items added:',
             'cart.shipping': 'Insured shipping fees:',
