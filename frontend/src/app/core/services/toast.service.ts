@@ -9,8 +9,8 @@ export interface ToastActionLink {
     route: string;
 }
 
-export interface ToastPayload {
-    visible: boolean;
+export interface ToastItem {
+    id: number;
     variant: ToastVariant;
     titleKey: string;
     message: string;
@@ -22,38 +22,21 @@ export interface ToastPayload {
 })
 export class ToastService {
     private translationService = inject(TranslationService);
-    private hideTimeout: ReturnType<typeof setTimeout> | null = null;
+    private nextId = 1;
+    private timers = new Map<number,ReturnType<typeof setTimeout>>();
 
-    private _toast = signal<ToastPayload>({
-        visible: false,
-        variant: 'success',
-        titleKey: '',
-        message: ''
-    });
-
+    private _toast = signal<ToastItem[]>([]);
     public readonly toast = this._toast.asReadonly();
 
     public showSuccess(titleKey: string, message: string, action?: ToastActionLink, durationMs = 4000): void {
-        this.present({
-            visible: true,
-            variant: 'success',
-            titleKey,
-            message,
-            action
-        }, durationMs);
+        this.pushToast('success', titleKey, message, action, durationMs);
     }
 
     public showInfo(titleKey: string, message: string, action?: ToastActionLink, durationMs = 4000): void {
-        this.present({
-            visible: true,
-            variant: 'info',
-            titleKey,
-            message,
-            action
-        }, durationMs);
+        this.pushToast('info', titleKey, message, action, durationMs);
     }
 
-    public showError(err?: unknown, fallbackKey: 'toast.genericError', durationMS = 5000): void {
+    public showError(err?: unknown, fallbackKey = 'toast.genericError', durationMS = 5000): void {
         let status: number | undefined;
 
         if (err instanceof HttpErrorResponse) {
@@ -63,32 +46,34 @@ export class ToastService {
         }
 
         const safeMessage = this.resolveSafeErrorMessage(status, fallbackKey);
-
-        this.present({
-            visible: true,
-            variant: 'error',
-            titleKey: 'toast.errorTitle',
-            message: safeMessage
-        }, durationMS);
+        this.pushToast('error', 'toast.genericError', safeMessage, undefined, durationMS);
     }
 
-    public hide(): void {
-        if (this.hideTimeoutId) {
-            clearTimeout(this.hideTimeoutId);
-            this.hideTimeout = null;
+    public dismiss(id: number): void {
+        const timer = this.timers.get(id);
+        if (timer) {
+            clearTimeout(timer);
+            this.timers.delete(id);
         }
-        this._toast.update((current) => ({ ...current, visible: false}));
+
+        this._toast.update(list => list.filter(t => t.id !== id));
     }
 
-    private present(payload: ToastPayload, durationMS: number): void {
-        if (this.hideTimeoutId) {
-            clearTimeout(this.hideTimeoutId);
-        }
+    private pushToast(
+        variant: ToastVariant,
+        titleKey: string,
+        message: string,
+        action: ToastActionLink | undefined,
+        durationMS: number
+    ): void {
+        const id = this.nextId++;
+        const item: ToastItem = { id, variant, titleKey, message, action };
 
-        this._toast.set(payload);
-
+        this._toast.update(list => [...list, item]);
+    
         if (durationMS > 0) {
-            this.hideTimeoutId = setTimeout(() => this.hide(), durationMS); 
+            const timer = setTimeout(() => this.dismiss(id), durationMS);
+            this.timers.set(id, timer);
         }
     }
 

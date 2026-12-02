@@ -12,38 +12,47 @@
     width: 100%;
 }
 
-.app__toast {
+.toast__stack {
     position: fixed;
-    right: 1.5rem;
-    bottom: 1.5rem;
-    z-index: 2000;
+    top: 1.25rem;
+    right: 1.25rem;
+    z-index: 2500;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 390px;
+    width: calc(100% - 2.5rem);
+    pointer-events: none;
+}
+
+.app__toast {
+    pointer-events: auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    max-width: 400px;
-    width: calc(100% - 3rem);
+    gap: 0.9rem;
     padding: 0.95rem 1.1rem;
     border-radius: $radio-lg;
-    backdrop-filter: blur(10px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    backdrop-filter: blur(12px);
+    --webkit-backdrop-filter: blur(12px);
+    box-shadow: $sombra-media;
     animation: toastSlideIn 0.22s ease-out;
 
-    &-succes {
+    &-success {
         background-color: rgba(232, 245, 233, 0.86);
         border: 1px solid rgba(46, 125, 50, 0.35);
-        color: #1b4d20;
+        color: #143d18;
 
         .app__toast-title {
-            color: #2e7d32;
+            color: #1f5c24;
         }
 
         .app__toast-link {
-            background-color: #2e7d32;
-            color: #ffffff;
+            background-color: #1f5c24;
+            color: $color-superficie;
 
             &:hover {
-                background-color: #1b5e20;
+                background-color: #143d18;
             }
         }
     }
@@ -51,29 +60,39 @@
     &-error {
         background-color: rgba(255, 235, 238, 0.88);
         border: 1px solid rgba(198, 40, 40, 0.35);
-        color: #5c1414;
+        color: #4a0e0e;
 
         .app__toast-title {
-            color: #c62828;
+            color: #9e1b1b;
         }
 
         .app__toast-link {
-            background-color: #c62828;
-            color: #ffffff;
+            background-color: #9e1b1b;
+            color: $color-superficie;
 
             &:hover {
-                background-color: #8e0000;
+                background-color: #6e1010;
             }
         }
     }
 
     &-info {
-        background-color: rgba(250, 246, 236, 0.88);
-        border: 1px solid rgba(212, 175, 55, 0.45);
-        color: $color-oscuro;
+        background-color: rgba(255, 255, 255, 0.78);
+        border: 1px solid rgba(26, 26, 26, 0.16);
+        color: $color-texto-principal;
 
         .app__toast-title {
             color: $color-oro-hover;
+        }
+
+        .app__toast-link {
+            background-color: $color-oscuro;
+            color: $color-superficie;
+
+            &:hover {
+                background-color: $color-oro;
+                color: $color-oscuro;
+            }
         }
     }
 }

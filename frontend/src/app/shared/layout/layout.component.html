@@ -7,43 +7,46 @@
 
     <app-footer></app-footer>
 
-    @if (toastService.toast().visible) {
-        <div 
-            class="app__toast"
-            [class.app__toast-success]="toastService.toast().variant === 'success'"
-            [class.app__toast-error]="toastService.toast().variant === 'error'"
-            [class.app__toast-info]="toastService.toast().variant === 'info'"
-            role="status"
-            aria-live="polite"
-        >
-            <div class="app__toast-content">
-                <strong class="app__toast-title">
-                    {{ translationService.translate(toastService.toast().titleKey) }}
-                </strong>
-                <p class="cart__toast-text">
-                    {{ toastService.toast().message }}
-                </p>
-            </div>
-
-            <div class="app__toast-actions">
-                @if (toastService.toast().action; as act) {
-                    <a
-                        [routerLink]="act.route"
-                        class="app__toast-link"
-                        (click)="toastService.hide()"
-                    >
-                        {{ translationService.translate('cart.viewCart') }}
-                    </a>
-                }
-                <button
-                    type="button"
-                    class="app__toast-close"
-                    aria-label="Cerrar"
-                    (click)="toastService.hide()"
+    @if (toastService.toast().length > 0) {
+        <div class="toast__stack">
+            @for (toast of toastService.toast(); track toast.id) {
+                <div 
+                    class="app__toast"
+                    [class.app__toast-success]="toast.variant === 'success'"
+                    [class.app__toast-error]="toast.variant === 'error'"
+                    [class.app__toast-info]="toast.variant === 'info'"
+                    role="status"
                 >
-                    &times;
-                </button>
-            </div>
+                    <div class="app__toast-content">
+                        <strong class="app__toast-title">
+                            {{ translationService.translate(toast.titleKey) }}
+                        </strong>
+                        <p class="app__toast-text">
+                            {{ toast.message }}
+                        </p>
+                    </div>
+
+                    <div class="app__toast-actions">
+                        @if (toast.action; as act) {
+                            <a
+                                [routerLink]="act.route"
+                                class="app__toast-link"
+                                (click)="toastService.dismiss(toast.id)"
+                            >
+                                {{ translationService.translate('cart.viewCart') }}
+                            </a>
+                        }
+                        <button
+                            type="button"
+                            class="app__toast-close"
+                            aria-label="Cerrar"
+                            (click)="toastService.dismiss(toast.id)"
+                        >
+                            &times;
+                        </button>
+                    </div>
+                </div>
+            }
         </div>
     }
 

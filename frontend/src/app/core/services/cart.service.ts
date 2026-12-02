@@ -4,6 +4,7 @@ import { CartItem } from "../models/cart-item.model";
 import { Product } from "../models/product.model";
 import { AuthService } from "./auth.service";
 import { ToastService } from "./toast.service";
+import { TranslationService } from "./translation.service";
 
 interface CartApiResponse {
     items: CartItem[];
@@ -16,15 +17,16 @@ export class CartService {
     private http = inject(HttpClient);
     private authService = inject(AuthService);
     private toastService = inject(ToastService);
+    private translationService = inject(TranslationService);
 
-    private readonly apiUrl = 'http://localhost:3000/api/cart';
+    private readonly apiUrl = '/api/cart';
     private cartItemsSignal = signal<CartItem[]>([]);
     private lastLoadedUserKey: string | null = null;
 
     public cartItems = this.cartItemsSignal.asReadonly();
 
     public totalItems = computed (() =>
-        this.cartItemsSignal().reduce((acc, item) => acc + item.quantity, 0)
+        this.cartItemsSignal().reduce((acc, item) => acc + (Number(item.quantity) || 0), 0)
     );
 
     public totalPrice = computed(() =>
@@ -38,8 +40,9 @@ export class CartService {
     constructor() {
         // Carga o limpiar el carrito automaticamente segun el usuario activo
         effect(() => {
-            const user = this.authService.currentUser();
-            const userKey = user?.id != null ? String(user.id) : (user as any)?._id ? String((user as any)?.id) : null;
+            const user = this.authService.currentUser() as any;
+            const rawId = user?.id ?? user?._id ?? null;
+            const userKey = rawId != null ? String(rawId) : null;
 
             if (!userKey) {
                 this.lastLoadedUserKey = null;
@@ -75,6 +78,7 @@ export class CartService {
             },
             error: (err) => {
                 console.error('Error cargando el carrito desde el servidor:', err);
+                this.toastService.showError(err, 'toast.genericError');
             }
         });
     }
@@ -83,7 +87,11 @@ export class CartService {
         const user = this.authService.currentUser();
 
         if (!user) {
-            console.warn('Inicia sesion para añadir joyas a tu cesta personal.');
+            this.toastService.showInfo(
+                'toast.errorTitle',
+                this.translationService.translate('toast.unauthorized'),
+                { labelKey: 'nav.login', route: '/login' }
+            );
             return;
         }
 
@@ -101,10 +109,17 @@ export class CartService {
             })
             .subscribe({
                 next: (res) => {
-                    this.cartItemsSignal.set(res.items);
-                    this.toastService.show(product.name);
+                    this.cartItemsSignal.set(Array.isArray(res?.items) ? res.items : []);
+                    this.toastService.showInfo(
+                        'cart.addedToastTitle',
+                        `${product.name} ${this.translationService.translate('cart.addedToastMessage')}`,
+                        { labelKey: 'cart.viewCart', route: '/cart' }
+                    );
                 },
-                error: (err) => console.error('Error al añadir añ carrito:', err)
+                error: (err) => {
+                    console.error('Error al añadir añ carrito:', err);
+                    this.toastService.showError(err, 'toast.genericError');
+                }
             });
     }
 
@@ -147,8 +162,11 @@ export class CartService {
         this.http
             .patch<CartApiResponse>(`${this.apiUrl}/items/${cleanId}`, { quantity })
             .subscribe({
-                next: (res) => this.cartItemsSignal.set(res.items),
-                error: (err) => console.error('Error al actualizar cantidad:', err)
+                next: (res) => this.cartItemsSignal.set(Array.isArray(res?.items) ? res.items : []),
+                error: (err) => {
+                    console.error('Error al actualizar cantidad:', err);
+                    this.toastService.showError(err, 'toast.genericError');
+                }
             });
     }
 
@@ -158,8 +176,11 @@ export class CartService {
         this.http
             .delete<CartApiResponse>(`${this.apiUrl}/items/${cleanId}`)
             .subscribe({
-                next: (res) => this.cartItemsSignal.set(res.items),
-                error: (err) => console.error('Error al eliminar producto del carrito:', err)
+                next: (res) => this.cartItemsSignal.set(Array.isArray(res?.items) ? res.items : []),
+                error: (err) => {
+                    console.error('Error al eliminar producto del carrito:', err);
+                    this.toastService.showError(err, 'toast.genericError');
+                }
             });
     }
 
@@ -169,8 +190,11 @@ export class CartService {
 
     clearCart(): void {
         this.http.delete<CartApiResponse>(this.apiUrl).subscribe({
-            next: (res) => this.cartItemsSignal.set(res.items ?? []),
-            error: (err) => console.error('Error al vaciar el carrito:', err)
+            next: (res) => this.cartItemsSignal.set(Array.isArray(res?.items) ? res.items : []),
+            error: (err) => {
+                console.error('Error al vaciar el carrito:', err);
+                this.toastService.showError(err, 'toast.genericError');
+            }
         });
     }
 }

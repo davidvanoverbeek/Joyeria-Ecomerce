@@ -28,6 +28,12 @@ export class TranslationService {
             'label.registered': 'Registrado',
             
             // Admin Jewels
+            'admin.jewelsCreatedTitle': 'Joya añadida',
+            'admin.jewelsCreatedMsg': 'La nueva pieza se ah añadido a la coleccion',
+            'admin.jewelsUpdatedTitle': 'Joya actualizada',
+            'admin.jewelsUpdatedMsg': 'Los cambios en la pieza se han guardado correctamente.',
+            'admin.jewelsDeletedTitle': 'Joya eliminada',
+            'admin.jewelsDeletedMsg': 'La pieza se ha eliminado de la coleccion.',
             'admin.jewelsTitle': 'Gestion de Joyas',
             'admin.jewelsSubtitle': 'Catalogo de Exclusivas',
             'jewel.addBtn': '+ Registrar Nueva Joya',
@@ -90,6 +96,8 @@ export class TranslationService {
             'cart.viewCart': 'Ver cesta',
 
             // Signup
+            'signup.successTitle': 'Registro completado',
+            'signup.successMsg': 'Tu cuenta se ha creado y ya has iniciado sesion.',
             'signup.title': 'Crear Cuenta',
             'signup.subtitle': 'Registrate para gestionar tus pedidos de Joyeria Fina',
             'signup.name': 'Nombre',
@@ -122,6 +130,8 @@ export class TranslationService {
             'signup.loginLink': 'Inicia sesión aqui',
 
             // Login
+            'login.successTitle': 'Sesion iniciada',
+            'login.successMsg': 'Has iniciado sesion correctamente en Dayla Jewels.',
             'login.title': 'Acceso Clientes',
             'login.subtitle': 'Gestiona tus pedidos de joyería fina',
             'login.email': 'Correo Electrónico',
@@ -186,6 +196,7 @@ export class TranslationService {
             'checkout.totalLabel': 'Total',
             'checkout.notesLabel': 'Notas',
             'checkout.notesPlaceholder': 'Instrucciones adicionales',
+            'checkout.submitError': 'No se ha podido procesar el pago en este momento.',
 
             // Order
             'orders.title': 'Mis pedidos',
@@ -195,8 +206,19 @@ export class TranslationService {
             'orders.shippingTo': 'Envío a',
             'orders.deleteButton': 'Eliminar pedido',
             'orders.deleting': 'Eliminando...',
+            'orders.deletedTitle': 'Pedido eliminado',
+            'orders.deletedMsg': 'El pedido se ha eliminado de tu historial.',
             'orders.emptyTitle': 'Todavia no has realizado ningun pedido.',
             'orders.exploreJewels': 'Explorar joyas',
+
+            // Toast
+            'toast.errorTitle': 'Aviso',
+            'toast.genericError': 'No se ha podido completar la operacion.',
+            'toast.badRequest': 'Revisa los datos introducidos e intentalo de nuevo.',
+            'toast.unauthorized': 'Tu sesion no es válida o ha caducado. Inicia sesion de nuevo.',
+            'toast.notFound': 'El recurso solicitado no está disponible.',
+            'toast.clientError': 'No se ha podido procesar la solicitud.',
+            'toast.serverError': 'Estamos experimentando problemas temporales. Intentalo de nuevo mas tarde.'
         },
         en: {
             // Header & Nav
@@ -218,6 +240,12 @@ export class TranslationService {
             'label.registered': 'Registered',
             
             // Admin Jewels
+            'admin.jewelsCreatedTitle': 'Jewels added',
+            'admin.jewelsCreatedMsg': 'The new piece has been added to the collection',
+            'admin.jewelsUpdatedTitle': 'Jewels updated',
+            'admin.jewelsUpdatedMsg': 'Changes to the piece has been saved.',
+            'admin.jewelsDeletedTitle': 'Jewel deleted',
+            'admin.jewelsDeletedMsg': 'The piece has been removed from the collection.',
             'admin.jewelsTitle': 'Jewels Management',
             'admin.jewelsSubtitle': 'Exclusive Catalog',
             'jewel.addBtn': '+ Register New Jewel',
@@ -280,6 +308,8 @@ export class TranslationService {
             'cart.viewCart': 'View bag',
 
             // Signup
+            'signup.successTitle': 'Account created',
+            'signup.successMsg': 'Your account has been created ans you are now signed in.',
             'signup.title': 'Create Account',
             'signup.subtitle': 'Sign up to manage your Fine Jewelry orders',
             'signup.name': 'Name',
@@ -312,6 +342,8 @@ export class TranslationService {
             'signup.loginLink': 'Sign in here',
 
             // Login
+            'login.successTitle': 'Signed in',
+            'login.successMsg': 'You have signed in to Dayla Jewels.',
             'login.title': 'Customer Login',
             'login.subtitle': 'Manage your fine jewelry orders',
             'login.email': 'Email Address',
@@ -323,6 +355,7 @@ export class TranslationService {
             'login.submitBtn': 'Sign In',
             'login.noAccount': "Don't have an account?",
             'login.signupLink': 'Sign up here',
+            'login.invalidCredentials': '',
 
             // Checkout
             'checkout.subtitle': 'Complete your purchase',
@@ -375,6 +408,7 @@ export class TranslationService {
             'checkout.totalLabel': 'Total',
             'checkout.notesLabel':  'Notes',
             'checkout.notesPlaceholder': 'Aditional instructions',
+            'checkout.submitError': 'Payment could not be processed right now.',
 
             // Order
             'orders.title': 'My orders',
@@ -384,8 +418,19 @@ export class TranslationService {
             'orders.shippingTo': 'Shipping to',
             'orders.deleteButton': 'Delete order',
             'orders.deleting': 'Deleting...',
+            'orders.deletedTitle': 'Jewel deleted',
+            'orders.deletedMsg': 'The order has been removed from the collection.',
             'orders.emptyTitle': 'You have not placed any orders yet.',
             'orders.exploreJewels': 'Explore jewerly',
+
+            // Toast
+            'toast.errorTitle': 'Notice',
+            'toast.genericError': 'The operation could not be completed.',
+            'toast.badRequest': 'Please check your input and try again.',
+            'toast.unauthorized': 'Your session is invalid or expired. Please sign in again.',
+            'toast.notFound': 'The request resource is not available.',
+            'toast.clientError': 'The request could not be processed.',
+            'toast.serverError': 'We are expiriencing temporary issues. Please try again later.'
         }
     };
 

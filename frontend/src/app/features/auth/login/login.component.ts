@@ -6,6 +6,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { AuthService } from '../../../core/services/auth.service';
 import { Subject, takeUntil } from 'rxjs';
 import { TranslationService } from '@app/core/services/translation.service';
+import { ToastService } from '@app/core/services/toast.service';
 
 @Component({
   selector: 'app-login',
@@ -18,6 +19,7 @@ export class LoginComponent implements OnInit, OnDestroy {
   private formBuilder = inject(NonNullableFormBuilder);
   private authService = inject(AuthService);
   private router = inject(Router);
+  private toastService = inject(ToastService);
   private destroy$ = new Subject<void>();
   public translationService = inject(TranslationService);
 
@@ -46,12 +48,19 @@ export class LoginComponent implements OnInit, OnDestroy {
     this.authService.signin(credentials)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
-        next: (response) => {
-          console.log('Login exitoso:', response)
+        next: () => {
+          this.toastService.showSuccess(
+            'login.successTitle',
+            this.translationService.translate('login.successMsg')
+          );
           this.router.navigate(['/catalog']);
         },
         error: (err: HttpErrorResponse) => {
-          this.errorMessage = err.error?.message || 'Credenciales incorrectas. Inténtalo de nuevo.';
+          const safeMsg = this.translationService.translate('login.invalidCredentials') !== 'login.invalidCredentials'
+            ? this.translationService.translate('login.invalidCredentials')
+            : 'Credenciales incorrectas. Intentalos de nuevo.';
+          this.errorMessage = safeMsg;
+          this.toastService.showError(err, 'toast.unauthorized');
         }
       });
   }

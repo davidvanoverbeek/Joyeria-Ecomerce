@@ -6,6 +6,7 @@ import { TranslationService } from "@app/core/services/translation.service";
 import { CartService } from "@app/core/services/cart.service";
 import { OrderService } from "@app/core/services/order.service";
 import { AuthService } from "@app/core/services/auth.service";
+import { ToastService } from "@app/core/services/toast.service";
 import { Order } from "@app/core/models/order.model";
 
 @Component({
@@ -20,6 +21,7 @@ export class CheckoutComponent {
     public cartService = inject(CartService);
     private orderService = inject(OrderService);
     private authService = inject(AuthService);
+    private toastService = inject(ToastService);
 
     public submitting = signal(false);
     public errorMessage = signal<string | null>(null);
@@ -170,12 +172,16 @@ export class CheckoutComponent {
             next: (res) => {
                 this.submitting.set(false);
                 this.completedOrder.set(res.order);
+                this.toastService.showSuccess(
+                    'checkout.confirmedBadge',
+                    this.translationService.translate('checkout.confirmedSubtitle'),
+                    { labelKey: 'nav.orders', route: '/orders' }
+                );
             },
             error: (err) => {
                 this.submitting.set(false);
-                this.errorMessage.set(
-                    err?.error?.message ||'No se pudo completar el pedido.'
-                );
+                this.errorMessage.set('No se pudo completar el pedido.');
+                this.toastService.showError(err, 'checkout.submitError');
             }
         });
     }

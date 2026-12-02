@@ -5,6 +5,7 @@ import { Subject, takeUntil } from "rxjs";
 import { JewelsAdminService } from "../services/jewels-admin.service";
 import { Jewel } from "../interfaces/jewel.interface";
 import { TranslationService } from "@app/core/services/translation.service";
+import { ToastService } from "@app/core/services/toast.service";
 
 @Component({
     selector: 'app-admin-jewels',
@@ -17,6 +18,7 @@ export class AdminJewelComponent implements OnInit, OnDestroy {
     private jewelsService = inject(JewelsAdminService);
     private fb = inject(FormBuilder);
     private destroy$ = new Subject<void>();
+    private toastService = inject(ToastService);
     public translationService = inject(TranslationService);
 
     currentJewelId: string | null = null;
@@ -53,7 +55,8 @@ export class AdminJewelComponent implements OnInit, OnDestroy {
                     this.jewels.set(data);
                 },
                 error: (err) => {
-                    console.error('Error al cargar las joyas:', err)
+                    console.error('Error al cargar las joyas:', err);
+                    this.toastService.showError(err, 'toast.genericError');
                 }
             });
     }
@@ -84,13 +87,8 @@ export class AdminJewelComponent implements OnInit, OnDestroy {
     }
 
     saveJewel(): void {
-        console.log('Se ha pulsado el boton de guardar');
-        console.log('Estado del formulario', this.jewelForm.value);
-        console.log('Es valido?', this.jewelForm.valid);
-
         if (this.jewelForm.invalid) {
             this.jewelForm.markAllAsTouched();
-            console.warn('El formulario es invalido. Campos con error:', this.jewelForm.controls);
             return;
         }
 
@@ -103,8 +101,15 @@ export class AdminJewelComponent implements OnInit, OnDestroy {
                     next: () => {
                         this.closeModal();
                         this.loadJewels();
+                        this.toastService.showSuccess(
+                            'admin.jewelUpdatedTitle',
+                            this.translationService.translate('admin.jewelUpdateMSg')
+                        );
                     },
-                    error: (err) => console.error('Error al actualizar la joya:', err)
+                    error: (err) => {
+                        console.error('Error al actualizar la joya:', err);
+                        this.toastService.showError(err, 'toast.genericError');
+                    }
                 });
         } else {
             this.jewelsService.createJewel(jewelData)
@@ -113,8 +118,15 @@ export class AdminJewelComponent implements OnInit, OnDestroy {
                     next: () => {
                         this.closeModal();
                         this.loadJewels();
+                        this.toastService.showSuccess(
+                            'admin.jewelCreatedTitle',
+                            this.translationService.translate('admin.jewelCreatedMsg')
+                        );
                     },
-                    error: (err) => console.error('Error al crear la joya:', err)
+                    error: (err) => {
+                        console.error('Error al crear la joya:', err);
+                        this.toastService.showError(err, 'toast.genericError');
+                    }
                 });
         }
     }
@@ -124,8 +136,17 @@ export class AdminJewelComponent implements OnInit, OnDestroy {
         this.jewelsService.deleteJewel(id)
             .pipe(takeUntil(this.destroy$))
             .subscribe({
-                next: () => this.loadJewels(),
-                error: (err) => console.error('Error al eliminar:', err)
+                next: () => {
+                    this.loadJewels();
+                    this.toastService.showSuccess(
+                        'admin.jewelDeletedTitle',
+                        this.translationService.translate('admin.jewelDeletedMsg')
+                    );
+                },
+                error: (err) => {
+                    console.error('Error al eliminar:', err);
+                    this.toastService.showError(err, 'toast,genericError');
+                }
             });
     }
 }

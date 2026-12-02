@@ -10,6 +10,7 @@ import { LocationService } from '@app/core/services/location.service';
 import { Country, Comunity, Province } from '../../../core/models/location.model';
 import { AuthCredentials } from '@app/core/models/user.model';
 import { TranslationService } from '@app/core/services/translation.service';
+import { ToastService } from '@app/core/services/toast.service';
 
 @Component({
   selector: 'app-signup',
@@ -23,6 +24,7 @@ export class SignupComponent implements OnInit, OnDestroy {
   private authService = inject(AuthService);
   private locationService = inject(LocationService);
   private router = inject(Router);
+  private toastService = inject(ToastService);
   public translationService = inject(TranslationService);
 
   private destroy$ = new Subject<void>();
@@ -110,6 +112,8 @@ export class SignupComponent implements OnInit, OnDestroy {
   }
 
   onSubmit(): void {
+    this.errorMessage = '';
+
     if (this.signupForm.invalid) {
       this.signupForm.markAllAsTouched();
       return;
@@ -121,10 +125,15 @@ export class SignupComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: () => {
-        this.router.navigate(['/catalog']);
+          this.toastService.showSuccess(
+            'signup.successTitle',
+            this.translationService.translate('signup.successMsg')
+          );
+          this.router.navigate(['/catalog']);
         },
         error: (err: HttpErrorResponse) => {
-          this.errorMessage = err.error?.message || 'Ocurrio un error durante el registro. Intentalo de nuevo.';
+          this.errorMessage = 'No se pudo completar el registro. Revisa los datos e intentalo de nuevo.';
+          this.toastService.showError(err, 'toast.badRequest');
         }
       });
   }

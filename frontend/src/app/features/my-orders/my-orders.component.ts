@@ -3,6 +3,7 @@ import { CommonModule, CurrencyPipe, DatePipe } from "@angular/common";
 import { RouterLink } from "@angular/router";
 import { OrderService } from "@app/core/services/order.service";
 import { TranslationService } from "@app/core/services/translation.service";
+import { ToastService } from "@app/core/services/toast.service";
 
 @Component({
     selector: 'app-my-orders',
@@ -14,6 +15,7 @@ import { TranslationService } from "@app/core/services/translation.service";
 export class MyOrdersComponent implements OnInit {
     public translationService = inject(TranslationService);
     public orderService = inject(OrderService);
+    private toastService = inject(ToastService);
     public deletingOrderId = signal<string | number | null>(null);
 
     ngOnInit(): void {
@@ -27,9 +29,14 @@ export class MyOrdersComponent implements OnInit {
         this.orderService.deleteOrder(orderId).subscribe({
             next: () => {
                 this.deletingOrderId.set(null);
+                this.toastService.showSuccess(
+                    'orders.deletedTitle',
+                    this.translationService.translate('orders.deletedMsg')
+                );
             },
-            error: () => {
+            error: (err) => {
                 this.deletingOrderId.set(null);
+                this.toastService.showError(err, 'toast.genericError');
             }
         });
     }
