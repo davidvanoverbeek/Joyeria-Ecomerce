@@ -1,6 +1,8 @@
 import { Env } from '@core/types/env';
 
-export const environment = {
+declare const require: (id: string) => { version: string };
+
+export const environment: Env = {
   appVersion: `${require('../../package.json').version}-dev.local`,
   production: false,
   apiBaseUrl: '',

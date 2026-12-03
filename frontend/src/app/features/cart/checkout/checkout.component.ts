@@ -8,9 +8,10 @@ import { OrderService } from "@app/core/services/order.service";
 import { AuthService } from "@app/core/services/auth.service";
 import { ToastService } from "@app/core/services/toast.service";
 import { Order } from "@app/core/models/order.model";
-import { StripeCardElementOptions, PaymentMethodResult } from "@stripe/stripe-js";
+import { StripeCardElementOptions, StripeElementsOptions } from "@stripe/stripe-js";
 import { 
     StripeService,
+    StripeElementsDirective,
     StripeCardNumberComponent,
     StripeCardExpiryComponent,
     StripeCardCvcComponent
@@ -23,6 +24,7 @@ import {
         CommonModule,
         FormsModule, 
         RouterLink,
+        StripeElementsDirective,
         StripeCardNumberComponent,
         StripeCardExpiryComponent,
         StripeCardCvcComponent
@@ -47,6 +49,7 @@ export class CheckoutComponent {
     public completedOrder = signal<Order |null>(null);
     public isCvvFocused = signal(false);
     public translationService = inject(TranslationService);
+    public elementsOptions: StripeElementsOptions = {};
 
     public cardBrand = signal<string>('STRIPE CARD');
     public cardLast4 = signal<string>('••••');
