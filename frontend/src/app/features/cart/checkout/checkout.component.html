@@ -186,7 +186,7 @@
                                 <div class="virtual__card-front">
                                     <div class="card__header">
                                         <span class="card__brand-logo">DAYLA JEWELS</span>
-                                        <span class="card__network">{{ cardBrand }}</span>
+                                        <span class="card__network">{{ cardBrand() }}</span>
                                     </div>
 
                                     <div class="card__chip"></div>
@@ -205,7 +205,7 @@
 
                                         <div class="card__expiry-box">
                                             <span class="card__label">{{ translationService.translate('checkout.cardExpiryLabel') }}</span>
-                                            <span class="card__value">{{ formData.cardExpiry || 'MM/AA' }}</span>
+                                            <span class="card__value">MM/AA</span>
                                         </div>
                                     </div>
                                 </div>
@@ -214,7 +214,7 @@
                                     <div class="magnetic__strip"></div>
                                     <div class="cvv__band">
                                         <span class="cvv__label">CVV</span>
-                                        <div class="cvv__box">{{ formData.cardCvv || '•••' }}</div>
+                                        <div class="cvv__box">•••</div>
                                     </div>
                                     <p class="card__back-note">Dayla Jewels • Fine Jewerly Secure Payment</p>
                                 </div>
@@ -224,16 +224,12 @@
                         <div class="payment__fields-grid">
                             <div class="form__group full__width">
                                 <label>{{ translationService.translate('checkout.cardNumberLabel') }}</label>
-                                <input
-                                    id="cardNumber"
-                                    type="text"
-                                    name="cardNumber"
-                                    [(ngModel)]="formData.cardNumber"
-                                    (input)="onCardNumberInput($event)"
-                                    [placeholder]="translationService.translate('checkout.cardNumberPlaceholder')"
-                                    maxlength="19"
-                                    inputmode="numeric"
-                                />
+                                <div class="stripe__input-box">
+                                    <ngx-stripe-card-number 
+                                        [options]="cardOptions"
+                                        (change)="onStripeNumberChange($event)"
+                                    />
+                                </div>
                             </div>
 
                             <div class="form__group full__width">
@@ -249,32 +245,24 @@
 
                             <div class="form__group">
                                 <label>{{ translationService.translate('checkout.cardExpiryLabel') }}</label>
-                                <input
-                                    id="cardExpiry"
-                                    type="text"
-                                    name="cardExpiry"
-                                    [(ngModel)]="formData.cardExpiry"
-                                    (input)="onCardExpiryInput($event)"
-                                    [placeholder]="translationService.translate('checkout.cardExpiryPlaceholder')"
-                                    maxlength="5"
-                                    inputmode="numeric"
-                                />
+                                <div class="stripe__input-box">
+                                    <ngx-stripe-card-expiry 
+                                        [options]="cardOptions"
+                                        (change)="onStripeExpiryChange($event)"
+                                    />
+                                </div>
                             </div>
 
                             <div class="form__group">
                                 <label>{{ translationService.translate('checkout.cardCvvLabel') }}</label>
-                                <input
-                                    id="cardCvv"
-                                    type="password"
-                                    name="cardCvv"
-                                    [(ngModel)]="formData.cardCvv"
-                                    (input)="onCardCvvInput($event)"
-                                    (focus)="isCvvFocused.set(true)"
-                                    (blur)="isCvvFocused.set(false)"
-                                    [placeholder]="translationService.translate('checkout.cardCvvPlaceholder')"
-                                    maxlength="3"
-                                    inputmode="numeric"
-                                />
+                                <div class="stripe__input-box">
+                                    <ngx-stripe-card-cvc 
+                                        [options]="cardOptions"
+                                        (focus)="isCvvFocused.set(true)"
+                                        (blur)="isCvvFocused.set(false)"
+                                        (change)="onStripeCvcChange($event)"
+                                    />
+                                </div>
                             </div>
                         </div>
                     }
@@ -334,21 +322,21 @@
                         @for (item of cartService.cartItems(); track item.product?.id ?? $index) {
                             <div class="summary__item">
                                 <div class="summary__item-info">
-                                    @if (item.product?.imageUrl) {
+                                    @if ($any(item).product?.imageUrl || $any(item).imageUrl) {
                                         <img 
-                                            [src]="item.product?.imageUrl" 
-                                            [alt]="item.product?.name"
+                                            [src]="$any(item).product?.imageUrl || $any(item).imageUrl" 
+                                            [alt]="$any(item).product?.name || $any(item).name || ''"
                                         />
                                     }
                                     <div>
-                                        <p class="summary__item-name">{{ item.product?.name }}</p>
+                                        <p class="summary__item-name">{{ $any(item).product?.name || $any(item).name }}</p>
                                         <p class="summary__item-qty">
                                             {{ translationService.translate('cart.itemsAdded') }} {{ item.quantity }}
                                         </p>
                                     </div>
                                 </div>
                                 <span class="summary__item-price">
-                                    {{ ((item.product?.price || 0) * item.quantity) | currency:'EUR' }}
+                                    {{ ((($any(item).product?.price ?? $any(item).price ?? 0)) * item.quantity) | currency:'EUR' }}
                                 </span>
                             </div>
                         }
