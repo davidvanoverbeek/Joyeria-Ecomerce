@@ -11,7 +11,7 @@ import { Order } from "@app/core/models/order.model";
 import { StripeCardElementOptions, StripeElementsOptions } from "@stripe/stripe-js";
 import { 
     StripeService,
-    StripeElementsDirective,
+    StripeCardGroupDirective,
     StripeCardNumberComponent,
     StripeCardExpiryComponent,
     StripeCardCvcComponent
@@ -24,7 +24,7 @@ import {
         CommonModule,
         FormsModule, 
         RouterLink,
-        StripeElementsDirective,
+        StripeCardGroupDirective,
         StripeCardNumberComponent,
         StripeCardExpiryComponent,
         StripeCardCvcComponent
