@@ -26,7 +26,7 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(
       withInterceptors([authInterceptor])
     ),
-    provideNgxStripe(environment.stripePublishableKey ?? ''),
+    provideNgxStripe(environment.stripePublishableKey),
     importProvidersFrom([
       TranslateModule.forRoot({
         defaultLanguage: DEFAULT_I18N_LANG,
