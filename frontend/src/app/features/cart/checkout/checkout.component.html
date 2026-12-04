@@ -205,7 +205,7 @@
 
                                         <div class="card__expiry-box">
                                             <span class="card__label">{{ translationService.translate('checkout.cardExpiryLabel') }}</span>
-                                            <span class="card__value">MM/AA</span>
+                                            <span class="card__value">{{ cardExpiryPreview() }}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -214,7 +214,7 @@
                                     <div class="magnetic__strip"></div>
                                     <div class="cvv__band">
                                         <span class="cvv__label">CVV</span>
-                                        <div class="cvv__box">•••</div>
+                                        <div class="cvv__box">{{ isCvvFocused() }}</div>
                                     </div>
                                     <p class="card__back-note">Dayla Jewels • Fine Jewelry Secure Payment</p>
                                 </div>

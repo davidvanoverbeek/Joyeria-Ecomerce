@@ -43,8 +43,8 @@ export class CheckoutComponent {
     private orderService = inject(OrderService);
     private authService = inject(AuthService);
     private toastService = inject(ToastService);
-    private lastAutoFilledName= '';
-
+    
+    public lastAutoFilledName= '';
     public submitting = signal(false);
     public errorMessage = signal<string | null>(null);
     public completedOrder = signal<Order |null>(null);
@@ -59,6 +59,7 @@ export class CheckoutComponent {
 
     public cardBrand = signal<string>('STRIPE CARD');
     public cardLast4 = signal<string>('••••');
+    public cardExpiryPreview = signal<string>('MM/AA');
     private cardComplete = {
         number: false,
         expiry: false,
@@ -136,6 +137,18 @@ export class CheckoutComponent {
 
     public onStripeExpiryChange(event: any): void {
         this.cardComplete.expiry = Boolean(event?.complete);
+
+        const value = event?.value
+        if (value && typeof value === 'object' && value.month != null && value.year != null) {
+            const month = String(value.month).padStart(2, '0');
+            const year = String(value.year).slice(-2);
+            this.cardExpiryPreview.set(`${month}/${year}`);
+        }  else if (typeof value === 'string' && value.trim()) {
+            this.cardExpiryPreview.set(value.trim());
+        } else if (!this.cardComplete.expiry) {
+            this.cardExpiryPreview.set('MM/AA');
+        }
+
         if (event?.error?.message) {
             this.errorMessage.set(event.error.message);
         } else if (this.errorMessage()) {
