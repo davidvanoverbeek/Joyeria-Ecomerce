@@ -143,6 +143,26 @@
     }
 }
 
+.stripe__input-box {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.72rem 0.9rem;
+    border: 1px solid #d5cbb9;
+    border-radius: 9px;
+    background-color: #ffffff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+
+    &:hover {
+        border-color: #b79f78;
+    }
+
+    &:focus-within {
+        border-color: #9e7b47;
+        background-color: #fffdf9;
+        box-shadow: 0 0 0 3px rgba(158, 123, 71, 0.16);
+    }
+}
+
 /* Selector de método de pago */
 .payment__methods {
     display: grid;

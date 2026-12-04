@@ -14,8 +14,7 @@ import {
     StripeElementsDirective,
     StripeCardNumberComponent,
     StripeCardExpiryComponent,
-    StripeCardCvcComponent,
-    injectStripe
+    StripeCardCvcComponent
 } from "ngx-stripe";
 
 @Component({
@@ -39,7 +38,6 @@ export class CheckoutComponent {
     @ViewChild(StripeCardCvcComponent) cardCvcElement?: StripeCardCvcComponent;
 
     private router = inject(Router);
-    public stripe = injectStripe;
     private stripeService = inject(StripeService);
     public cartService = inject(CartService);
     private orderService = inject(OrderService);
@@ -51,6 +49,7 @@ export class CheckoutComponent {
     public completedOrder = signal<Order |null>(null);
     public isCvvFocused = signal(false);
     public translationService = inject(TranslationService);
+    
     public elementsOptions: StripeElementsOptions = {
         appearance: {
             theme: 'stripe'
