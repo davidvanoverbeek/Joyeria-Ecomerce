@@ -43,6 +43,7 @@ export class CheckoutComponent {
     private orderService = inject(OrderService);
     private authService = inject(AuthService);
     private toastService = inject(ToastService);
+    private lastAutoFilledName= '';
 
     public submitting = signal(false);
     public errorMessage = signal<string | null>(null);
@@ -99,6 +100,23 @@ export class CheckoutComponent {
     public selectedPaymentMethod(method: 'card' | 'paypal' | 'transfer'): void {
         this.formData.paymentMethod = method;
         this.errorMessage.set(null);
+    }
+
+    public onCardHolderChange(value: string): void {
+        const nextValue = String(value ?? '');
+        this.formData.cardHolder = nextValue;
+
+        const trimmedHolder = nextValue.trim();
+        const currentFullName = String(this.formData.fullName ?? '').trim();
+
+        if (!currentFullName || currentFullName === this.lastAutoFilledName) {
+            this.formData.fullName = nextValue;
+            this.lastAutoFilledName = trimmedHolder;
+        }
+
+        if (trimmedHolder && this.errorMessage() === this.translationService.translate('checkout.cardHolderRequired')) {
+            this.errorMessage.set(null);
+        }
     }
 
     public onStripeNumberChange(event: any): void {
@@ -168,7 +186,7 @@ export class CheckoutComponent {
 
         if (this.formData.paymentMethod === 'paypal') {
             const paypalEmail = String(this.formData.paypalEmail ?? '').trim();
-            const emailRegex = /^[^\s@]+@[^|s@]+\.[^\s@]+$/;
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             if (!emailRegex.test(paypalEmail)) {
                 return this.translationService.translate('login.emailInvalid');
             }
@@ -197,12 +215,14 @@ export class CheckoutComponent {
                 return;
             }
 
+            const holderName = String(this.formData.cardHolder ?? '').trim();
+
             this.stripeService
                 .createPaymentMethod({
                     type: 'card',
                     card: cardElement,
                     billing_details: {
-                        name: this.formData.cardHolder.trim(),
+                        name: holderName,
                         email: this.formData.email.trim() || undefined
                     }
                 })
@@ -225,7 +245,7 @@ export class CheckoutComponent {
                         this.submitOrderToBackend({
                             brand,
                             last4,
-                            holder: this.formData.cardHolder.trim(),
+                            holder: holderName,
                             stripePaymentMethodId: result.paymentMethod.id
                         });
                     },
@@ -263,6 +283,7 @@ export class CheckoutComponent {
             next: (res) => {
                 this.submitting.set(false);
                 this.completedOrder.set(res.order);
+                this.cartService.clearCart?.();
                 this.toastService.showSuccess(
                     'checkout.confirmedBadge',
                     this.translationService.translate('checkout.confirmedSubtitle'),

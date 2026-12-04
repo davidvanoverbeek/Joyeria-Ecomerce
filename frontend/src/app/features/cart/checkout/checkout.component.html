@@ -216,7 +216,7 @@
                                         <span class="cvv__label">CVV</span>
                                         <div class="cvv__box">•••</div>
                                     </div>
-                                    <p class="card__back-note">Dayla Jewels • Fine Jewerly Secure Payment</p>
+                                    <p class="card__back-note">Dayla Jewels • Fine Jewelry Secure Payment</p>
                                 </div>
                             </div>
                         </div>
@@ -224,7 +224,7 @@
                         <ngx-stripe-card-group [elementsOptions]="elementsOptions">
                             <div class="payment__fields-grid">
                                 <div class="form__group full__width">
-                                    <label>{{ translationService.translate('checkout.cardNumberLabel') }}</label>
+                                    <label for="cardNumber">{{ translationService.translate('checkout.cardNumberLabel') }}</label>
                                     <div class="stripe__input-box">
                                         <ngx-stripe-card-number 
                                             [options]="cardOptions"
@@ -234,18 +234,21 @@
                                 </div>
 
                                 <div class="form__group full__width">
-                                    <label>{{ translationService.translate('checkout.cardHolderLabel') }}</label>
+                                    <label for="cardHolder">{{ translationService.translate('checkout.cardHolderLabel') }}</label>
                                     <input
                                         id="cardHolder"
                                         type="text"
                                         name="cardHolder"
-                                        [(ngModel)]="formData.cardHolder"
+                                        autocomplete="cc-name"
+                                        [ngModel]="formData.cardHolder"
+                                        (ngModelChange)="onCardHolderChange($event)"
+                                        (input)="onCardHolderChange($any($event.target).value)"
                                         [placeholder]="translationService.translate('checkout.cardHolderPlaceholder')"
                                     />
                                 </div>
 
                                 <div class="form__group">
-                                    <label>{{ translationService.translate('checkout.cardExpiryLabel') }}</label>
+                                    <label for="cardExpiry">{{ translationService.translate('checkout.cardExpiryLabel') }}</label>
                                     <div class="stripe__input-box">
                                         <ngx-stripe-card-expiry 
                                             [options]="cardOptions"
@@ -255,7 +258,7 @@
                                 </div>
 
                                 <div class="form__group">
-                                    <label>{{ translationService.translate('checkout.cardCvvLabel') }}</label>
+                                    <label for="cardCvv">{{ translationService.translate('checkout.cardCvvLabel') }}</label>
                                     <div class="stripe__input-box">
                                         <ngx-stripe-card-cvc 
                                             [options]="cardOptions"
@@ -352,7 +355,7 @@
                         <span>{{ translationService.translate('cart.itemsAdded') }}</span>
                         <span>{{ cartService.totalItems() }}</span>
                     </div>
-                    <div class="summary__row">
+                    <div class="summary__row total-row">
                         <span>{{ translationService.translate('checkout.totalLabel') }}</span>
                         <span>{{ cartService.totalPrice() | currency:'EUR' }}</span>
                     </div>
