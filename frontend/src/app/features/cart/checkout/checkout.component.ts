@@ -1,4 +1,4 @@
-import { Component, signal, ViewChild, inject } from "@angular/core";
+import { Component, signal, ViewChild, inject, ElementRef } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { Router, RouterLink } from "@angular/router";
@@ -9,6 +9,7 @@ import { AuthService } from "@app/core/services/auth.service";
 import { ToastService } from "@app/core/services/toast.service";
 import { Order } from "@app/core/models/order.model";
 import { StripeCardElementOptions, StripeElementsOptions } from "@stripe/stripe-js";
+import { Atropos } from "atropos";
 import { 
     StripeService,
     StripeCardGroupDirective,
@@ -36,7 +37,16 @@ export class CheckoutComponent {
     @ViewChild(StripeCardNumberComponent) cardNumberElement?: StripeCardNumberComponent;
     @ViewChild(StripeCardExpiryComponent) cardExpiryElement?: StripeCardExpiryComponent;
     @ViewChild(StripeCardCvcComponent) cardCvcElement?: StripeCardCvcComponent;
-
+    @ViewChild('cardAtropos') set atroposContainer(el: ElementRef<HTMLElement> |undefined) {
+        this.atroposEl = el;
+        if (el?.nativeElement && !this.atroposInstance) {
+            this.initAtropos();
+        }
+    }
+    
+    private atroposEl?: ElementRef<HTMLElement>;
+    private atroposInstance?: ReturnType<typeof Atropos>;
+    
     private router = inject(Router);
     private stripeService = inject(StripeService);
     public cartService = inject(CartService);
@@ -98,9 +108,37 @@ export class CheckoutComponent {
         notes: ''
     };
 
+    public ngAfterViewInit(): void {
+        this.initAtropos();
+    }
+
+    private initAtropos(): void {
+        if (!this.atroposEl?.nativeElement || this.atroposInstance) {
+            return;
+        }
+
+        this.atroposInstance = Atropos({
+            el: this.atroposEl.nativeElement,
+            activeOffset: 40,
+            shadowScale: 1.05,
+            rotateXMax: 12,
+            rotateYMax: 12
+        });
+    }
+
+    public ngOnDestroy(): void {
+        this.atroposInstance?.destroy();
+        this.atroposInstance = undefined;
+    }
+
     public selectedPaymentMethod(method: 'card' | 'paypal' | 'transfer'): void {
         this.formData.paymentMethod = method;
         this.errorMessage.set(null);
+
+        if (method !== 'card' && this.atroposInstance) {
+            this.atroposInstance.destroy();
+            this.atroposInstance = undefined;
+        }
     }
 
     public onCardHolderChange(value: string): void {

@@ -182,90 +182,98 @@
 
                     @if (formData.paymentMethod === 'card') {
                         <div class="card__preview-wrapper">
-                            <div class="virtual__card" [class.flipped]="isCvvFocused()">
-                                <div class="virtual__card-front">
-                                    <div class="card__header">
-                                        <span class="card__brand-logo">DAYLA JEWELS</span>
-                                        <span class="card__network">{{ cardBrand() }}</span>
-                                    </div>
+                            <div #cardAtropos class="atropos virtual__atropos">
+                                <div class="atropos__scale">
+                                    <div class="atropos__rotate">
+                                        <div class="atropos__inner">
+                                            <div class="virtual__card" [class.flipped]="isCvvFocused()">
+                                                <div class="virtual__card-front">
+                                                    <div class="card__header">
+                                                        <span class="card__brand-logo">DAYLA JEWELS</span>
+                                                        <span class="card__network">{{ cardBrand() }}</span>
+                                                    </div>
 
-                                    <div class="card__chip"></div>
+                                                    <div class="card__chip"></div>
 
-                                    <div class="card__number-display">
-                                        {{ formattedCardPreview }}
-                                    </div>
+                                                    <div class="card__number-display">
+                                                        {{ formattedCardPreview }}
+                                                    </div>
 
-                                    <div class="card__footer">
-                                        <div class="card__holder-box">
-                                            <span class="card__label">{{ translationService.translate('checkout.cardHolderLabel') }}</span>
-                                            <span class="card__value">
-                                                {{ (formData.cardHolder || translationService.translate('checkout.cardHolderPlaceholder')) | uppercase }}
-                                            </span>
+                                                    <div class="card__footer">
+                                                        <div class="card__holder-box">
+                                                            <span class="card__label">{{ translationService.translate('checkout.cardHolderLabel') }}</span>
+                                                            <span class="card__value">
+                                                                {{ (formData.cardHolder || translationService.translate('checkout.cardHolderPlaceholder')) | uppercase }}
+                                                            </span>
+                                                        </div>
+
+                                                        <div class="card__expiry-box">
+                                                            <span class="card__label">{{ translationService.translate('checkout.cardExpiryLabel') }}</span>
+                                                            <span class="card__value">{{ cardExpiryPreview() }}</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="virtual__card-back">
+                                                    <div class="magnetic__strip"></div>
+                                                    <div class="cvv__band">
+                                                        <span class="cvv__label">CVV</span>
+                                                        <div class="cvv__box">{{ isCvvFocused() }}</div>
+                                                    </div>
+                                                    <p class="card__back-note">Dayla Jewels • Fine Jewelry Secure Payment</p>
+                                                </div>
+                                            </div>
                                         </div>
 
-                                        <div class="card__expiry-box">
-                                            <span class="card__label">{{ translationService.translate('checkout.cardExpiryLabel') }}</span>
-                                            <span class="card__value">{{ cardExpiryPreview() }}</span>
+                                        <ngx-stripe-card-group [elementsOptions]="elementsOptions">
+                                            <div class="payment__fields-grid">
+                                                <div class="form__group full__width">
+                                                    <label for="cardNumber">{{ translationService.translate('checkout.cardNumberLabel') }}</label>
+                                                    <div class="stripe__input-box">
+                                                        <ngx-stripe-card-number 
+                                                            [options]="cardOptions"
+                                                            (change)="onStripeNumberChange($event)"
+                                                        />
+                                                    </div>
+                                                </div>
+
+                                                <div class="form__group full__width">
+                                                    <label for="cardHolder">{{ translationService.translate('checkout.cardHolderLabel') }}</label>
+                                                    <input
+                                                        id="cardHolder"
+                                                        type="text"
+                                                        name="cardHolder"
+                                                        autocomplete="cc-name"
+                                                        [ngModel]="formData.cardHolder"
+                                                        (ngModelChange)="onCardHolderChange($event)"
+                                                        (input)="onCardHolderChange($any($event.target).value)"
+                                                        [placeholder]="translationService.translate('checkout.cardHolderPlaceholder')"
+                                                    />
+                                                </div>
+
+                                                <div class="form__group">
+                                                    <label for="cardExpiry">{{ translationService.translate('checkout.cardExpiryLabel') }}</label>
+                                                    <div class="stripe__input-box">
+                                                        <ngx-stripe-card-expiry 
+                                                            [options]="cardOptions"
+                                                            (change)="onStripeExpiryChange($event)"
+                                                        />
+                                                    </div>
+                                                </div>
+
+                                                <div class="form__group">
+                                                    <label for="cardCvv">{{ translationService.translate('checkout.cardCvvLabel') }}</label>
+                                                    <div class="stripe__input-box">
+                                                        <ngx-stripe-card-cvc 
+                                                            [options]="cardOptions"
+                                                            (focus)="isCvvFocused.set(true)"
+                                                            (blur)="isCvvFocused.set(false)"
+                                                            (change)="onStripeCvcChange($event)"
+                                                        />
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
-                                    </div>
-                                </div>
-
-                                <div class="virtual__card-back">
-                                    <div class="magnetic__strip"></div>
-                                    <div class="cvv__band">
-                                        <span class="cvv__label">CVV</span>
-                                        <div class="cvv__box">{{ isCvvFocused() }}</div>
-                                    </div>
-                                    <p class="card__back-note">Dayla Jewels • Fine Jewelry Secure Payment</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <ngx-stripe-card-group [elementsOptions]="elementsOptions">
-                            <div class="payment__fields-grid">
-                                <div class="form__group full__width">
-                                    <label for="cardNumber">{{ translationService.translate('checkout.cardNumberLabel') }}</label>
-                                    <div class="stripe__input-box">
-                                        <ngx-stripe-card-number 
-                                            [options]="cardOptions"
-                                            (change)="onStripeNumberChange($event)"
-                                        />
-                                    </div>
-                                </div>
-
-                                <div class="form__group full__width">
-                                    <label for="cardHolder">{{ translationService.translate('checkout.cardHolderLabel') }}</label>
-                                    <input
-                                        id="cardHolder"
-                                        type="text"
-                                        name="cardHolder"
-                                        autocomplete="cc-name"
-                                        [ngModel]="formData.cardHolder"
-                                        (ngModelChange)="onCardHolderChange($event)"
-                                        (input)="onCardHolderChange($any($event.target).value)"
-                                        [placeholder]="translationService.translate('checkout.cardHolderPlaceholder')"
-                                    />
-                                </div>
-
-                                <div class="form__group">
-                                    <label for="cardExpiry">{{ translationService.translate('checkout.cardExpiryLabel') }}</label>
-                                    <div class="stripe__input-box">
-                                        <ngx-stripe-card-expiry 
-                                            [options]="cardOptions"
-                                            (change)="onStripeExpiryChange($event)"
-                                        />
-                                    </div>
-                                </div>
-
-                                <div class="form__group">
-                                    <label for="cardCvv">{{ translationService.translate('checkout.cardCvvLabel') }}</label>
-                                    <div class="stripe__input-box">
-                                        <ngx-stripe-card-cvc 
-                                            [options]="cardOptions"
-                                            (focus)="isCvvFocused.set(true)"
-                                            (blur)="isCvvFocused.set(false)"
-                                            (change)="onStripeCvcChange($event)"
-                                        />
                                     </div>
                                 </div>
                             </div>
