@@ -319,6 +319,36 @@
             }
         }
 
+        .image__mode-switch {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.5rem;
+            margin-bottom: 0.25rem;
+
+            .mode__btn {
+                padding: 0.55rem 0.75rem;
+                border: 1px solid $color-borde;
+                border-radius: $radio-sm;
+                background: $color-fondo;
+                color: $color-texto-secundario;
+                font-size: 0.8rem;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.2s ease;
+
+                &.active {
+                    background: $color-oscuro;
+                    color: $color-superficie;
+                    border-color: $color-oscuro;
+                }
+            }
+        }
+
+        .hint__text {
+            color: $color-texto-suave;
+            font-size: 0.75rem;
+        }
+
         .form__row {
             display: grid;
             grid-template-columns: 1.2fr 1fr 1fr;

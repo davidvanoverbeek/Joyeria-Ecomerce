@@ -18,11 +18,11 @@ export class JewelsAdminService {
         return this.http.get<Jewel>(`${this.apiUrl}/${id}`);
     }
 
-    createJewel(jewel: Jewel): Observable<Jewel> {
+    createJewel(jewel: Jewel | FormData): Observable<Jewel> {
         return this.http.post<Jewel>(this.apiUrl, jewel);
     }
 
-    updateJewel(id: string, jewel: Jewel): Observable<Jewel> {
+    updateJewel(id: string, jewel: Jewel | FormData): Observable<Jewel> {
         return this.http.put<Jewel>(`${this.apiUrl}/${id}`, jewel);
     }
 

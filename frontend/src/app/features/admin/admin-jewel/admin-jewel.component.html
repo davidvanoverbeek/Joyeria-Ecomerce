@@ -84,9 +84,42 @@
                     </div>
 
                     <div class="form__group">
-                        <label for="imageUrl">URL de la Imagen</label>
-                        <input id="imageUrl" type="url" formControlName="imageUrl" placeholder="https://..." />
-                        @if (jewelForm.get('imageUrl')?.touched && jewelForm.get('imageUrl')?.invalid) {
+                        <label for="image">Imagen de la Joya</label>
+                        <div class="image__mode-switch">
+                            <button
+                                type="button"
+                                class="mode__btn"
+                                [class.active]="imageSourceMode() === 'url'"
+                                (click)="setImageSourceMode('url')"
+                            >
+                                Por URL    
+                            </button>
+                            <button
+                                type="button"
+                                class="mode__btn"
+                                [class.active]="imageSourceMode() === 'file'"
+                                (click)="setImageSourceMode('file')"
+                            >
+                                Subir archivo
+                            </button>
+                        </div>
+
+                        @if (imageSourceMode() === 'url') {
+                            <input id="imageUrl" type="url" formControlName="imageUrl" placeholder="https://..." />
+                            @if (jewelForm.get('imageUrl')?.touched && jewelForm.get('imageUrl')?.invalid) {
+                                <small class="error__text">Introduce una URL valida de imagen</small>
+                            }
+                        } @else {
+                            <input
+                                id="imageFile" 
+                                type="file"
+                                accept=".webp,.jpeg,.jpg,.avif,image/webp,image/jpeg,image/avif"
+                                (change)="onFileSelected($event)"
+                            />
+                            <small class="hint__text">Formatos permitido: WEBP, JPEG, JPG y AVIF (max. 5 MB).</small>
+                        }
+
+                        @if (imageError()) {
                             <small class="error__text">Introduce una URL válida de imagen.</small>
                         }
                     </div>
@@ -99,10 +132,10 @@
                         }
                     </div>
 
-                    @if (jewelForm.get('imageUrl')?.valid && jewelForm.get('imageUrl')?.value) {
+                    @if (activePreviewSrc(); as previewSrc) {
                         <div class="image__preview">
                             <span>Vista previa:</span>
-                            <img [src]="jewelForm.get('imageUrl')?.value" alt="Preview" />
+                            <img [src]="previewSrc" alt="Preview" />
                         </div>
                     }
 

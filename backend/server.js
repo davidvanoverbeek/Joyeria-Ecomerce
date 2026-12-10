@@ -21,6 +21,7 @@ const PORT = process.env.PORT || 3000;
 app.use(cors()); // Habilitar CORS para todas las rutas
 app.use(express.json({ limit: "50mb" }));
 app.use(express.urlencoded({ extended: false, limit: "50mb" }));
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // Funcion para asegurar el Administrador Principal
 async function ensureMainExists() {

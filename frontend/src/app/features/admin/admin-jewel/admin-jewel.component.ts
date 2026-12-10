@@ -1,11 +1,23 @@
-import { Component, inject, OnInit, OnDestroy, signal } from "@angular/core";
+import { Component, computed, inject, OnInit, OnDestroy, signal } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from "@angular/forms";
-import { Subject, takeUntil } from "rxjs";
+import { endWith, Subject, takeUntil } from "rxjs";
 import { JewelsAdminService } from "../services/jewels-admin.service";
 import { Jewel } from "../interfaces/jewel.interface";
 import { TranslationService } from "@app/core/services/translation.service";
 import { ToastService } from "@app/core/services/toast.service";
+
+type ImageSourceMode = 'url' | 'file';
+
+const ALLOWED_MIME_TYPE = new Set([
+    'image/webp',
+    'image/jpeg',
+    'imge/jpg',
+    'image/pjpeg',
+    'image/avif'
+]);
+const ALLOWED_EXTENSIONS = new Set(['.webp', '.jpeg', '.jpg', '.avif']);
+const MAX_FILE_SIZE_MB = 5;
 
 @Component({
     selector: 'app-admin-jewels',
@@ -29,6 +41,11 @@ export class AdminJewelComponent implements OnInit, OnDestroy {
     isLoading = signal<boolean>(false);
     categories = ['Anillos', 'Collares', 'Pendientes', 'Pulseras'];
 
+    imageSourceMode = signal<ImageSourceMode>('url');
+    selectedFile = signal<File | null>(null);
+    filePreviewUrl = signal<string | null>(null);
+    imageError = signal<string | null>(null);
+
     jewelForm: FormGroup = this.fb.group({
         name: ['', [Validators.required, Validators.minLength(3)]],
         description: ['', [Validators.required, Validators.minLength(10)]],
@@ -47,6 +64,94 @@ export class AdminJewelComponent implements OnInit, OnDestroy {
         this.destroy$.complete();
     }
 
+    private syncImageValidators(mode: ImageSourceMode): void {
+        const imageUrlControl = this.jewelForm.get('imageUrl');
+        if (!imageUrlControl) return;
+
+        if (mode === 'url') {
+            imageUrlControl.setValidators([Validators.required, Validators.pattern(/^(http|https):\/\/.+/)]);
+        } else {
+            imageUrlControl.clearValidators();
+        }
+        imageUrlControl.updateValueAndValidity();
+    }
+
+    setImageSourceMode(mode: ImageSourceMode): void {
+        this.imageSourceMode.set(mode);
+        this.imageError.set(null);
+        this.syncImageValidators(mode);
+
+        if (mode === 'url') {
+            this.selectedFile.set(null);
+            this.filePreviewUrl.set(null);
+        } else {
+            this.jewelForm.patchValue({ imageUrl: '' });
+        }
+    }
+
+    onFileSelected(event: Event): void {
+        const input = event.target as HTMLInputElement;
+        const file = input.files?.[0] ?? null;
+
+        this.imageError.set(null);
+        this.selectedFile.set(null);
+        this.filePreviewUrl.set(null);
+
+        if (!file) {
+            return;
+        }
+
+        const lowerName = file.name.toLowerCase();
+        const hasValidExt = Array.from(ALLOWED_EXTENSIONS).some((ext) => lowerName.endsWith(ext));
+        const mime = (file.type || '').toLowerCase();
+        const hasValidMime = file.type ? ALLOWED_MIME_TYPE.has(file.type.toLowerCase()) : false;
+
+        if (!hasValidExt || (mime && !hasValidMime)) {
+            input.value = '';
+            this.imageError.set(
+                `Formato no permitido (${file.type || 'sin tipo MIME'}). Usa WEBP, JPEG, JPG o AVIF.`
+            );
+            return;
+        }
+
+        if (file.size > MAX_FILE_SIZE_MB * 1024 * 1024) {
+            input.value = '';
+            this.imageError.set(`El archivo no puede superar los ${MAX_FILE_SIZE_MB} MB.`);
+            return;
+        }
+
+        this.selectedFile.set(file);
+
+        const reader = new FileReader();
+        reader.onload = () => {
+            if (typeof reader.result === 'string') {
+                this.filePreviewUrl.set(reader.result);
+            }
+        };
+        reader.readAsDataURL(file);
+    }
+
+    isFormValidSubmit(): boolean {
+        if (this.jewelForm.invalid) {
+            return false;
+        }
+
+        if (this.imageSourceMode() === 'file') {
+            return Boolean(this.selectedFile()) && !this.imageError();
+        }
+        return true;
+    }
+
+    public activePreviewSrc = computed<string | null>(() => {
+        if (this.imageSourceMode() === 'file') {
+            return this.filePreviewUrl();
+        }
+        const url = this.jewelForm.get('imageUrl')?.value;
+        return typeof url === 'string' && /^(http|https):\/\/.+/.test(url.trim())
+            ? url.trim()
+            : null;
+    });
+
     loadJewels(): void {
         this.jewelsService.getJewels()
             .pipe(takeUntil(this.destroy$))
@@ -64,6 +169,12 @@ export class AdminJewelComponent implements OnInit, OnDestroy {
     openCreateModal(): void {
         this.isEditing.set(false);
         this.currentJewelId = null;
+        this.selectedFile.set(null);
+        this.filePreviewUrl.set(null);
+        this.imageError.set(null);
+        this.imageSourceMode.set('url');
+        this.syncImageValidators('url');
+
         this.jewelForm.reset({
             name: '',
             description: '',
@@ -78,12 +189,35 @@ export class AdminJewelComponent implements OnInit, OnDestroy {
     openEditModal(jewel: Jewel): void {
         this.isEditing.set(true);
         this.currentJewelId = jewel.id || jewel._id || null;
+        this.selectedFile.set(null);
+        this.filePreviewUrl.set(null);
+        this.imageError.set(null);
+        this.imageSourceMode.set('url');
+        this.syncImageValidators('url');
+
         this.jewelForm.patchValue(jewel);
         this.isModalOpen.set(true);
     }
 
     closeModal(): void {
         this.isModalOpen.set(false);
+        this.imageError.set(null);
+    }
+
+    private buildPayload(): Jewel | FormData {
+        const raw = this.jewelForm.value;
+
+        if (this.imageSourceMode() === 'file' && this.selectedFile()) {
+            const formData = new FormData();
+            formData.append('name', String(raw.name ?? ''));
+            formData.append('description', String(raw.description ?? ''));
+            formData.append('price', String(raw.price ?? 0));
+            formData.append('stock', String(raw.stock ?? 0));
+            formData.append('category', String(raw.category ?? 'Anillos'));
+            formData.append('image', this.selectedFile()!);
+            return formData;
+        }
+        return raw;
     }
 
     saveJewel(): void {
@@ -92,10 +226,19 @@ export class AdminJewelComponent implements OnInit, OnDestroy {
             return;
         }
 
-        const jewelData = this.jewelForm.value;
-        
+        if (this.imageSourceMode() === 'file' && !this.selectedFile()) {
+            this.imageError.set('Selecciona una imagen en formato WEBP, JPEG, JPG o AVIF.');
+            return;
+        }
+
+        if (this.imageError()) {
+            return;
+        }
+
+        const payload = this.buildPayload();
+
         if (this.isEditing() && this.currentJewelId) {
-            this.jewelsService.updateJewel(this.currentJewelId, jewelData)
+            this.jewelsService.updateJewel(this.currentJewelId, payload as any)
                 .pipe(takeUntil(this.destroy$))
                 .subscribe({
                     next: () => {
@@ -112,7 +255,7 @@ export class AdminJewelComponent implements OnInit, OnDestroy {
                     }
                 });
         } else {
-            this.jewelsService.createJewel(jewelData)
+            this.jewelsService.createJewel(payload as any)
                 .pipe(takeUntil(this.destroy$))
                 .subscribe({
                     next: () => {

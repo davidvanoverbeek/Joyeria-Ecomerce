@@ -2,8 +2,26 @@ const express = require("express");
 const router = express.Router();
 const entityController = require("../controllers/entityController");
 const { verifyAdmin } = require("../middleware/auth");
+const uploadJewelImage = require("../middleware/uploadJewelImage");
 const fs = require("fs");
 const path = require("path");
+const { type } = require("os");
+
+const attachUploadedImageToBody = (req, _res, next) => {
+    if (req.body && typeof req.body.price !== "undefined" && req.body.price !== "") {
+        req.body.price = Number(req.body.price);
+    }
+    if (req.body && typeof req.body.stock !== "undefined" && req.body.stock !== "") {
+        req.body.stock = Number(req.body.stock);
+    }
+
+    if (req.file) {
+        const baseurl = `${req.protocol}://${req.get("host")}`;
+        req.body.imageUrl = `${baseurl}/uploads/jewels/${req.file.filename}`;
+    }
+
+    next();
+};
 
 /**
  * @swagger
@@ -160,7 +178,13 @@ router.get("/entities/:id", entityController.getEntityById);
  *             schema:
  *               $ref: '#/components/schemas/Error'
  */
-router.post("/entities", verifyAdmin, entityController.createEntity);
+router.post(
+    "/entities",
+    verifyAdmin,
+    uploadJewelImage.single("image"),
+    attachUploadedImageToBody,
+    entityController.createEntity
+);
 
 /**
  * @swagger
@@ -219,7 +243,13 @@ router.post("/entities", verifyAdmin, entityController.createEntity);
  *             schema:
  *               $ref: '#/components/schemas/Error'
  */
-router.put("/entities/:id", verifyAdmin, entityController.updateEntity);
+router.put(
+    "/entities/:id",
+    verifyAdmin,
+    uploadJewelImage.single("image"),
+    attachUploadedImageToBody,
+    entityController.updateEntity
+);
 
 /**
  * @swagger
