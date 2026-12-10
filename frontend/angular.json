@@ -32,7 +32,7 @@
             "styles": [
               "@angular/material/prebuilt-themes/magenta-violet.css",
               "src/styles.scss",
-              "atropos/css"
+              "node_modules/atropos/atropos.min.css"
             ],
             "scripts": []
           },
@@ -118,7 +118,7 @@
             "styles": [
               "@angular/material/prebuilt-themes/azure-blue.css",
               "src/styles.scss",
-              "atropos/css"
+              "node_modules/atropos/atropos.min.css"
             ],
             "scripts": []
           }

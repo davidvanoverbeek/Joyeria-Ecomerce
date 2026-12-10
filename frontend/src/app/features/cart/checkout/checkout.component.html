@@ -182,10 +182,10 @@
 
                     @if (formData.paymentMethod === 'card') {
                         <div class="card__preview-wrapper">
-                            <div #cardAtropos class="atropos virtual__atropos">
-                                <div class="atropos__scale">
-                                    <div class="atropos__rotate">
-                                        <div class="atropos__inner">
+                            <div #cardAtropos class="atropos virtual-atropos">
+                                <div class="atropos-scale">
+                                    <div class="atropos-rotate">
+                                        <div class="atropos-inner">
                                             <div class="virtual__card" [class.flipped]="isCvvFocused()">
                                                 <div class="virtual__card-front">
                                                     <div class="card__header">
@@ -224,56 +224,56 @@
                                                 </div>
                                             </div>
                                         </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
 
-                                        <ngx-stripe-card-group [elementsOptions]="elementsOptions">
-                                            <div class="payment__fields-grid">
-                                                <div class="form__group full__width">
-                                                    <label for="cardNumber">{{ translationService.translate('checkout.cardNumberLabel') }}</label>
-                                                    <div class="stripe__input-box">
-                                                        <ngx-stripe-card-number 
-                                                            [options]="cardOptions"
-                                                            (change)="onStripeNumberChange($event)"
-                                                        />
-                                                    </div>
-                                                </div>
+                        <ngx-stripe-card-group [elementsOptions]="elementsOptions">
+                            <div class="payment__fields-grid">
+                                <div class="form__group full__width">
+                                    <label for="cardNumber">{{ translationService.translate('checkout.cardNumberLabel') }}</label>
+                                    <div class="stripe__input-box">
+                                        <ngx-stripe-card-number 
+                                            [options]="cardOptions"
+                                            (change)="onStripeNumberChange($event)"
+                                        />
+                                    </div>
+                                </div>
 
-                                                <div class="form__group full__width">
-                                                    <label for="cardHolder">{{ translationService.translate('checkout.cardHolderLabel') }}</label>
-                                                    <input
-                                                        id="cardHolder"
-                                                        type="text"
-                                                        name="cardHolder"
-                                                        autocomplete="cc-name"
-                                                        [ngModel]="formData.cardHolder"
-                                                        (ngModelChange)="onCardHolderChange($event)"
-                                                        (input)="onCardHolderChange($any($event.target).value)"
-                                                        [placeholder]="translationService.translate('checkout.cardHolderPlaceholder')"
-                                                    />
-                                                </div>
+                                <div class="form__group full__width">
+                                    <label for="cardHolder">{{ translationService.translate('checkout.cardHolderLabel') }}</label>
+                                    <input
+                                        id="cardHolder"
+                                        type="text"
+                                        name="cardHolder"
+                                        autocomplete="cc-name"
+                                        [ngModel]="formData.cardHolder"
+                                        (ngModelChange)="onCardHolderChange($event)"
+                                        (input)="onCardHolderChange($any($event.target).value)"
+                                        [placeholder]="translationService.translate('checkout.cardHolderPlaceholder')"
+                                    />
+                                </div>
 
-                                                <div class="form__group">
-                                                    <label for="cardExpiry">{{ translationService.translate('checkout.cardExpiryLabel') }}</label>
-                                                    <div class="stripe__input-box">
-                                                        <ngx-stripe-card-expiry 
-                                                            [options]="cardOptions"
-                                                            (change)="onStripeExpiryChange($event)"
-                                                        />
-                                                    </div>
-                                                </div>
+                                <div class="form__group">
+                                    <label for="cardExpiry">{{ translationService.translate('checkout.cardExpiryLabel') }}</label>
+                                    <div class="stripe__input-box">
+                                        <ngx-stripe-card-expiry 
+                                            [options]="cardOptions"
+                                            (change)="onStripeExpiryChange($event)"
+                                        />
+                                    </div>
+                                </div>
 
-                                                <div class="form__group">
-                                                    <label for="cardCvv">{{ translationService.translate('checkout.cardCvvLabel') }}</label>
-                                                    <div class="stripe__input-box">
-                                                        <ngx-stripe-card-cvc 
-                                                            [options]="cardOptions"
-                                                            (focus)="isCvvFocused.set(true)"
-                                                            (blur)="isCvvFocused.set(false)"
-                                                            (change)="onStripeCvcChange($event)"
-                                                        />
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
+                                <div class="form__group">
+                                    <label for="cardCvv">{{ translationService.translate('checkout.cardCvvLabel') }}</label>
+                                    <div class="stripe__input-box">
+                                        <ngx-stripe-card-cvc 
+                                            [options]="cardOptions"
+                                            (focus)="isCvvFocused.set(true)"
+                                            (blur)="isCvvFocused.set(false)"
+                                            (change)="onStripeCvcChange($event)"
+                                        />
                                     </div>
                                 </div>
                             </div>

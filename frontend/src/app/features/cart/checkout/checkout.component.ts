@@ -1,4 +1,12 @@
-import { Component, signal, ViewChild, inject, ElementRef } from "@angular/core";
+import { 
+    Component, 
+    signal, 
+    ViewChild, 
+    inject, 
+    ElementRef,
+    AfterViewInit,
+    OnDestroy
+} from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { Router, RouterLink } from "@angular/router";
@@ -37,10 +45,10 @@ export class CheckoutComponent {
     @ViewChild(StripeCardNumberComponent) cardNumberElement?: StripeCardNumberComponent;
     @ViewChild(StripeCardExpiryComponent) cardExpiryElement?: StripeCardExpiryComponent;
     @ViewChild(StripeCardCvcComponent) cardCvcElement?: StripeCardCvcComponent;
-    @ViewChild('cardAtropos') set atroposContainer(el: ElementRef<HTMLElement> |undefined) {
+    @ViewChild('cardAtropos') set atroposContainer(el: ElementRef<HTMLElement> | undefined) {
         this.atroposEl = el;
         if (el?.nativeElement && !this.atroposInstance) {
-            this.initAtropos();
+//            this.initAtropos();
         }
     }
     
@@ -181,10 +189,13 @@ export class CheckoutComponent {
             const month = String(value.month).padStart(2, '0');
             const year = String(value.year).slice(-2);
             this.cardExpiryPreview.set(`${month}/${year}`);
+            console.log(value + "string");
         }  else if (typeof value === 'string' && value.trim()) {
             this.cardExpiryPreview.set(value.trim());
+            console.log(value + "string");
         } else if (!this.cardComplete.expiry) {
             this.cardExpiryPreview.set('MM/AA');
+            console.log(event);
         }
 
         if (event?.error?.message) {
