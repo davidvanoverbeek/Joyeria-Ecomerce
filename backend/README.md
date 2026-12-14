@@ -1,135 +1,38 @@
-# Generic CRUD API
+# Backend — Dayla Jewels API
 
-A simple Node.js API that provides CRUD operations for any entity type using a JSON file as a database.
+API REST desarrollada con **Node.js** y **Express** para la gestión de joyería, autenticación, ubicación, carrito, pedidos y portada, con persistencia en archivos **JSON** y documentación interactiva mediante **Swagger**.
 
-## Features
+---
 
-- Create, read, update, and delete any JSON entity
-- Flexible schema - store any type of entity
-- UUID generation for unique IDs
-- JSON file storage - no database setup required
-- Interactive API documentation with Swagger
-- User authentication with JWT
-- Protected API endpoints
+## Características principales
 
-## Installation
+* **CRUD de entidades:** Gestión de piezas de joyería (`jewelry.json` por defecto) y otras tablas JSON mediante `/api/entities` y `/api/paginated-entities` con búsqueda y ordenación.
+* **Autenticación y roles:** Rutas en `/api/auth` y protección de operaciones administrativas (`POST`, `PUT`, `DELETE`) mediante `verifyAdmin`.
+* **Creación automática de administrador:** Al iniciar el servidor, `ensureMainExists()` verifica `db/users.json` y crea un usuario `ADMIN` principal si no existe ninguno.
+* **Soporte para imágenes Base64 y archivos:** El cuerpo JSON acepta cargas de hasta `50mb` (`express.json({ limit: "50mb" })`) para guardar cadenas `data:image/...;base64,...` directamente en `imageUrl`, además de mantener soporte de subida de archivos (`multer`) y carpeta estática `/uploads`.
+* **Documentación API:** Disponible en `/api-docs` (interfaz Swagger UI) y `/api-docs.json`.
 
-1. Clone the repository
-2. Install dependencies:
+---
 
-```bash
-npm install
-```
+## Estructura del proyecto (Backend)
 
-## Usage
-
-Start the development server:
-
-```bash
-npm run dev
-```
-
-Or start the production server:
-
-```bash
-npm start
-```
-
-The server will run on http://localhost:3000 by default.
-
-## Authentication
-
-All API endpoints require authentication. You need to:
-
-1. Register a user (signup) or login (signin) to get a JWT token
-2. Include the token in the Authorization header of your requests
-
-### Authentication Endpoints
-
-| Method | Endpoint     | Description               |
-| ------ | ------------ | ------------------------- |
-| POST   | /auth/signup | Register a new user       |
-| POST   | /auth/signin | Login and get a JWT token |
-
-### Example Authentication
-
-#### Register a new user:
-
-```bash
-curl -X POST http://localhost:3000/auth/signup \
-  -H "Content-Type: application/json" \
-  -d '{"email": "user@example.com", "password": "yourpassword", "name": "Your Name"}'
-```
-
-#### Login with existing user:
-
-```bash
-curl -X POST http://localhost:3000/auth/signin \
-  -H "Content-Type: application/json" \
-  -d '{"email": "user@example.com", "password": "yourpassword"}'
-```
-
-Both endpoints will return a JWT token that you need to use in subsequent requests.
-
-## API Documentation
-
-The API documentation is available at http://localhost:3000/api-docs when the server is running.
-
-This interactive documentation powered by Swagger allows you to:
-
-- Explore all available endpoints
-- See request/response models
-- Test the API directly from your browser
-
-## API Endpoints
-
-| Method | Endpoint          | Description               |
-| ------ | ----------------- | ------------------------- |
-| GET    | /api/entities     | Get all entities          |
-| GET    | /api/entities/:id | Get entity by ID          |
-| POST   | /api/entities     | Create a new entity       |
-| PUT    | /api/entities/:id | Update an existing entity |
-| DELETE | /api/entities/:id | Delete an entity          |
-
-## Example Requests
-
-All API requests require the JWT token in the Authorization header.
-
-### Create a new entity
-
-```bash
-curl -X POST http://localhost:3000/api/entities \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer YOUR_JWT_TOKEN" \
-  -d '{"name": "Example Entity", "description": "This is an example entity", "status": "active"}'
-```
-
-### Get all entities
-
-```bash
-curl http://localhost:3000/api/entities \
-  -H "Authorization: Bearer YOUR_JWT_TOKEN"
-```
-
-### Get entity by ID
-
-```bash
-curl http://localhost:3000/api/entities/YOUR_ENTITY_ID \
-  -H "Authorization: Bearer YOUR_JWT_TOKEN"
-```
-
-### Update an entity
-
-```bash
-curl -X PUT http://localhost:3000/api/entities/YOUR_ENTITY_ID \
-  -H "Content-Type: application/json" \
-  -H "Authorization: Bearer YOUR_JWT_TOKEN" \
-  -d '{"name": "Updated Entity", "status": "inactive"}'
-```
-
-### Delete an entity
-
-```bash
-curl -X DELETE http://localhost:3000/api/entities/YOUR_ENTITY_ID \
-  -H "Authorization: Bearer YOUR_JWT_TOKEN"
-```
+```text
+backend/
+├── controllers/
+│   └── entityController.js   # Lectura/escritura JSON y lógica CRUD/paginación
+├── db/
+│   ├── jewelry.json          # Catálogo de joyas persistido en JSON
+│   ├── users.json            # Usuarios (creado/actualizado automáticamente)
+│   └── home.json             # Contenido de portada (/api/home-content)
+├── middleware/
+│   ├── auth.js               # Verificación de sesión/rol (verifyAdmin)
+│   └── uploadJewelImage.js   # Configuración de multer (WEBP, JPEG, JPG, AVIF, máx. 5 MB)
+├── routes/
+│   ├── api.js                # Rutas de entidades, paginación y portada
+│   ├── auth.js               # Registro e inicio de sesión
+│   ├── location.js           # Países, comunidades y provincias
+│   ├── cart.js               # Carrito
+│   └── orders.js             # Pedidos y checkout
+├── uploads/                  # Archivos estáticos servidos en /uploads
+├── server.js                 # Punto de entrada de Express y configuración Swagger
+└── package.json
