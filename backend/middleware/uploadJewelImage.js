@@ -42,4 +42,4 @@ const uploadJewelImage = multer({
     fileFilter
 });
 
-module.exports = uploadJewelImage;
+module.exports = uploadJewelImage

@@ -12,7 +12,7 @@ type ImageSourceMode = 'url' | 'file';
 const ALLOWED_MIME_TYPE = new Set([
     'image/webp',
     'image/jpeg',
-    'imge/jpg',
+    'image/jpg',
     'image/pjpeg',
     'image/avif'
 ]);
@@ -204,23 +204,51 @@ export class AdminJewelComponent implements OnInit, OnDestroy {
         this.imageError.set(null);
     }
 
-    private buildPayload(): Jewel | FormData {
-        const raw = this.jewelForm.value;
-
-        if (this.imageSourceMode() === 'file' && this.selectedFile()) {
-            const formData = new FormData();
-            formData.append('name', String(raw.name ?? ''));
-            formData.append('description', String(raw.description ?? ''));
-            formData.append('price', String(raw.price ?? 0));
-            formData.append('stock', String(raw.stock ?? 0));
-            formData.append('category', String(raw.category ?? 'Anillos'));
-            formData.append('image', this.selectedFile()!);
-            return formData;
-        }
-        return raw;
+    private readFileAsBase64(file: File): Promise<string> {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => {
+                if (typeof reader.result === "string") {
+                    resolve(reader.result);
+                } else {
+                    reject(new Error("No se pudo leer el archivo como base64."));
+                }
+            };
+            reader.onerror = () => reject(reader.error || new Error('Error leyendo el archivo.'));
+            reader.readAsDataURL(file);
+        });
     }
 
-    saveJewel(): void {
+    private async buildPayload(): Promise<Jewel | null> {
+        const raw = this.jewelForm.value;
+        const basePayload: Jewel = {
+            ...raw,
+            price: Number(raw.price ?? 0),
+            stock: Number(raw.stock ?? 0)
+        };
+
+        if (this.imageSourceMode() === 'file') {
+            const file = this.selectedFile();
+            if (!file) {
+                this.imageError.set('Selecciona una imagen en formato WEBP, JPEG, JPG o AVIF.');
+                return null;
+            }
+
+            const base64DataUrl = this.filePreviewUrl() || await this.readFileAsBase64(file);
+            if (!base64DataUrl.startsWith('data:image/')) {
+                this.imageError.set('La imagen seleccionada no tiene un formato base64 válido.');
+                return null;
+            }
+
+            return {
+                ...basePayload,
+                imageUrl: base64DataUrl
+            };
+        }
+        return basePayload;
+    }
+
+    async saveJewel(): Promise<void> {
         if (this.jewelForm.invalid) {
             this.jewelForm.markAllAsTouched();
             return;
@@ -235,7 +263,10 @@ export class AdminJewelComponent implements OnInit, OnDestroy {
             return;
         }
 
-        const payload = this.buildPayload();
+        const payload = await this.buildPayload();
+        if (!payload) {
+            return;
+        }
 
         if (this.isEditing() && this.currentJewelId) {
             this.jewelsService.updateJewel(this.currentJewelId, payload as any)

@@ -156,8 +156,14 @@
       "updatedAt": "2026-11-19T09:14:39.269Z"
     },
     {
-      "id": "6415edf4-0c5a-464a-8548-2530ca918a77",
-      "createdAt": "2026-12-10T18:49:35.472Z"
+      "id": "9bd60e2d-ad9c-4159-9c32-cb50e6df7811",
+      "name": "Anillo de oro liso de compromis",
+      "description": "Anillo de oro liso de compromiso de 18K",
+      "price": 300,
+      "stock": 5,
+      "category": "Anillos",
+      "imageUrl": "http://localhost:3000/uploads/jewels/1796930504033-506048342.webp",
+      "createdAt": "2026-12-10T19:21:44.040Z"
     }
   ]
 }

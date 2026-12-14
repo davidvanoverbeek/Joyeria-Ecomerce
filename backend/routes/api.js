@@ -5,7 +5,6 @@ const { verifyAdmin } = require("../middleware/auth");
 const uploadJewelImage = require("../middleware/uploadJewelImage");
 const fs = require("fs");
 const path = require("path");
-const { type } = require("os");
 
 const attachUploadedImageToBody = (req, _res, next) => {
     if (req.body && typeof req.body.price !== "undefined" && req.body.price !== "") {

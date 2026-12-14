@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "jenga": {
+    "jewerly": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -17,7 +17,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "outputPath": "dist/jenga",
+            "outputPath": "dist/jewerly",
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": [
@@ -88,10 +88,10 @@
           },
           "configurations": {
             "production": {
-              "buildTarget": "jenga:build:production"
+              "buildTarget": "jewerly:build:production"
             },
             "dev": {
-              "buildTarget": "jenga:build:dev"
+              "buildTarget": "jewerly:build:dev"
             }
           },
           "defaultConfiguration": "dev"
@@ -99,7 +99,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "buildTarget": "jenga:build"
+            "buildTarget": "jewerly:build"
           }
         },
         "test": {

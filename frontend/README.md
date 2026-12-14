@@ -1,6 +1,6 @@
 ![](images/logo.png)
 
-Proyecto base del departamento front-end. Es el punto de partida de cualquier nuevo proyecto. Puedes ver más información en la [documentación de Sharepoint](https://altengroup.sharepoint.com/sites/WebDepartment/SitePages/Jenga.aspx).
+Proyecto base del departamento front-end. Es el punto de partida de cualquier nuevo proyecto. Puedes ver más información en la [documentación de Sharepoint](https://altengroup.sharepoint.com/sites/WebDepartment/SitePages/jewerly.aspx).
 
 ## Indice
 
@@ -52,30 +52,30 @@ TODO
 
 1. `npm install`
 2. `npm run build -- --configuration=<entorno>`
-3. Resultado compilado en: `./dist/jenga`
+3. Resultado compilado en: `./dist/jewerly`
 
 ### Docker
 
 1. `make build ENV=<entorno>`
-2. Imagen creada: `webfront/jenga-<entorno>`
+2. Imagen creada: `webfront/jewerly-<entorno>`
 
 #### Correr imagen en contenedor
 
 ##NUEVO
 
 ```
-docker build --build-arg ENV=production --build-arg APP=jenga -t jenga:latest .
-docker run -d -it -p 8080:80 jenga:latest
+docker build --build-arg ENV=production --build-arg APP=jewerly -t jewerly:latest .
+docker run -d -it -p 8080:80 jewerly:latest
 ```
 
 http://localhost:8080
 
-1. Crear el contenedor a partir de la imagen: `docker run -d -it -p 80:80/tcp jenga-<entorno> webfront/jenga-<entorno>:latest` (en lugar de `latest` puedes usar cualquier otra imagen tageada que tengas en tu sistema)
+1. Crear el contenedor a partir de la imagen: `docker run -d -it -p 80:80/tcp jewerly-<entorno> webfront/jewerly-<entorno>:latest` (en lugar de `latest` puedes usar cualquier otra imagen tageada que tengas en tu sistema)
 2. App en `http://localhost/`
-3. A partir de ahí, si necesitas parar el contenedor: `docker stop jenga-<entorno>`
-4. Si necesitas volver a arrancarlo nuevamente: `docker start jenga-<entorno>`
+3. A partir de ahí, si necesitas parar el contenedor: `docker stop jewerly-<entorno>`
+4. Si necesitas volver a arrancarlo nuevamente: `docker start jewerly-<entorno>`
 
-**Nota**: Solo para el entorno `dev` se permite recibir por variable de entorno (`API_BASE_URL`) la URL del backend donde se encuentra el API. Esta imagen es muy util si se quiere probar la app contra un backend propio: `docker run -d -it -p 80:80/tcp --env API_BASE_URL=http://localhost:8080/example/api --name jenga-dev webfront/jenga-dev:latest`
+**Nota**: Solo para el entorno `dev` se permite recibir por variable de entorno (`API_BASE_URL`) la URL del backend donde se encuentra el API. Esta imagen es muy util si se quiere probar la app contra un backend propio: `docker run -d -it -p 80:80/tcp --env API_BASE_URL=http://localhost:8080/example/api --name jewerly-dev webfront/jewerly-dev:latest`
 
 ## Mocks
 
@@ -86,11 +86,11 @@ http://localhost:8080
   "prebuild": "npm run generate:api",
 ```
 
-## Jenga Library (CHANGES)
+## jewerly Library (CHANGES)
 
 **Nexus de SDOS obsoleto => usar Gitlab Npm Registry**
 
-~~Las librerías de Jenga están publicadas en el siguiente [nexus](https://nexus.sdos.es/#), en caso de querer utilizar alguna de las [librerías publicadas en Jenga Library](https://gitlab.alten.es/web/stack/frontend/jengalibrary) se debe añadir un archivo ".npmrc" a la raíz de nuestro proyecto con el siguiente contenido [más información sobre nexus y cómo utilizarlo aquí](https://altengroup.sharepoint.com/sites/WebDepartment/SitePages/Reposito.aspx):~~
+~~Las librerías de jewerly están publicadas en el siguiente [nexus](https://nexus.sdos.es/#), en caso de querer utilizar alguna de las [librerías publicadas en jewerly Library](https://gitlab.alten.es/web/stack/frontend/jewerlylibrary) se debe añadir un archivo ".npmrc" a la raíz de nuestro proyecto con el siguiente contenido [más información sobre nexus y cómo utilizarlo aquí](https://altengroup.sharepoint.com/sites/WebDepartment/SitePages/Reposito.aspx):~~
 
 ~~.npmrc:~~
 
@@ -106,13 +106,13 @@ DEPRECATED
 
 ```
 DEPRECATED
-  "@jenga/bread-crumbs": "X.X.X",
-  "@jenga/custom-dialog": "X.X.X",
+  "@jewerly/bread-crumbs": "X.X.X",
+  "@jewerly/custom-dialog": "X.X.X",
 ```
 
 **Gitlab Npm Registry**
 
-Las librerías de Jenga están disponibles a través del [Gitlab de Alten](https://gitlab.alten.es/web/stack/frontend/jengalibrary/-/packages), en caso de querer usar alguna de las [liberías publicadas en Jenga Library](https://gitlab.alten.es/web/stack/frontend/jengalibrary) se debe verificar que tenemos el fihero ".npmrc" en la raíz de nuestro proyecto y que contiene lo siguiente:
+Las librerías de jewerly están disponibles a través del [Gitlab de Alten](https://gitlab.alten.es/web/stack/frontend/jewerlylibrary/-/packages), en caso de querer usar alguna de las [liberías publicadas en jewerly Library](https://gitlab.alten.es/web/stack/frontend/jewerlylibrary) se debe verificar que tenemos el fihero ".npmrc" en la raíz de nuestro proyecto y que contiene lo siguiente:
 
 .npmrc:
 
@@ -122,7 +122,7 @@ Las librerías de Jenga están disponibles a través del [Gitlab de Alten](https
 //gitlab.alten.es/api/v4/packages/npm/:_authToken="${NPM_TOKEN}"
 ```
 
-Después deberemos crear una variable de entorno en nuestro sistema que se llame "NPM_TOKEN" y asignarle un token que de acceso a la lectura de paquetes del [proyecto de Jenga Library](https://gitlab.alten.es/web/stack/frontend/jengalibrary/-/settings/access_tokens). Más información de cómo crear un token en el siguiente [enlace](https://altengroup.sharepoint.com/sites/WebDepartment/SitePages/Publicar-un.aspx). En caso de no tener permisos para crear un token ponte en contacto con el equipo frontend del departamento Web de Alten.
+Después deberemos crear una variable de entorno en nuestro sistema que se llame "NPM_TOKEN" y asignarle un token que de acceso a la lectura de paquetes del [proyecto de jewerly Library](https://gitlab.alten.es/web/stack/frontend/jewerlylibrary/-/settings/access_tokens). Más información de cómo crear un token en el siguiente [enlace](https://altengroup.sharepoint.com/sites/WebDepartment/SitePages/Publicar-un.aspx). En caso de no tener permisos para crear un token ponte en contacto con el equipo frontend del departamento Web de Alten.
 
 Posteriormente en el package.json añadiremos la librería que queramos usar a nuestras dependencias:
 
@@ -133,7 +133,7 @@ package.json
   "@frontend/custom-dialog": "X.X.X",
 ```
 
-\*Consulta las [versiones disponibles aquí.](https://gitlab.alten.es/web/stack/frontend/jengalibrary/-/packages)
+\*Consulta las [versiones disponibles aquí.](https://gitlab.alten.es/web/stack/frontend/jewerlylibrary/-/packages)
 
 También puedes instalarlas por línea de comandos:
 
@@ -153,7 +153,7 @@ En caso de que necesitemos que nuestra aplicación esté desplegada con un conte
 ```
 {
     "projects": {
-        "Jenga_Front": {
+        "jewerly_Front": {
             "architect": {
                 "build": {
                     "options": {
@@ -176,17 +176,17 @@ En caso de que necesitemos que nuestra aplicación esté desplegada con un conte
 
 ```
 @font-face {
-  font-family: 'jenga';
+  font-family: 'jewerly';
   // Líneas a modificar
-  //src: url('/assets/fonts/jenga.eot?z9bjzz');
-  //src: url('/assets/fonts/jenga.eot?z9bjzz#iefix') format('embedded-opentype'),
-  //  url('/assets/fonts/jenga.ttf?z9bjzz') format('truetype'), url('/assets/fonts/jenga.woff?z9bjzz') format('woff'),
-  //  url('/assets/fonts/jenga.svg?z9bjzz#jenga') format('svg');
+  //src: url('/assets/fonts/jewerly.eot?z9bjzz');
+  //src: url('/assets/fonts/jewerly.eot?z9bjzz#iefix') format('embedded-opentype'),
+  //  url('/assets/fonts/jewerly.ttf?z9bjzz') format('truetype'), url('/assets/fonts/jewerly.woff?z9bjzz') format('woff'),
+  //  url('/assets/fonts/jewerly.svg?z9bjzz#jewerly') format('svg');
   ///////////////////////////////////////////////////////////
-  src: url('../assets/fonts/jenga.eot?z9bjzz');
-  src: url('../assets/fonts/jenga.eot?z9bjzz#iefix') format('embedded-opentype'),
-    url('../assets/fonts/jenga.ttf?z9bjzz') format('truetype'), url('../assets/fonts/jenga.woff?z9bjzz') format('woff'),
-    url('../assets/fonts/jenga.svg?z9bjzz#jenga') format('svg');
+  src: url('../assets/fonts/jewerly.eot?z9bjzz');
+  src: url('../assets/fonts/jewerly.eot?z9bjzz#iefix') format('embedded-opentype'),
+    url('../assets/fonts/jewerly.ttf?z9bjzz') format('truetype'), url('../assets/fonts/jewerly.woff?z9bjzz') format('woff'),
+    url('../assets/fonts/jewerly.svg?z9bjzz#jewerly') format('svg');
 }
 ```
 
@@ -197,7 +197,7 @@ En caso de que necesitemos que nuestra aplicación esté desplegada con un conte
 
 ## PWA - Service workers
 
-Se han añadido las características de una PWA al stack tecnológico de Jenga. Para más información puedes cosultar la documentación oficial de [Angular Service Workers/PWA](https://angular.io/guide/service-worker-getting-started).
+Se han añadido las características de una PWA al stack tecnológico de jewerly. Para más información puedes cosultar la documentación oficial de [Angular Service Workers/PWA](https://angular.io/guide/service-worker-getting-started).
 
 El uso de PWA en nuestra aplicación no es obligatorio y se puede deshabilitar facilmente a través del archivo angular.json seteando el atributo "serviceWorker" a false.
 
