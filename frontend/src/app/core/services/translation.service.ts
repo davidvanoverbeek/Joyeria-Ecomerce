@@ -133,7 +133,7 @@ export class TranslationService {
 
             // Login
             'login.successTitle': 'Sesion iniciada',
-            'login.successMsg': 'Has iniciado sesion correctamente en Dayla Jewels.',
+            'login.successMsg': 'Has iniciado sesion correctamente en Jewelry.',
             'login.title': 'Acceso Clientes',
             'login.subtitle': 'Gestiona tus pedidos de joyería fina',
             'login.email': 'Correo Electrónico',
@@ -150,7 +150,7 @@ export class TranslationService {
             'checkout.subtitle': 'Finalizar Compra',
             'checkout.title': 'Checkout',
             'checkout.confirmedBadge': 'Pedido confirmado',
-            'checkout.confirmedTitle': '¡Gracias por tu compra en Dayla Jewels!',
+            'checkout.confirmedTitle': '¡Gracias por tu compra en Jewelry!',
             'checkout.confirmedSubtitle': 'Hemos registrado tu pedido y te enviaremos los detalles por correo.',
             'checkout.orderNumberLabel': 'Numero de pedido',
             'checkout.orderStatusLabel': 'Estado',
@@ -192,7 +192,7 @@ export class TranslationService {
             'checkout.transferInfo': 'Realiza la transferencia bancaria con los siguientes datos para procesar tu pedido:',
             'checkout.transferHolderLabel': 'Titular:',
             'checkout.transferConceptLabel': 'Concepto sugerido:',
-            'checkout.transferDefaultConcept': 'Pedido Dayla Jewels',
+            'checkout.transferDefaultConcept': 'Pedido Jewelry',
             'checkout.processing': 'Procesando pago seguro...',
             'checkout.payButton': 'Pagar',
             'checkout.totalLabel': 'Total',
@@ -347,7 +347,7 @@ export class TranslationService {
 
             // Login
             'login.successTitle': 'Signed in',
-            'login.successMsg': 'You have signed in to Dayla Jewels.',
+            'login.successMsg': 'You have signed in to Jewelry.',
             'login.title': 'Customer Login',
             'login.subtitle': 'Manage your fine jewelry orders',
             'login.email': 'Email Address',
@@ -365,7 +365,7 @@ export class TranslationService {
             'checkout.subtitle': 'Complete your purchase',
             'checkout.title': 'Checkout',
             'checkout.confirmedBadge': 'Order confirmed',
-            'checkout.confirmedTitle': 'Thank you for your Dayla Jewels order!',
+            'checkout.confirmedTitle': 'Thank you for your Jewelry order!',
             'checkout.confirmedSubtitle': 'Your order has been registered and we will send the details to your email.',
             'checkout.orderNumberLabel': 'Order number',
             'checkout.orderStatusLabel': 'Status',
@@ -406,7 +406,7 @@ export class TranslationService {
             'checkout.transferInfo': 'Complete the bank transfer using the details below to process your order:',
             'checkout.transferHolderLabel': 'Account holder',
             'checkout.transferConceptLabel': 'Suggested reference:',
-            'checkout.transferDefaultConcept': 'Dayla Jewels Order',
+            'checkout.transferDefaultConcept': 'Jewelry Order',
             'checkout.processing': 'Processing payment...',
             'checkout.payButton': 'Pay now',
             'checkout.totalLabel': 'Total',
@@ -425,7 +425,7 @@ export class TranslationService {
             'orders.deletedTitle': 'Jewel deleted',
             'orders.deletedMsg': 'The order has been removed from the collection.',
             'orders.emptyTitle': 'You have not placed any orders yet.',
-            'orders.exploreJewels': 'Explore jewerly',
+            'orders.exploreJewels': 'Explore Jewelry',
 
             // Toast
             'toast.errorTitle': 'Notice',

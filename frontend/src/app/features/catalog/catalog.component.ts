@@ -15,7 +15,7 @@ import { Subject, takeUntil } from 'rxjs';
   styleUrl: './catalog.component.scss'
 })
 export class CatalogComponent implements OnInit, OnDestroy {
-  private jewerlyService = inject(JewelryService);
+  private JewelryService = inject(JewelryService);
   private destroy$ = new Subject<void>();
   public translationService = inject(TranslationService);
   
@@ -64,7 +64,7 @@ export class CatalogComponent implements OnInit, OnDestroy {
 
   loadJewels(): void {
     this.isLoading.set(true);
-    this.jewerlyService.getPaginated(this.currentPage(), this.pageSize)
+    this.JewelryService.getPaginated(this.currentPage(), this.pageSize)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (response: any) => {

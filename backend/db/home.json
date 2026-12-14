@@ -1,7 +1,7 @@
 {
   "hero": {
     "tag": "Exclusividad Hecha Joya",
-    "title": "Dayla Jewels",
+    "title": "Jewelry",
     "description": "Piezas exclusivas moldeadas a mano por maestros orfebres para atesorar tus momentos más eternos.",
     "imageUrl": "https://joieriacamps.com/wp-content/uploads/2026/07/portada-movil-coleccion-anillos-de-oro-joyeria-camps-6871.webp"
   },
@@ -28,7 +28,7 @@
       "link": "/catalog"
     },
     {
-      "subtitle": "Experiencia Dayla Jewels",
+      "subtitle": "Experiencia Jewelry",
       "title": "Envio y garantia Global",
       "description": "Disfruta de envios discretos y asegurados a todo el mundo con certificado de autenticidad y garantia de por vida",
       "buttonText": "Ver Garantias",

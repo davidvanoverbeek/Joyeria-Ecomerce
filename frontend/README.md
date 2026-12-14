@@ -1,4 +1,4 @@
-# Frontend — Dayla Jewels (Angular)
+# Frontend — Jewelry (Angular)
 
 Aplicación web desarrollada con **Angular** para la tienda y el panel de administración de joyería, incluyendo gestión de piezas desde `AdminJewelComponent`, validación de archivos y envío de imágenes en **Base64**.
 
@@ -20,7 +20,7 @@ Aplicación web desarrollada con **Angular** para la tienda y el panel de admini
 
 * **Node.js** y **npm** instalados en el equipo.
 * **Angular CLI** (opcional, si ejecutas `ng` directamente en lugar de scripts de `npm`).
-* Backend de Dayla Jewels en ejecución (por defecto en `http://localhost:3000`).
+* Backend de Jewelry en ejecución (por defecto en `http://localhost:3000`).
 
 ---
 

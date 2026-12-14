@@ -1,4 +1,4 @@
-# Dayla Jewels — E-commerce y Panel de Administración
+# Jewelry — E-commerce y Panel de Administración
 
 Proyecto full-stack compuesto por un **backend en Node.js / Express** (con persistencia en JSON y documentación Swagger) y un **frontend en Angular** con panel de administración y carga de imágenes de joyería en **Base64**.
 

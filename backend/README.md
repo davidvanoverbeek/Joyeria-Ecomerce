@@ -1,4 +1,4 @@
-# Backend — Dayla Jewels API
+# Backend — Jewelry API
 
 API REST desarrollada con **Node.js** y **Express** para la gestión de joyería, autenticación, ubicación, carrito, pedidos y portada, con persistencia en archivos **JSON** y documentación interactiva mediante **Swagger**.
 

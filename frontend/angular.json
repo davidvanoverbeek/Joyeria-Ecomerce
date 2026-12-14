@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "jewerly": {
+    "Jewelry": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -17,7 +17,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "outputPath": "dist/jewerly",
+            "outputPath": "dist/Jewelry",
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": [
@@ -88,10 +88,10 @@
           },
           "configurations": {
             "production": {
-              "buildTarget": "jewerly:build:production"
+              "buildTarget": "Jewelry:build:production"
             },
             "dev": {
-              "buildTarget": "jewerly:build:dev"
+              "buildTarget": "Jewelry:build:dev"
             }
           },
           "defaultConfiguration": "dev"
@@ -99,7 +99,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "buildTarget": "jewerly:build"
+            "buildTarget": "Jewelry:build"
           }
         },
         "test": {

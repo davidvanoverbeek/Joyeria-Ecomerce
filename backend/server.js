@@ -84,7 +84,7 @@ app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 // Basic route for testing
 app.get("/", (req, res) => {
   res.json({
-    message: "Welcome to the Jewerly E-commerce API",
+    message: "Welcome to the Jewelry E-commerce API",
     documentation: "Check /api-docs for the API documentation",
     authentication: {
       signup: "POST /auth/signup",

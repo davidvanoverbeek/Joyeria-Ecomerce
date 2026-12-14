@@ -1,5 +1,5 @@
 {
-  "name": "jewerly",
+  "name": "Jewelry",
   "version": "20.0.0",
   "scripts": {
     "ng": "ng",
@@ -20,7 +20,7 @@
     "release:patch": "standard-version --no-verify --release-as patch",
     "release:minor": "standard-version --no-verify --release-as minor",
     "release:major": "standard-version --no-verify --release-as major",
-    "bundle:report": "source-map-explorer dist/jewerly/browser/**/*.js"
+    "bundle:report": "source-map-explorer dist/Jewelry/browser/**/*.js"
   },
   "husky": {
     "hooks": {
