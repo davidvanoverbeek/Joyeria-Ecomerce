@@ -23,9 +23,7 @@ export const appConfig: ApplicationConfig = {
         anchorScrolling: 'enabled'
       })
     ),
-    provideHttpClient(
-      withInterceptors([authInterceptor])
-    ),
+    provideHttpClient(withInterceptors([authInterceptor])),
     provideNgxStripe(environment.stripePublishableKey),
     importProvidersFrom([
       TranslateModule.forRoot({

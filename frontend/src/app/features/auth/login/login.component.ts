@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, OnDestroy } from '@angular/core';
+import { Component, inject, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -15,7 +15,7 @@ import { ToastService } from '@app/core/services/toast.service';
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss'
 })
-export class LoginComponent implements OnInit, OnDestroy {
+export class LoginComponent implements OnDestroy {
   private formBuilder = inject(NonNullableFormBuilder);
   private authService = inject(AuthService);
   private router = inject(Router);
@@ -30,8 +30,6 @@ export class LoginComponent implements OnInit, OnDestroy {
     password: ['', [Validators.required, Validators.minLength(8)]]
   });
 
-  ngOnInit(): void {}
-
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
@@ -42,23 +40,22 @@ export class LoginComponent implements OnInit, OnDestroy {
       this.loginForm.markAllAsTouched();
       return;
     }
-    
+
     const credentials = this.loginForm.getRawValue();
 
-    this.authService.signin(credentials)
+    this.authService
+      .signin(credentials)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: () => {
-          this.toastService.showSuccess(
-            'login.successTitle',
-            this.translationService.translate('login.successMsg')
-          );
+          this.toastService.showSuccess('login.successTitle', this.translationService.translate('login.successMsg'));
           this.router.navigate(['/catalog']);
         },
         error: (err: HttpErrorResponse) => {
-          const safeMsg = this.translationService.translate('login.invalidCredentials') !== 'login.invalidCredentials'
-            ? this.translationService.translate('login.invalidCredentials')
-            : 'Credenciales incorrectas. Intentalos de nuevo.';
+          const safeMsg =
+            this.translationService.translate('login.invalidCredentials') !== 'login.invalidCredentials'
+              ? this.translationService.translate('login.invalidCredentials')
+              : 'Credenciales incorrectas. Intentalos de nuevo.';
           this.errorMessage = safeMsg;
           this.toastService.showError(err, 'toast.unauthorized');
         }

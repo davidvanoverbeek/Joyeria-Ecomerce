@@ -21,7 +21,7 @@ export class HeaderComponent {
   isMobileMenuOpen = signal(false);
 
   toggleMenu(): void {
-    this.isMobileMenuOpen.update(open => !open);
+    this.isMobileMenuOpen.update((open) => !open);
   }
 
   closeMenu(): void {

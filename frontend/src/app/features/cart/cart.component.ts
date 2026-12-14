@@ -17,18 +17,16 @@ export class CartComponent {
   public translationService = inject(TranslationService);
   private toastService = inject(ToastService);
   private router = inject(Router);
-  
-  getProductId(item: CartItem | any): string {
+
+  getProductId(item: CartItem | string | Record<string, unknown>): string {
     if (!item) return '';
     if (typeof item === 'string') return item.trim();
-    return String(
-      item.productId ??
-      item.product?.id ??
-      item.product?._id ??
-      item.id ??
-      item._id ??
-      ''
-    ).trim();
+
+    const record = item as Record<string, unknown>;
+    const product = (record['product'] as Record<string, unknown> | undefined) ?? undefined;
+    const rawId = record['productId'] ?? product?.['id'] ?? product?.['_id'] ?? record['id'] ?? record['_id'] ?? '';
+
+    return typeof rawId === 'string' || typeof rawId === 'number' ? String(rawId).trim() : '';
   }
 
   incrementQuantity(productId?: string): void {
@@ -43,17 +41,14 @@ export class CartComponent {
     }
   }
 
-  removeItem(ItemOrId: any): void {
+  removeItem(ItemOrId: CartItem | string | Record<string, unknown>): void {
     const id = this.getProductId(ItemOrId);
     if (!id) {
       this.toastService.showError(undefined, 'toast.genericError');
       return;
     }
     this.cartService.removeFromCart(id);
-    this.toastService.showSuccess(
-      'cart.itemRemovedTitle',
-      this.translationService.translate('cart.itemRemovedMsg')
-    );
+    this.toastService.showSuccess('cart.itemRemovedTitle', this.translationService.translate('cart.itemRemovedMsg'));
   }
 
   proceedToCheckout(): void {

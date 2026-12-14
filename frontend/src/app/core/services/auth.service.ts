@@ -14,7 +14,7 @@ export class AuthService {
   private currentUserSignal = signal<User | null>(this.getStoredUser());
   public currentUser = this.currentUserSignal.asReadonly();
   public isAuthenticated = computed(() => this.currentUser() !== null);
-  
+
   public isAdmin = computed(() => {
     const user = this.currentUserSignal();
     if (!user || !user.role) return false;
@@ -28,38 +28,38 @@ export class AuthService {
 
   signin(credentials: { email: string; password: string }): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(`${this.apiUrl}/signin`, credentials).pipe(
-      tap(response => {
+      tap((response) => {
         if (response && response.user) {
-          const normUser: User = { 
-            ...response.user, 
-            role: (response.user.role.toLowerCase() as 'ADMIN' | 'USER') 
+          const normUser: User = {
+            ...response.user,
+            role: response.user.role.toLowerCase() as 'ADMIN' | 'USER'
           };
           this.currentUserSignal.set(normUser);
           localStorage.setItem(this.TOKEN_KEY, response.token);
-          localStorage.setItem('dayla_user', JSON.stringify(response.user)) 
+          localStorage.setItem('dayla_user', JSON.stringify(response.user));
         }
       })
     );
   }
 
-  signup(userData: any): Observable<AuthResponse> {
+  signup(userData: Partial<User> & Record<string, unknown>): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(`${this.apiUrl}/signup`, userData).pipe(
-      tap(res => {
+      tap((res) => {
         if (res && res.user) {
           const normUser: User = {
-            ...res.user, 
-            role: (res.user.role.toLowerCase() as 'ADMIN' | 'USER')
+            ...res.user,
+            role: res.user.role.toLowerCase() as 'ADMIN' | 'USER'
           };
           this.currentUserSignal.set(normUser);
           localStorage.setItem('dayla_user', JSON.stringify(normUser));
-          if (res.token) localStorage.setItem(this.TOKEN_KEY, res.token)
+          if (res.token) localStorage.setItem(this.TOKEN_KEY, res.token);
         }
       })
     );
   }
 
-  createUserByAdmin(userData: any): Observable<any> {
-    return this.http.post(`${this.apiUrl}/signup`, userData);
+  createUserByAdmin(userData: Partial<User> & Record<string, unknown>): Observable<User> {
+    return this.http.post<User>(`${this.apiUrl}/signup`, userData);
   }
 
   logout(): void {

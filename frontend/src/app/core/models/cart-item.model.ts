@@ -1,7 +1,7 @@
-import { Product } from "./product.model";
+import { Product } from './product.model';
 
 export interface CartItem {
-    product: Product;
-    quantity: number;
-    [key: string]: any;
+  product: Product;
+  quantity: number;
+  [key: string]: unknown;
 }

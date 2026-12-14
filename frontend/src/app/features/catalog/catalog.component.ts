@@ -7,6 +7,12 @@ import { JewelryService } from '@app/core/services/jewelry.service';
 import { TranslationService } from '@app/core/services/translation.service';
 import { Subject, takeUntil } from 'rxjs';
 
+interface CatalogPageResponse {
+  data?: Jewel[];
+  entities?: Jewel[];
+  total?: number;
+}
+
 @Component({
   selector: 'app-catalog',
   standalone: true,
@@ -18,7 +24,6 @@ export class CatalogComponent implements OnInit, OnDestroy {
   private JewelryService = inject(JewelryService);
   private destroy$ = new Subject<void>();
   public translationService = inject(TranslationService);
-  
 
   rawJewels = signal<Jewel[]>([]);
   searchQuery = signal<string>('');
@@ -27,7 +32,7 @@ export class CatalogComponent implements OnInit, OnDestroy {
 
   categories = ['Anillos', 'Collares', 'Pendientes', 'Pulseras'];
 
-  currentPage =  signal<number>(1);
+  currentPage = signal<number>(1);
   totalPages = signal<number>(1);
   pageSize = 12;
   isLoading = signal<boolean>(true);
@@ -37,18 +42,15 @@ export class CatalogComponent implements OnInit, OnDestroy {
 
     if (this.searchQuery().trim()) {
       const search = this.searchQuery().toLowerCase();
-      result = result.filter(j => 
-        j.name.toLowerCase().includes(search) || 
-        j.description.toLowerCase().includes(search)
-      );
+      result = result.filter((j) => j.name.toLowerCase().includes(search) || j.description.toLowerCase().includes(search));
     }
 
     const category = this.selectedCategory();
     if (category && category.toLowerCase() !== 'todas' && category.toLowerCase() !== 'todos') {
-      result = result.filter(j => j.category.toLowerCase() === category.toLowerCase());
+      result = result.filter((j) => j.category.toLowerCase() === category.toLowerCase());
     }
 
-    result = result.filter(j => j.price <= this.maxPrice());
+    result = result.filter((j) => j.price <= this.maxPrice());
 
     return result;
   });
@@ -67,7 +69,7 @@ export class CatalogComponent implements OnInit, OnDestroy {
     this.JewelryService.getPaginated(this.currentPage(), this.pageSize)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
-        next: (response: any) => {
+        next: (response: CatalogPageResponse) => {
           const items = response.data || response.entities || [];
           this.rawJewels.set(items);
           this.totalPages.set(Math.ceil((response.total || 0) / this.pageSize) || 1);

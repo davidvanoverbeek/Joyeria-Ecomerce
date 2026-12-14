@@ -18,14 +18,15 @@ export class HomeComponent implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
   public transaltionService = inject(TranslationService);
 
-  homeData = signal<any>(null);
+  homeData = signal<Record<string, unknown> | null>(null);
   currentSlide = signal<number>(0);
 
   ngOnInit(): void {
-    this.homeService.getHomeContent()
+    this.homeService
+      .getHomeContent()
       .pipe(takeUntil(this.destroy$))
       .subscribe({
-        next: (res: any) => {
+        next: (res) => {
           this.homeData.set(res);
         },
         error: (err) => {
@@ -36,21 +37,21 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.destroy$.next();
-    this.destroy$.complete()
+    this.destroy$.complete();
   }
 
-  scrollNext(): void { 
+  scrollNext(): void {
     const el = this.carouselBox?.nativeElement;
     if (!el) return;
-    
-    el.scrollBy({ left: el.clientWidth, behavior: 'smooth'});
+
+    el.scrollBy({ left: el.clientWidth, behavior: 'smooth' });
   }
 
-  scrollPrev(): void { 
+  scrollPrev(): void {
     const el = this.carouselBox?.nativeElement;
     if (!el) return;
-    
-    el.scrollBy({ left: -el.clientWidth, behavior: 'smooth'});
+
+    el.scrollBy({ left: -el.clientWidth, behavior: 'smooth' });
   }
 
   getSlidePercent(): number {

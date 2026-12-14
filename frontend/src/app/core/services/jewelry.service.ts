@@ -1,68 +1,64 @@
-import { HttpClient } from "@angular/common/http";
-import { inject, Injectable, signal } from "@angular/core";
-import { Observable, tap } from "rxjs";
-import { Jewel } from "../models/jewel.model";
-import { PaginatedResponse } from "../models/pagination.model";
-import { Product } from "../models/product.model";
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable, signal } from '@angular/core';
+import { Observable, tap } from 'rxjs';
+import { Jewel } from '../models/jewel.model';
+import { PaginatedResponse } from '../models/pagination.model';
+import { Product } from '../models/product.model';
 
 @Injectable({ providedIn: 'root' })
 export class JewelryService {
-    private http = inject(HttpClient);
-    private apiUrl = 'http://localhost:3000/api/entities';
+  private http = inject(HttpClient);
+  private apiUrl = 'http://localhost:3000/api/entities';
 
-    private jewelsSignal = signal<Product[]>([]);
-    public jewels = this.jewelsSignal.asReadonly();
+  private jewelsSignal = signal<Product[]>([]);
+  public jewels = this.jewelsSignal.asReadonly();
 
-    private selectedJewelSignal = signal<Product | null>(null);
-    public selectedJewel = this.selectedJewelSignal.asReadonly();
+  private selectedJewelSignal = signal<Product | null>(null);
+  public selectedJewel = this.selectedJewelSignal.asReadonly();
 
-    constructor() {
-        this.loadJewels();
-    }
+  constructor() {
+    this.loadJewels();
+  }
 
-    loadJewels(): void {
-        this.http.get<Product[]>(this.apiUrl).subscribe({
-            next: (data) => this.jewelsSignal.set(data),
-            error: (err) => console.error('Error al cargar las joyas:', err)
-        });
-    }
+  loadJewels(): void {
+    this.http.get<Product[]>(this.apiUrl).subscribe({
+      next: (data) => this.jewelsSignal.set(data),
+      error: (err) => console.error('Error al cargar las joyas:', err)
+    });
+  }
 
-    searchSuggestions(query: string): Observable<Jewel[]> {
-        return this.http.get<any>(`/api/paginated-entities?table=jewelry&search=${encodeURIComponent(query)}`);
-    }
+  searchSuggestions(query: string): Observable<PaginatedResponse<Jewel>> {
+    return this.http.get<PaginatedResponse<Jewel>>(`/api/paginated-entities?table=jewelry&search=${encodeURIComponent(query)}`);
+  }
 
-    getPaginated(page: number, limit: number): Observable<PaginatedResponse<Jewel>> {
-        return this.http.get<PaginatedResponse<Jewel>>(`/api/paginated-entities?table=jewelry&page=${page}&limit=${limit}`);
-    }
+  getPaginated(page: number, limit: number): Observable<PaginatedResponse<Jewel>> {
+    return this.http.get<PaginatedResponse<Jewel>>(`/api/paginated-entities?table=jewelry&page=${page}&limit=${limit}`);
+  }
 
-    getById(id: string): void {
-        this.http.get<Product>(`${this.apiUrl}/${id}`).subscribe({
-            next: (jewel) => this.selectedJewelSignal.set(jewel),
-            error: (err) => console.error('Error al obtener la joya:', err) 
-        });
-    }
+  getById(id: string): void {
+    this.http.get<Product>(`${this.apiUrl}/${id}`).subscribe({
+      next: (jewel) => this.selectedJewelSignal.set(jewel),
+      error: (err) => console.error('Error al obtener la joya:', err)
+    });
+  }
 
-    createJewel(jewel: Jewel): Observable<Jewel> {
-        return this.http.post<Jewel>(this.apiUrl, jewel);
-    }
+  createJewel(jewel: Jewel): Observable<Jewel> {
+    return this.http.post<Jewel>(this.apiUrl, jewel);
+  }
 
-    updateJewel(id: string, updatedData: Partial<Product>): Observable<Product> {
-        return this.http.put<Product>(`${this.apiUrl}/${id}`, updatedData).pipe(
-            tap((updatedJewel) => {
-                this.jewelsSignal.update(list =>
-                    list.map(item => (item.id === id || item._id === id) ? updatedJewel : item)
-                );
-            })
-        );
-    }
+  updateJewel(id: string, updatedData: Partial<Product>): Observable<Product> {
+    return this.http.put<Product>(`${this.apiUrl}/${id}`, updatedData).pipe(
+      tap((updatedJewel) => {
+        this.jewelsSignal.update((list) => list.map((item) => (item.id === id || item._id === id ? updatedJewel : item)));
+      })
+    );
+  }
 
-    deleteJewel(id: string): Observable<any> {
-        return this.http.delete<void>(`${this.apiUrl}/${id}`).pipe(
-            tap(() => {
-                this.jewelsSignal.update(list =>
-                    list.filter(item => item.id !== id && item._id !== id)
-                );
-            })
-        );
-    }
+  deleteJewel(id: string): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`).pipe(
+      tap(() => {
+        this.jewelsSignal.update((list) => list.filter((item) => item.id !== id && item._id !== id));
+      })
+    );
+  }
 }

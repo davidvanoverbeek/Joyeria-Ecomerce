@@ -56,7 +56,8 @@ export class SignupComponent implements OnInit, OnDestroy {
   }
 
   loadCountries(): void {
-    this.locationService.getCountries()
+    this.locationService
+      .getCountries()
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data: Country[]) => this.countries.set(data),
@@ -66,44 +67,42 @@ export class SignupComponent implements OnInit, OnDestroy {
 
   listenToLocationChanges(): void {
     // 1. Escucha de cambios en País
-    this.signupForm.controls.countryId.valueChanges
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (countryId) => {
-          this.comunities.set([]);
-          this.provinces.set([]);
-          this.signupForm.controls.comunityId.setValue('');
-          this.signupForm.controls.provinceId.setValue('');
-          if (countryId) {
-            // Carga comunidades solo si hay un país seleccionado en este caso España
-            this.locationService.getComunities()
-              .pipe(takeUntil(this.destroy$))
-              .subscribe({
-                next: (data: Comunity[]) => this.comunities.set(data),
-                error: (err: unknown) => console.error('Error cargando comunidades: ', err)
-              });
-          }
+    this.signupForm.controls.countryId.valueChanges.pipe(takeUntil(this.destroy$)).subscribe({
+      next: (countryId) => {
+        this.comunities.set([]);
+        this.provinces.set([]);
+        this.signupForm.controls.comunityId.setValue('');
+        this.signupForm.controls.provinceId.setValue('');
+        if (countryId) {
+          // Carga comunidades solo si hay un país seleccionado en este caso España
+          this.locationService
+            .getComunities()
+            .pipe(takeUntil(this.destroy$))
+            .subscribe({
+              next: (data: Comunity[]) => this.comunities.set(data),
+              error: (err: unknown) => console.error('Error cargando comunidades: ', err)
+            });
         }
-      });
+      }
+    });
 
     // 2. Escucha de cambios en Comunidad Autónoma
-    this.signupForm.controls.comunityId.valueChanges
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (comunityId) => {
-          if (comunityId) {
-            this.loadProvinces(comunityId);
-          } else {
-            this.provinces.set([]);
-            this.signupForm.controls.provinceId.setValue('');
-          }
+    this.signupForm.controls.comunityId.valueChanges.pipe(takeUntil(this.destroy$)).subscribe({
+      next: (comunityId) => {
+        if (comunityId) {
+          this.loadProvinces(comunityId);
+        } else {
+          this.provinces.set([]);
+          this.signupForm.controls.provinceId.setValue('');
         }
-      });
+      }
+    });
   }
 
   loadProvinces(comunityId: string): void {
     this.signupForm.controls.provinceId.setValue('');
-    this.locationService.getProvincesByComunities(comunityId)
+    this.locationService
+      .getProvincesByComunities(comunityId)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data: Province[]) => this.provinces.set(data),
@@ -121,14 +120,12 @@ export class SignupComponent implements OnInit, OnDestroy {
 
     const credentials = this.signupForm.getRawValue() as AuthCredentials;
 
-    this.authService.signup(credentials)
+    this.authService
+      .signup(credentials)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: () => {
-          this.toastService.showSuccess(
-            'signup.successTitle',
-            this.translationService.translate('signup.successMsg')
-          );
+          this.toastService.showSuccess('signup.successTitle', this.translationService.translate('signup.successMsg'));
           this.router.navigate(['/catalog']);
         },
         error: (err: HttpErrorResponse) => {

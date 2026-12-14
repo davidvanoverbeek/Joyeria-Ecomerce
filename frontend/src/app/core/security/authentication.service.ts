@@ -36,7 +36,7 @@ export class AuthenticationService {
       const storedUser = localStorage.getItem('dayla_user');
       return storedUser ? JSON.parse(storedUser) : null;
     } catch (error) {
-      console.error('Error al recuperar el usuario del almacenamiento local', error)
+      console.error('Error al recuperar el usuario del almacenamiento local', error);
       return null;
     }
   }
@@ -57,7 +57,7 @@ export class AuthenticationService {
     );
   }
 
-  public signup(userData: any): Observable<AuthResponse> {
+  public signup(userData: Partial<User> & Record<string, unknown>): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(`${this.apiUrl}${this.SIGNUP_PATH}`, userData).pipe(
       tap((response: AuthResponse) => {
         if (response && response.token) {

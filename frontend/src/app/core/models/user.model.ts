@@ -1,23 +1,22 @@
-
 export interface User {
-    id?: string;
-    _id?: string;
-    email: string;
-    name: string;
-    surname?: string;
-    password?: string;
-    role: 'ADMIN' | 'USER';
-    token?: string;
-    createdAt?: string;
+  id?: string;
+  _id?: string;
+  email: string;
+  name: string;
+  surname?: string;
+  password?: string;
+  role: 'ADMIN' | 'USER';
+  token?: string;
+  createdAt?: string;
 }
 
 export interface AuthCredentials {
-    email: string;
-    password?: string;
-    [key: string]: any;
+  email: string;
+  password?: string;
+  [key: string]: unknown;
 }
 
 export interface AuthResponse {
-    token: string;
-    user: User;
+  token: string;
+  user: User;
 }
