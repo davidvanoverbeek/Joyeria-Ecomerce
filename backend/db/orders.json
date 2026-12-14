@@ -46,5 +46,51 @@
       "totalAmount": 3890
     }
   ],
-  "administrador": []
+  "administrador": [
+    {
+      "id": "ORD-1797246785593-5269",
+      "userKey": "administrador",
+      "createdAt": "2026-12-14T11:13:05.593Z",
+      "status": "paid",
+      "paymentMethod": "card",
+      "customer": {
+        "fullname": "David",
+        "email": "admin@daylajewels.com",
+        "phone": "615993331",
+        "address": "c/obispo acosta 1 2A",
+        "city": "soria",
+        "postalCode": "42002",
+        "country": "España"
+      },
+      "notes": "llamar",
+      "items": [
+        {
+          "productId": "8",
+          "product": {
+            "id": "8",
+            "name": "Pulsera Rigida Bangle Solstice",
+            "price": 1650,
+            "imageUrl": "https://joyeroscabranes.com/7275-large_default/pulsera-rigida-de-oro-amarillo-con-diamantes-1343.jpg",
+            "category": "Pulseras"
+          },
+          "quantity": 2,
+          "subtotal": 3300
+        },
+        {
+          "productId": "9",
+          "product": {
+            "id": "9",
+            "name": "Pulsera Tennis Classic",
+            "price": 2890,
+            "imageUrl": "https://www.danielwellington.com/cdn/shop/files/i39iqhgip0icggb5zqpv.png?v=1742225574&width=780",
+            "category": "Pulseras"
+          },
+          "quantity": 1,
+          "subtotal": 2890
+        }
+      ],
+      "totalItems": 3,
+      "totalAmount": 6190
+    }
+  ]
 }

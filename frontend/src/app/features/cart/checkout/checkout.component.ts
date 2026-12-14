@@ -16,7 +16,7 @@ import { OrderService } from "@app/core/services/order.service";
 import { AuthService } from "@app/core/services/auth.service";
 import { ToastService } from "@app/core/services/toast.service";
 import { Order } from "@app/core/models/order.model";
-import { StripeCardElementOptions, StripeElementsOptions } from "@stripe/stripe-js";
+import type { StripeCardElementOptions, StripeElementsOptions } from "@stripe/stripe-js";
 import { Atropos } from "atropos";
 import { 
     StripeService,
